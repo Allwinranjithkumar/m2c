@@ -22,6 +22,7 @@ conversion and validation.
 | Interface design audit against the brief's prohibited patterns | [docs/DESIGN_AUDIT.md](docs/DESIGN_AUDIT.md) |
 | Results of the eight examples, measured against MATLAB R2023a | [docs/examples/RESULTS.md](docs/examples/RESULTS.md) |
 | Narrated walkthrough video (5 min 50 s) | [video/m2c_walkthrough.mp4](video/m2c_walkthrough.mp4) |
+| Project brief for clients (PDF, 7 pages) | [docs/m2c_project_brief.pdf](docs/m2c_project_brief.pdf) |
 
 ```powershell
 cd backend

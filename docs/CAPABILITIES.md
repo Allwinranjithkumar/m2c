@@ -73,7 +73,7 @@ Status labels used below:
 
 | Capability | Status | Notes |
 |---|---|---|
-| Web interface: dashboard, projects, new conversion, analysis, code generation, code comparison, validation, test cases, optimization, reports, settings | Implemented | |
+| Web interface: dashboard (with the project list), new conversion, project overview, analysis, code generation, code comparison, validation, test cases, optimization, reports, settings | Implemented | |
 | Jobs run in a separate worker process; database queue | Implemented | |
 | Sandbox: Windows job object or POSIX rlimits, timeouts, temporary directories, minimal environment | Implemented | No network isolation on Windows (see ARCHITECTURE.md) |
 | Upload validation and limits | Implemented | |
