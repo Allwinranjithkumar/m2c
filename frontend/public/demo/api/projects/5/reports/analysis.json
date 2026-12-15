@@ -1,0 +1,197 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 5,
+    "name": "PID step response (control system)",
+    "description": "Discrete PID controller driving a first-order plant. Unit step set point, sample time 10 ms, plant gain 2 and time constant 0.25 s, actuator limited to +/-5 with conditional-integration anti-windup. Returns the plant output y and the controller output u for 200 samples."
+  },
+  "generated_at": "2026-12-15T12:33:14+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "pid_step_response"
+  },
+  "record_ids": {
+    "analysis_id": 5,
+    "conversion_id": 6,
+    "validation_run_id": 6,
+    "optimization_run_id": 5
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "pid_step_response"
+            ],
+            [
+              "Feasibility",
+              "convertible"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "0"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset with no warnings."
+        },
+        {
+          "type": "p",
+          "text": "pid_step_response takes Kp (double 1x1), Ki (double 1x1), Kd (double 1x1) and returns y (double 1x200), u (double 1x200). It contains 1 loop; all loop trip counts are fixed at generation time. MATLAB functions used: exp, max, min, zeros."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "pid_step_response.m",
+              "38",
+              "pid_step_response",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "pid_step_response",
+              "pid_step_response.m",
+              "Kp: double 1x1; Ki: double 1x1; Kd: double 1x1",
+              "y: double 1x200; u: double 1x200",
+              "1",
+              "200 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "exp",
+              "2",
+              "supported",
+              "exp / expf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "max",
+              "2",
+              "supported",
+              "loop with NaN-skipping comparison",
+              "Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB."
+            ],
+            [
+              "min",
+              "2",
+              "supported",
+              "loop with NaN-skipping comparison",
+              "Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB."
+            ],
+            [
+              "zeros",
+              "4",
+              "supported",
+              "static array initialisation",
+              "Sizes must be compile-time constants."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No numerical hazards were detected by the static checks."
+        }
+      ]
+    }
+  ]
+}

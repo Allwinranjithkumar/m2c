@@ -1,0 +1,450 @@
+{
+  "kind": "traceability",
+  "title": "MATLAB to C Traceability Report",
+  "project": {
+    "id": 1,
+    "name": "Quadratic roots (basic math)",
+    "description": "Real roots of a*x^2 + b*x + c = 0. Roots that do not exist are returned as NaN; nroots is 0, 1 or 2. Uses the cancellation-free form of the quadratic formula."
+  },
+  "generated_at": "2026-12-15T12:33:08+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "quadratic_roots"
+  },
+  "record_ids": {
+    "analysis_id": 2,
+    "conversion_id": 9,
+    "validation_run_id": 9,
+    "optimization_run_id": 8
+  },
+  "sections": [
+    {
+      "title": "Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "quadratic_roots",
+              "quadratic_roots.m:1-36",
+              "quadratic_roots",
+              "quadratic_roots.c:11-80",
+              "external"
+            ],
+            [
+              "discriminant",
+              "quadratic_roots.m:38-40",
+              "discriminant",
+              "quadratic_roots.c:82-96",
+              "static"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:12",
+              "* quadratic_roots  (from quadratic_roots.m, lines 1-36)"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:13",
+              "*   input  a: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:14",
+              "*   input  b: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:15",
+              "*   input  c: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:16",
+              "*   output r1: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:17",
+              "*   output r2: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:18",
+              "*   output nroots: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:19",
+              "*/"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:20",
+              "void quadratic_roots(double a, double b, double c, double *r1_out, double *r2_out, double *nroots_out)"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:21",
+              "{"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:22",
+              "double r1 = 0.0;  /* scalar output */"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:23",
+              "double r2 = 0.0;  /* scalar output */"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:24",
+              "double nroots = 0.0;  /* scalar output */"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:25",
+              "double d = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:26",
+              "double s = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:27",
+              "double q = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:10",
+              "r1 = NaN;",
+              "quadratic_roots.c:30",
+              "r1 = NAN;"
+            ],
+            [
+              "quadratic_roots.m:11",
+              "r2 = NaN;",
+              "quadratic_roots.c:32",
+              "r2 = NAN;"
+            ],
+            [
+              "quadratic_roots.m:12",
+              "nroots = 0;",
+              "quadratic_roots.c:34",
+              "nroots = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:13",
+              "if a == 0",
+              "quadratic_roots.c:36",
+              "if (a == 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:15",
+              "if b ~= 0",
+              "quadratic_roots.c:38",
+              "if (b != 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:16",
+              "r1 = -c / b;",
+              "quadratic_roots.c:40",
+              "r1 = (-c) / b;"
+            ],
+            [
+              "quadratic_roots.m:17",
+              "nroots = 1;",
+              "quadratic_roots.c:42",
+              "nroots = 1.0;"
+            ],
+            [
+              "quadratic_roots.m:17",
+              "nroots = 1;",
+              "quadratic_roots.c:43",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:45",
+              "*r1_out = r1;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:46",
+              "*r2_out = r2;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:47",
+              "*nroots_out = nroots;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:48",
+              "return;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:49",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:21",
+              "d = discriminant(a, b, c);",
+              "quadratic_roots.c:51",
+              "d = discriminant(a, b, c);"
+            ],
+            [
+              "quadratic_roots.m:22",
+              "if d > 0",
+              "quadratic_roots.c:53",
+              "if (d > 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:23",
+              "s = 1;",
+              "quadratic_roots.c:55",
+              "s = 1.0;"
+            ],
+            [
+              "quadratic_roots.m:24",
+              "if b < 0",
+              "quadratic_roots.c:57",
+              "if (b < 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:25",
+              "s = -1;",
+              "quadratic_roots.c:59",
+              "s = -1.0;"
+            ],
+            [
+              "quadratic_roots.m:25",
+              "s = -1;",
+              "quadratic_roots.c:60",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:27",
+              "q = -0.5 * (b + s * sqrt(d));",
+              "quadratic_roots.c:62",
+              "q = -0.5 * (b + (s * sqrt(d)));"
+            ],
+            [
+              "quadratic_roots.m:28",
+              "r1 = q / a;",
+              "quadratic_roots.c:64",
+              "r1 = q / a;"
+            ],
+            [
+              "quadratic_roots.m:29",
+              "r2 = c / q;",
+              "quadratic_roots.c:66",
+              "r2 = c / q;"
+            ],
+            [
+              "quadratic_roots.m:30",
+              "nroots = 2;",
+              "quadratic_roots.c:68",
+              "nroots = 2.0;"
+            ],
+            [
+              "quadratic_roots.m:31",
+              "elseif d == 0",
+              "quadratic_roots.c:69",
+              "} else if (d == 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:32",
+              "r1 = -b / (2 * a);",
+              "quadratic_roots.c:71",
+              "r1 = (-b) / (2.0 * a);"
+            ],
+            [
+              "quadratic_roots.m:33",
+              "r2 = r1;",
+              "quadratic_roots.c:73",
+              "r2 = r1;"
+            ],
+            [
+              "quadratic_roots.m:34",
+              "nroots = 1;",
+              "quadratic_roots.c:75",
+              "nroots = 1.0;"
+            ],
+            [
+              "quadratic_roots.m:34",
+              "nroots = 1;",
+              "quadratic_roots.c:76",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:77",
+              "*r1_out = r1;"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:78",
+              "*r2_out = r2;"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:79",
+              "*nroots_out = nroots;"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:80",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:83",
+              "* discriminant  (from quadratic_roots.m, lines 38-40)"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:84",
+              "*   input  a: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:85",
+              "*   input  b: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:86",
+              "*   input  c: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:87",
+              "*   output d: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:88",
+              "*/"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:89",
+              "static double discriminant(double a, double b, double c)"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:90",
+              "{"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:91",
+              "double d = 0.0;  /* returned output */"
+            ],
+            [
+              "quadratic_roots.m:39",
+              "d = b^2 - 4 * a * c;",
+              "quadratic_roots.c:94",
+              "d = pow(b, 2.0) - ((4.0 * a) * c);"
+            ],
+            [
+              "quadratic_roots.m:40",
+              "end",
+              "quadratic_roots.c:95",
+              "return d;"
+            ],
+            [
+              "quadratic_roots.m:40",
+              "end",
+              "quadratic_roots.c:96",
+              "}"
+            ]
+          ],
+          "caption": "60 C lines traced to MATLAB source lines"
+        }
+      ]
+    }
+  ]
+}

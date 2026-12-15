@@ -1,0 +1,234 @@
+{
+  "kind": "conversion",
+  "title": "Code Conversion Report",
+  "project": {
+    "id": 7,
+    "name": "Q15 scaling with saturation (integer arithmetic)",
+    "description": "Apply a gain to int16 audio samples with saturation. MATLAB integer arithmetic rounds to nearest and saturates at the class limits; clipped counts the samples that hit a limit."
+  },
+  "generated_at": "2026-12-15T12:33:21+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "scale_q15"
+  },
+  "record_ids": {
+    "analysis_id": 7,
+    "conversion_id": 4,
+    "validation_run_id": 4,
+    "optimization_run_id": 3
+  },
+  "sections": [
+    {
+      "title": "Generation settings",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "c standard",
+              "c99"
+            ],
+            [
+              "real type",
+              "double"
+            ],
+            [
+              "index type",
+              "int32_t"
+            ],
+            [
+              "local arrays",
+              "stack"
+            ],
+            [
+              "bounds checks",
+              "True"
+            ],
+            [
+              "trace comments",
+              "True"
+            ],
+            [
+              "emit validate",
+              "True"
+            ],
+            [
+              "function prefix",
+              ""
+            ],
+            [
+              "stack budget bytes",
+              "8192"
+            ],
+            [
+              "target compiler",
+              "clang"
+            ],
+            [
+              "target arch",
+              "host"
+            ],
+            [
+              "optimizations",
+              ""
+            ],
+            [
+              "entry",
+              "scale_q15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Generated files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              "m2c_runtime.h",
+              "30",
+              "666"
+            ],
+            [
+              "scale_q15.c",
+              "47",
+              "1545"
+            ],
+            [
+              "scale_q15.h",
+              "19",
+              "615"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Entry point",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "c",
+          "text": "void scale_q15(const int16_t samples[32], double gain, int16_t out[32], double *clipped_out)",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Compilation",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host compile",
+              "ok"
+            ],
+            [
+              "Compiler",
+              "clang version 22.1.8"
+            ],
+            [
+              "Command",
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c scale_q15.c -o scale_q15.o"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Errors",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Memory",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Dynamic allocation",
+              "none (all arrays have fixed size)"
+            ],
+            [
+              "Static ROM tables (bytes)",
+              "0"
+            ],
+            [
+              "Static RAM (bytes)",
+              "0"
+            ],
+            [
+              "Worst-case stack estimate, declared locals (bytes)",
+              "16"
+            ],
+            [
+              "Stack budget (bytes)",
+              "8192"
+            ],
+            [
+              "Within budget",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code."
+        }
+      ]
+    },
+    {
+      "title": "Conversion decisions",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Location",
+            "Kind",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "scale_q15.m:11",
+              "loop",
+              "for-loop over 'k' emitted with an integer counter (int32_t); its value is only used inside the loop."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

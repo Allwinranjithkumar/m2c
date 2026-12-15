@@ -1,0 +1,415 @@
+{
+  "kind": "validation",
+  "title": "Validation Report",
+  "project": {
+    "id": 3,
+    "name": "DFT magnitude spectrum (signal processing)",
+    "description": "Single-sided magnitude spectrum of a real 64-sample frame. A Hann window is applied before a direct DFT. mag(k) is the amplitude of bin k-1; peak_bin is the 1-based index of the largest bin."
+  },
+  "generated_at": "2026-12-15T12:33:12+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "dft_spectrum"
+  },
+  "record_ids": {
+    "analysis_id": 4,
+    "conversion_id": 7,
+    "validation_run_id": 7,
+    "optimization_run_id": 6
+  },
+  "sections": [
+    {
+      "title": "Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "warning",
+          "text": "Partially validated: some cases passed the comparison and some failed or could not be compared."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "partially validated"
+            ],
+            [
+              "Cases",
+              "20"
+            ],
+            [
+              "Passed",
+              "19"
+            ],
+            [
+              "Failed",
+              "1"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "2.377841529678011e+133 (case 13)"
+            ],
+            [
+              "Max relative error (case)",
+              "4.0 (case 17)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "4"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "no"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "20.2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Failures by classification",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Classification",
+            "Cases"
+          ],
+          "rows": [
+            [
+              "TOLERANCE_EXCEEDED_NOISE_FLOOR",
+              "1"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "x=[-5.45328, -3.66483, 5.94731, 3.52509, -2.17781, -3.34372, ... (64 values)]",
+              "mag=[0.0141309, 0.713476, 2.01136, 1.9307, 1.03802, 0.615943, ... (33 values)]; peak_bin=[3]; peak_mag=[2.01136]",
+              "mag=[0.0141309, 0.713476, 2.01136, 1.9307, 1.03802, 0.615943, ... (33 values)]; peak_bin=[3]; peak_mag=[2.01136]",
+              "3.33e-16",
+              "6.19e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "x=[-0.344768, -5.76042, -0.0873881, -5.07477, 6.76965, -6.39739, ... (64 values)]",
+              "mag=[0.644178, 0.785001, 0.298439, 0.592313, 0.438768, 0.445045, ... (33 values)]; peak_bin=[28]; peak_mag=[1.58167]",
+              "mag=[0.644178, 0.785001, 0.298439, 0.592313, 0.438768, 0.445045, ... (33 values)]; peak_bin=[28]; peak_mag=[1.58167]",
+              "3.33e-16",
+              "5.14e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "x=[-0.318304, -0.375445, 5.65143, 9.29119, 4.14193, -4.52527, ... (64 values)]",
+              "mag=[0.477869, 1.10658, 1.55449, 1.0991, 0.825412, 0.656304, ... (33 values)]; peak_bin=[8]; peak_mag=[1.9903]",
+              "mag=[0.477869, 1.10658, 1.55449, 1.0991, 0.825412, 0.656304, ... (33 values)]; peak_bin=[8]; peak_mag=[1.9903]",
+              "6.66e-16",
+              "1.16e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "x=[5.16442, 7.67535, -0.497377, -1.25391, -7.1377, -1.54515, ... (64 values)]",
+              "mag=[0.25105, 1.48922, 0.981273, 0.956918, 0.945391, 0.764732, ... (33 values)]; peak_bin=[9]; peak_mag=[1.66267]",
+              "mag=[0.25105, 1.48922, 0.981273, 0.956918, 0.945391, 0.764732, ... (33 values)]; peak_bin=[9]; peak_mag=[1.66267]",
+              "3.33e-16",
+              "5.61e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "x=[-8.56796, 2.49254, 5.57224, 0.220825, -0.445802, 5.44214, ... (64 values)]",
+              "mag=[0.0107577, 0.191924, 0.501433, 0.811208, 1.14293, 1.63272, ... (33 values)]; peak_bin=[16]; peak_mag=[2.01924]",
+              "mag=[0.0107577, 0.191924, 0.501433, 0.811208, 1.14293, 1.63272, ... (33 values)]; peak_bin=[16]; peak_mag=[2.01924]",
+              "4.44e-16",
+              "4.43e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "x=[-0.209762, -9.30541, -0.941865, -3.66765, -5.1363, -5.05146, ... (64 values)]",
+              "mag=[0.376103, 0.671844, 0.187302, 0.266293, 0.64051, 0.666992, ... (33 values)]; peak_bin=[28]; peak_mag=[2.33404]",
+              "mag=[0.376103, 0.671844, 0.187302, 0.266293, 0.64051, 0.666992, ... (33 values)]; peak_bin=[28]; peak_mag=[2.33404]",
+              "2.22e-16",
+              "6.16e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "x=[-1e+06, -1e+06, -1e+06, -1e+06, -1e+06, -1e+06, ... (64 values)]",
+              "mag=[492188, 503735, 5424.19, 2016.35, 1070.29, 665.879, ... (33 values)]; peak_bin=[2]; peak_mag=[503735]",
+              "mag=[492188, 503735, 5424.19, 2016.35, 1070.29, 665.879, ... (33 values)]; peak_bin=[2]; peak_mag=[503735]",
+              "2.29e-11",
+              "0.000227",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (64 values)]",
+              "mag=[492188, 503735, 5424.19, 2016.35, 1070.29, 665.879, ... (33 values)]; peak_bin=[2]; peak_mag=[503735]",
+              "mag=[492188, 503735, 5424.19, 2016.35, 1070.29, 665.879, ... (33 values)]; peak_bin=[2]; peak_mag=[503735]",
+              "2.29e-11",
+              "0.000227",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "x=[0, 0, 0, 0, 0, 0, ... (64 values)]",
+              "mag=[0, 0, 0, 0, 0, 0, ... (33 values)]; peak_bin=[1]; peak_mag=[0]",
+              "mag=[0, 0, 0, 0, 0, 0, ... (33 values)]; peak_bin=[1]; peak_mag=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "negative",
+              "x=[-7.46658, -3.82152, -9.81654, -1.17395, -4.35368, -4.74807, ... (64 values)]",
+              "mag=[2.56881, 2.89622, 0.306745, 0.397373, 0.185081, 0.395442, ... (33 values)]; peak_bin=[2]; peak_mag=[2.89622]",
+              "mag=[2.56881, 2.89622, 0.306745, 0.397373, 0.185081, 0.395442, ... (33 values)]; peak_bin=[2]; peak_mag=[2.89622]",
+              "2.22e-16",
+              "2.2e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "large",
+              "x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (64 values)]",
+              "mag=[492188, 503735, 5424.19, 2016.35, 1070.29, 665.879, ... (33 values)]; peak_bin=[2]; peak_mag=[503735]",
+              "mag=[492188, 503735, 5424.19, 2016.35, 1070.29, 665.879, ... (33 values)]; peak_bin=[2]; peak_mag=[503735]",
+              "2.29e-11",
+              "0.000227",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "tiny",
+              "x=[1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, ... (64 values)]",
+              "mag=[4.92188e-13, 5.03735e-13, 5.42419e-15, 2.01635e-15, 1.07029e-15, 6.65879e-16, ... (33 values)]; peak_bin=[2]; peak_mag=[5.03735e-13]",
+              "mag=[4.92188e-13, 5.03735e-13, 5.42419e-15, 2.01635e-15, 1.07029e-15, 6.65879e-16, ... (33 values)]; peak_bin=[2]; peak_mag=[5.03735e-13]",
+              "3.94e-29",
+              "0.0274",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "large",
+              "x=[1e+150, 1e+150, 1e+150, 1e+150, 1e+150, 1e+150, ... (64 values)]",
+              "mag=[4.92187e+149, 5.03735e+149, 5.42419e+147, 2.01635e+147, 1.07029e+147, 6.65879e+146, ... (33 values)]; peak_bin=[2]; peak_mag=[5.03735e+149]",
+              "mag=[4.92187e+149, 5.03735e+149, 5.42419e+147, 2.01635e+147, 1.07029e+147, 6.65879e+146, ... (33 values)]; peak_bin=[2]; peak_mag=[5.03735e+149]",
+              "2.38e+133",
+              "0.0105",
+              "abs 1e-12, rel 1e-09",
+              "fail",
+              "TOLERANCE_EXCEEDED_NOISE_FLOOR",
+              "mag(33): MATLAB 1.6004883760089628e+133, C 1.6172712658142733e+133 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
+            ],
+            [
+              "14",
+              "tiny",
+              "x=[4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, ... (64 values)]",
+              "mag=[0, 0, 0, 0, 0, 0, ... (33 values)]; peak_bin=[1]; peak_mag=[0]",
+              "mag=[0, 0, 0, 0, 0, 0, ... (33 values)]; peak_bin=[1]; peak_mag=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "pattern_impulse",
+              "x=[1, 0, 0, 0, 0, 0, ... (64 values)]",
+              "mag=[0, 0, 0, 0, 0, 0, ... (33 values)]; peak_bin=[1]; peak_mag=[0]",
+              "mag=[0, 0, 0, 0, 0, 0, ... (33 values)]; peak_bin=[1]; peak_mag=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "pattern_step",
+              "x=[1, 1, 1, 1, 1, 1, ... (64 values)]",
+              "mag=[0.492188, 0.503735, 0.00542419, 0.00201635, 0.00107029, 0.000665879, ... (33 values)]; peak_bin=[2]; peak_mag=[0.503735]",
+              "mag=[0.492188, 0.503735, 0.00542419, 0.00201635, 0.00107029, 0.000665879, ... (33 values)]; peak_bin=[2]; peak_mag=[0.503735]",
+              "7.11e-17",
+              "0.0117",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "pattern_alternating",
+              "x=[10, -10, 10, -10, 10, -10, ... (64 values)]",
+              "mag=[3.46945e-18, 1.91427e-05, 3.8518e-05, 5.83654e-05, 7.89387e-05, 0.000100514, ... (33 values)]; peak_bin=[32]; peak_mag=[5.03735]",
+              "mag=[1.73472e-17, 1.91427e-05, 3.8518e-05, 5.83654e-05, 7.89387e-05, 0.000100514, ... (33 values)]; peak_bin=[32]; peak_mag=[5.03735]",
+              "8.88e-16",
+              "4",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "pattern_ramp",
+              "x=[-10, -9.68254, -9.36508, -9.04762, -8.73016, -8.4127, ... (64 values)]",
+              "mag=[4.56991e-17, 2.35448, 0.583136, 0.143015, 0.0565223, 0.0279128, ... (33 values)]; peak_bin=[2]; peak_mag=[2.35448]",
+              "mag=[4.56991e-17, 2.35448, 0.583136, 0.143015, 0.0565223, 0.0279128, ... (33 values)]; peak_bin=[2]; peak_mag=[2.35448]",
+              "4.44e-16",
+              "5.22e-12",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "invalid",
+              "x=[nan, 1.28391, 6.53168, -9.43215, -8.76193, -3.11113, ... (64 values)]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "20",
+              "invalid",
+              "x=[inf, -6.77976, -9.87402, 7.09842, 7.15668, 7.44704, ... (64 values)]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1)."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

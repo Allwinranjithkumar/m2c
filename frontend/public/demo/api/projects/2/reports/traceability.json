@@ -1,0 +1,587 @@
+{
+  "kind": "traceability",
+  "title": "MATLAB to C Traceability Report",
+  "project": {
+    "id": 2,
+    "name": "Point transform (matrix operations)",
+    "description": "Rotate a set of 2-D points by theta and translate by t. Q        - transformed points (2x8) centroid - mean of the transformed points (2x1) spread   - distance of each point from the centroid (1x8)"
+  },
+  "generated_at": "2026-12-15T12:33:10+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "transform_points"
+  },
+  "record_ids": {
+    "analysis_id": 3,
+    "conversion_id": 8,
+    "validation_run_id": 8,
+    "optimization_run_id": 7
+  },
+  "sections": [
+    {
+      "title": "Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "transform_points",
+              "transform_points.m:1-19",
+              "transform_points",
+              "transform_points.c:9-93",
+              "external"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:10",
+              "* transform_points  (from transform_points.m, lines 1-19)"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:11",
+              "*   input  P: double 2x8"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:12",
+              "*   input  theta: double 1x1"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:13",
+              "*   input  t: double 2x1"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:14",
+              "*   output Q: double 2x8"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:15",
+              "*   output centroid: double 2x1"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:16",
+              "*   output spread: double 1x8"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:17",
+              "*/"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:18",
+              "void transform_points(const double P[16], double theta, const double t[2], double Q[16], double centroid[2], double spread[8])"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:19",
+              "{"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:20",
+              "double R[4];  /* 2x2 */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:21",
+              "int32_t k;  /* loop counter */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:22",
+              "double d[16];  /* 2x8 */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:23",
+              "int32_t k1;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:24",
+              "int32_t k2;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:25",
+              "int32_t k3;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:26",
+              "double acc4;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:27",
+              "double t5[2];  /* 2x1 temporary */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:28",
+              "int32_t k6;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:29",
+              "int32_t k7;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:30",
+              "int32_t k8;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:31",
+              "int32_t k9;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:32",
+              "double acc10;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:33",
+              "int32_t k11;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:34",
+              "int32_t k12;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:35",
+              "double t13[8];  /* 1x8 temporary */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:36",
+              "double t14[16];  /* 2x8 temporary */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:37",
+              "int32_t k15;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:38",
+              "int32_t k16;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:39",
+              "int32_t k17;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:40",
+              "double acc18;"
+            ],
+            [
+              "transform_points.m:11",
+              "R = [cos(theta) -sin(theta); sin(theta) cos(theta)];",
+              "transform_points.c:43",
+              "R[0] = cos(theta);"
+            ],
+            [
+              "transform_points.m:11",
+              "R = [cos(theta) -sin(theta); sin(theta) cos(theta)];",
+              "transform_points.c:44",
+              "R[2] = -sin(theta);"
+            ],
+            [
+              "transform_points.m:11",
+              "R = [cos(theta) -sin(theta); sin(theta) cos(theta)];",
+              "transform_points.c:45",
+              "R[1] = sin(theta);"
+            ],
+            [
+              "transform_points.m:11",
+              "R = [cos(theta) -sin(theta); sin(theta) cos(theta)];",
+              "transform_points.c:46",
+              "R[3] = cos(theta);"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:48",
+              "for (k2 = 0; k2 < 8; k2++) {"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:49",
+              "for (k1 = 0; k1 < 2; k1++) {"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:50",
+              "acc4 = 0.0;"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:51",
+              "for (k3 = 0; k3 < 2; k3++) {"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:52",
+              "acc4 += R[k1 + k3 * 2] * P[k3 + k2 * 2];"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:53",
+              "}"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:54",
+              "Q[k1 + k2 * 2] = acc4;"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:55",
+              "}"
+            ],
+            [
+              "transform_points.m:12",
+              "Q = R * P;",
+              "transform_points.c:56",
+              "}"
+            ],
+            [
+              "transform_points.m:13",
+              "for k = 1:size(Q, 2)",
+              "transform_points.c:58",
+              "for (k = 1; k <= 8; k++) {"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:60",
+              "for (k6 = 0; k6 < 2; k6++) {"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:61",
+              "t5[k6] = Q[k6 + (k - 1) * 2] + t[k6];"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:62",
+              "}"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:63",
+              "for (k7 = 0; k7 < 2; k7++) {"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:64",
+              "Q[k7 + (k - 1) * 2] = t5[k7];"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:65",
+              "}"
+            ],
+            [
+              "transform_points.m:14",
+              "Q(:, k) = Q(:, k) + t;",
+              "transform_points.c:66",
+              "}"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:68",
+              "for (k8 = 0; k8 < 2; k8++) {"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:69",
+              "acc10 = 0.0;"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:70",
+              "for (k9 = 0; k9 < 8; k9++) {"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:71",
+              "acc10 += Q[k8 + k9 * 2];"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:72",
+              "}"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:73",
+              "centroid[k8] = acc10 / 8.0;"
+            ],
+            [
+              "transform_points.m:16",
+              "centroid = mean(Q, 2);",
+              "transform_points.c:74",
+              "}"
+            ],
+            [
+              "transform_points.m:17",
+              "d = Q - repmat(centroid, 1, size(Q, 2));",
+              "transform_points.c:76",
+              "for (k11 = 0; k11 < 16; k11++) {"
+            ],
+            [
+              "transform_points.m:17",
+              "d = Q - repmat(centroid, 1, size(Q, 2));",
+              "transform_points.c:77",
+              "d[k11] = Q[k11] - centroid[(((k11) % 2) % 2) + ((((k11) / 2) % 1) * 2)];"
+            ],
+            [
+              "transform_points.m:17",
+              "d = Q - repmat(centroid, 1, size(Q, 2));",
+              "transform_points.c:78",
+              "}"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:80",
+              "for (k15 = 0; k15 < 16; k15++) {"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:81",
+              "t14[k15] = pow(d[k15], 2.0);"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:82",
+              "}"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:83",
+              "for (k16 = 0; k16 < 8; k16++) {"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:84",
+              "acc18 = 0.0;"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:85",
+              "for (k17 = 0; k17 < 2; k17++) {"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:86",
+              "acc18 += t14[k17 + k16 * 2];"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:87",
+              "}"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:88",
+              "t13[k16] = acc18;"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:89",
+              "}"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:90",
+              "for (k12 = 0; k12 < 8; k12++) {"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:91",
+              "spread[k12] = sqrt(t13[k12]);"
+            ],
+            [
+              "transform_points.m:18",
+              "spread = sqrt(sum(d .^ 2, 1));",
+              "transform_points.c:92",
+              "}"
+            ],
+            [
+              "transform_points.m:19",
+              "end",
+              "transform_points.c:93",
+              "}"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:96",
+              "int transform_points_validate_inputs(const double P[16], double theta, const double t[2])"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:97",
+              "{"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:98",
+              "(void)P;  /* no validators */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:99",
+              "(void)theta;  /* no validators */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:100",
+              "(void)t;  /* no validators */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:101",
+              "{ double v = (double)theta; if (!isfinite(v)) { return 2; } }  /* mustBeFinite */"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:102",
+              "return 0;"
+            ],
+            [
+              "transform_points.m:1",
+              "function [Q, centroid, spread] = transform_points(P, theta, t)",
+              "transform_points.c:103",
+              "}"
+            ]
+          ],
+          "caption": "84 C lines traced to MATLAB source lines"
+        }
+      ]
+    }
+  ]
+}

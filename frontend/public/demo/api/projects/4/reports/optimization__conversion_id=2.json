@@ -1,0 +1,351 @@
+{
+  "kind": "optimization",
+  "title": "Optimization Report",
+  "project": {
+    "id": 4,
+    "name": "15-tap FIR filter (digital filter)",
+    "description": "15-tap low-pass FIR filter (Hamming-windowed sinc, cutoff 0.2*fs). Direct-form convolution with zero initial conditions; the output has the same length as the input, like filter(h, 1, x)."
+  },
+  "generated_at": "2026-12-15T12:33:24+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "fir_filter"
+  },
+  "record_ids": {
+    "analysis_id": 9,
+    "conversion_id": 2,
+    "validation_run_id": 2,
+    "optimization_run_id": 2
+  },
+  "sections": [
+    {
+      "title": "Run",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Options",
+              "licm, cse, precision_single"
+            ],
+            [
+              "Status",
+              "completed"
+            ],
+            [
+              "Duration (s)",
+              "31.9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Findings",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Id",
+            "Category",
+            "Severity",
+            "Location",
+            "Finding",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "F1",
+              "unnecessary loop",
+              "low",
+              "fir_filter:13",
+              "Initialisation overwritten. 'y' is filled with zeros at line 13 and every element is then assigned by the loop at line 14 before being read.",
+              "The preallocation is still required by MATLAB semantics, but in C the fill loop can be removed by hand if the loop always runs to completion."
+            ],
+            [
+              "F2",
+              "memory",
+              "info",
+              "",
+              "Stack usage (declared locals). Worst-case call path declares 20 bytes of local data (budget 8192 bytes).",
+              "Within budget."
+            ],
+            [
+              "F3",
+              "memory",
+              "info",
+              "",
+              "Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).",
+              "None needed."
+            ],
+            [
+              "F4",
+              "deployment risk",
+              "medium",
+              "",
+              "Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.",
+              "Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it."
+            ],
+            [
+              "F5",
+              "precision / robustness",
+              "medium",
+              "fir_filter:18",
+              "Index hazard. computed index into 'x' may fall outside 1..128",
+              "Keep bounds checks enabled during validation; prove the range or clamp the index."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Regression",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Variant",
+            "Status",
+            "Passed",
+            "Failed",
+            "Not compared",
+            "Max abs err"
+          ],
+          "rows": [
+            [
+              "original",
+              "validated",
+              "20",
+              "0",
+              "0",
+              "1.82e+134"
+            ],
+            [
+              "optimized",
+              "partially_validated",
+              "19",
+              "1",
+              "0",
+              "0.0455"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Cases with bit-identical outputs",
+              "4 of 20"
+            ],
+            [
+              "Cases that newly fail after optimization",
+              "13"
+            ],
+            [
+              "Regression passed",
+              "no"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Execution time",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host",
+              "this server (x86-64)"
+            ],
+            [
+              "Original, best of runs (ns/call)",
+              "424"
+            ],
+            [
+              "Optimized, best of runs (ns/call)",
+              "488"
+            ],
+            [
+              "Change of the median per-round ratio (%)",
+              "8.06"
+            ],
+            [
+              "Round-to-round spread of one variant (%)",
+              "59.9"
+            ],
+            [
+              "Interleaved rounds",
+              "5"
+            ],
+            [
+              "Verdict",
+              "no measurable difference"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A change is reported only when every round points the same way and the change is larger than both the spread between rounds of the same code and 3 %."
+        },
+        {
+          "type": "p",
+          "text": "Times are per call of the entry point on the build server, not on the embedded target."
+        }
+      ]
+    },
+    {
+      "title": "Code size (bytes, -Os object files)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            ".text before",
+            ".text after",
+            ".rodata before",
+            ".rodata after",
+            ".data before",
+            ".data after",
+            ".bss before",
+            ".bss after"
+          ],
+          "rows": [
+            [
+              "host",
+              "178",
+              "178",
+              "120",
+              "60",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m4",
+              "168",
+              "146",
+              "120",
+              "60",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m0",
+              "148",
+              "144",
+              "120",
+              "60",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "riscv32",
+              "340",
+              "216",
+              "120",
+              "60",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Stack frames (bytes, from compiler assembly)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            "Function",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "host",
+              "fir_filter",
+              "112",
+              "64"
+            ],
+            [
+              "host",
+              "fir_filter_validate_inputs",
+              "64",
+              "64"
+            ],
+            [
+              "cortex-m4",
+              "fir_filter",
+              "64",
+              "56"
+            ],
+            [
+              "cortex-m4",
+              "fir_filter_validate_inputs",
+              "8",
+              "8"
+            ],
+            [
+              "cortex-m0",
+              "fir_filter",
+              "56",
+              "56"
+            ],
+            [
+              "cortex-m0",
+              "fir_filter_validate_inputs",
+              "16",
+              "24"
+            ],
+            [
+              "riscv32",
+              "fir_filter",
+              "64",
+              "16"
+            ],
+            [
+              "riscv32",
+              "fir_filter_validate_inputs",
+              "16",
+              "16"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

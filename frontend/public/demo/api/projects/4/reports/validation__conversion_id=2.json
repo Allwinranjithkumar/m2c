@@ -1,0 +1,396 @@
+{
+  "kind": "validation",
+  "title": "Validation Report",
+  "project": {
+    "id": 4,
+    "name": "15-tap FIR filter (digital filter)",
+    "description": "15-tap low-pass FIR filter (Hamming-windowed sinc, cutoff 0.2*fs). Direct-form convolution with zero initial conditions; the output has the same length as the input, like filter(h, 1, x)."
+  },
+  "generated_at": "2026-12-15T12:33:24+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "fir_filter"
+  },
+  "record_ids": {
+    "analysis_id": 9,
+    "conversion_id": 2,
+    "validation_run_id": 2,
+    "optimization_run_id": 2
+  },
+  "sections": [
+    {
+      "title": "Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "info",
+          "text": "Numerically validated: every case was compared against the reference and passed."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "validated"
+            ],
+            [
+              "Cases",
+              "20"
+            ],
+            [
+              "Passed",
+              "20"
+            ],
+            [
+              "Failed",
+              "0"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "1.8170968107390172e+134 (case 13)"
+            ],
+            [
+              "Max relative error (case)",
+              "4.992918122654889e-14 (case 3)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "4.99e-14"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "yes"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "2.87"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "x=[-5.45328, -3.66483, 5.94731, 3.52509, -2.17781, -3.34372, ... (128 values)]",
+              "y=[-0.0116239, -0.0422489, -0.0104663, 0.225125, 0.356402, -0.491357, ... (128 values)]",
+              "y=[-0.0116239, -0.0422489, -0.0104663, 0.225125, 0.356402, -0.491357, ... (128 values)]",
+              "1.78e-15",
+              "2.3e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "x=[-0.318304, -0.375445, 5.65143, 9.29119, 4.14193, -4.52527, ... (128 values)]",
+              "y=[-0.000678477, -0.00281035, 0.00967533, 0.0660027, 0.09261, -0.179636, ... (128 values)]",
+              "y=[-0.000678477, -0.00281035, 0.00967533, 0.0660027, 0.09261, -0.179636, ... (128 values)]",
+              "1.78e-15",
+              "2.87e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "x=[-8.56796, 2.49254, 5.57224, 0.220825, -0.445802, 5.44214, ... (128 values)]",
+              "y=[-0.018263, -0.0487932, 0.0276177, 0.318553, 0.260312, -0.935359, ... (128 values)]",
+              "y=[-0.018263, -0.0487932, 0.0276177, 0.318553, 0.260312, -0.935359, ... (128 values)]",
+              "1.78e-15",
+              "4.99e-14",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "x=[-6.96658, -3.32152, 9.31654, 0.673946, 3.85368, -4.24807, ... (128 values)]",
+              "y=[-0.0148495, -0.0510735, -0.00111664, 0.29029, 0.400353, -0.696832, ... (128 values)]",
+              "y=[-0.0148495, -0.0510735, -0.00111664, 0.29029, 0.400353, -0.696832, ... (128 values)]",
+              "8.88e-16",
+              "1.04e-14",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "x=[9.87636, -2.388, -6.64063, 8.07622, -1.71243, -0.95441, ... (128 values)]",
+              "y=[0.0210518, 0.0572785, -0.0292348, -0.350815, -0.26822, 1.06328, ... (128 values)]",
+              "y=[0.0210518, 0.0572785, -0.0292348, -0.350815, -0.26822, 1.06328, ... (128 values)]",
+              "8.88e-16",
+              "5.51e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "x=[1.67017, -2.18625, 7.21378, -3.76494, 0.395665, -8.35843, ... (128 values)]",
+              "y=[0.00356004, 0.00588697, 0.00157038, -0.0176158, -0.0174461, -0.0374144, ... (128 values)]",
+              "y=[0.00356004, 0.00588697, 0.00157038, -0.0176158, -0.0174461, -0.0374144, ... (128 values)]",
+              "1.33e-15",
+              "2.71e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "x=[-1e+06, -1e+06, -1e+06, -1e+06, -1e+06, -1e+06, ... (128 values)]",
+              "y=[-2131.54, -8446.48, -8446.48, 24571.2, 64506.6, -12597, ... (128 values)]",
+              "y=[-2131.54, -8446.48, -8446.48, 24571.2, 64506.6, -12597, ... (128 values)]",
+              "2.33e-10",
+              "2.35e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (128 values)]",
+              "y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]",
+              "y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]",
+              "2.33e-10",
+              "2.35e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "x=[0, 0, 0, 0, 0, 0, ... (128 values)]",
+              "y=[0, 0, 0, 0, 0, 0, ... (128 values)]",
+              "y=[0, 0, 0, 0, 0, 0, ... (128 values)]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "negative",
+              "x=[-5.55675, -6.86015, -2.3863, -5.27453, -1.8866, -7.32215, ... (128 values)]",
+              "y=[-0.0118444, -0.0497133, -0.048408, 0.157159, 0.411088, -0.103214, ... (128 values)]",
+              "y=[-0.0118444, -0.0497133, -0.048408, 0.157159, 0.411088, -0.103214, ... (128 values)]",
+              "1.78e-15",
+              "2.69e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "large",
+              "x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (128 values)]",
+              "y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]",
+              "y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]",
+              "2.33e-10",
+              "2.35e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "tiny",
+              "x=[1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, ... (128 values)]",
+              "y=[2.13154e-15, 8.44648e-15, 8.44648e-15, -2.45712e-14, -6.45066e-14, 1.2597e-14, ... (128 values)]",
+              "y=[2.13154e-15, 8.44648e-15, 8.44648e-15, -2.45712e-14, -6.45066e-14, 1.2597e-14, ... (128 values)]",
+              "5.05e-29",
+              "5.01e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "large",
+              "x=[1e+150, 1e+150, 1e+150, 1e+150, 1e+150, 1e+150, ... (128 values)]",
+              "y=[2.13154e+147, 8.44648e+147, 8.44648e+147, -2.45712e+148, -6.45066e+148, 1.2597e+148, ... (128 values)]",
+              "y=[2.13154e+147, 8.44648e+147, 8.44648e+147, -2.45712e+148, -6.45066e+148, 1.2597e+148, ... (128 values)]",
+              "1.82e+134",
+              "4.51e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "14",
+              "tiny",
+              "x=[4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, ... (128 values)]",
+              "y=[0, 0, 0, 0, 0, 0, ... (128 values)]",
+              "y=[0, 0, 0, -0, -0, 0, ... (128 values)]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "pattern_impulse",
+              "x=[1, 0, 0, 0, 0, 0, ... (128 values)]",
+              "y=[0.00213154, 0.00631494, 0, -0.0330177, -0.0399354, 0.0771036, ... (128 values)]",
+              "y=[0.00213154, 0.00631494, 0, -0.0330177, -0.0399354, 0.0771036, ... (128 values)]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "pattern_step",
+              "x=[1, 1, 1, 1, 1, 1, ... (128 values)]",
+              "y=[0.00213154, 0.00844648, 0.00844648, -0.0245712, -0.0645066, 0.012597, ... (128 values)]",
+              "y=[0.00213154, 0.00844648, 0.00844648, -0.0245712, -0.0645066, 0.012597, ... (128 values)]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "pattern_alternating",
+              "x=[10, -10, 10, -10, 10, -10, ... (128 values)]",
+              "y=[0.0213154, 0.041834, -0.041834, -0.288343, -0.111012, 0.882048, ... (128 values)]",
+              "y=[0.0213154, 0.041834, -0.041834, -0.288343, -0.111012, 0.882048, ... (128 values)]",
+              "1.11e-16",
+              "1.9e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "pattern_ramp",
+              "x=[-10, -9.84252, -9.68504, -9.52756, -9.37008, -9.2126, ... (128 values)]",
+              "y=[-0.0213154, -0.0841292, -0.082799, 0.248708, 0.644193, -0.137002, ... (128 values)]",
+              "y=[-0.0213154, -0.0841292, -0.082799, 0.248708, 0.644193, -0.137002, ... (128 values)]",
+              "1.78e-15",
+              "3.37e-16",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "invalid",
+              "x=[nan, -8.20927, 2.1566, -0.0451888, -4.13724, 2.36357, ... (128 values)]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "20",
+              "invalid",
+              "x=[inf, 1.04313, -0.840643, 6.27165, -4.71753, -5.05586, ... (128 values)]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1)."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

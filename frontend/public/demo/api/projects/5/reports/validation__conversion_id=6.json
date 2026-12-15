@@ -1,0 +1,526 @@
+{
+  "kind": "validation",
+  "title": "Validation Report",
+  "project": {
+    "id": 5,
+    "name": "PID step response (control system)",
+    "description": "Discrete PID controller driving a first-order plant. Unit step set point, sample time 10 ms, plant gain 2 and time constant 0.25 s, actuator limited to +/-5 with conditional-integration anti-windup. Returns the plant output y and the controller output u for 200 samples."
+  },
+  "generated_at": "2026-12-15T12:33:16+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "pid_step_response"
+  },
+  "record_ids": {
+    "analysis_id": 5,
+    "conversion_id": 6,
+    "validation_run_id": 6,
+    "optimization_run_id": 5
+  },
+  "sections": [
+    {
+      "title": "Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "info",
+          "text": "Numerically validated: every case was compared against the reference and passed."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "validated"
+            ],
+            [
+              "Cases",
+              "30"
+            ],
+            [
+              "Passed",
+              "30"
+            ],
+            [
+              "Failed",
+              "0"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "7.771561172376096e-16 (case 21)"
+            ],
+            [
+              "Max relative error (case)",
+              "1.7888467092651947e-15 (case 20)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "1.79e-15"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "no"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "17.9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "Kp=[4.54672]; Ki=[6.33517]; Kd=[15.9473]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "Kp=[13.5251]; Ki=[7.82219]; Kd=[6.65628]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "Kp=[11.9662]; Ki=[3.73468]; Kd=[13.4551]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "Kp=[18.8361]; Ki=[4.96491]; Kd=[18.9776]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "Kp=[13.3447]; Ki=[1.91796]; Kd=[8.83679]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "Kp=[17.7296]; Ki=[13.9491]; Kd=[6.52946]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "Kp=[0]; Ki=[1.63189]; Kd=[3.19791]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "Kp=[20]; Ki=[9.30386]; Kd=[5.32842]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "Kp=[0]; Ki=[3.86589]; Kd=[2.58938]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "large",
+              "Kp=[1e+06]; Ki=[11.9714]; Kd=[17.0948]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "6.66e-16",
+              "1.16e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "tiny",
+              "Kp=[1e-12]; Ki=[18.6398]; Kd=[14.4956]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "boundary_min",
+              "Kp=[18.5868]; Ki=[0]; Kd=[18.7535]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "boundary_max",
+              "Kp=[9.89976]; Ki=[20]; Kd=[9.03557]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "14",
+              "zero",
+              "Kp=[13.3008]; Ki=[0]; Kd=[18.0691]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "large",
+              "Kp=[5.14148]; Ki=[1e+06]; Kd=[5.17707]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "6.66e-16",
+              "1.2e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "tiny",
+              "Kp=[7.10893]; Ki=[1e-12]; Kd=[12.5721]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "boundary_min",
+              "Kp=[1.36175]; Ki=[12.3366]; Kd=[0]",
+              "y=[0.116465, 0.224473, 0.324215, 0.415933, 0.49991, 0.576465, ... (200 values)]; u=[1.48512, 1.43552, 1.38411, 1.33166, 1.27882, 1.22615, ... (200 values)]",
+              "y=[0.116465, 0.224473, 0.324215, 0.415933, 0.49991, 0.576465, ... (200 values)]; u=[1.48512, 1.43552, 1.38411, 1.33166, 1.27882, 1.22615, ... (200 values)]",
+              "7.77e-16",
+              "1.55e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "boundary_max",
+              "Kp=[6.08777]; Ki=[8.81774]; Kd=[20]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "zero",
+              "Kp=[4.35858]; Ki=[9.48666]; Kd=[0]",
+              "y=[0.349244, 0.570262, 0.710266, 0.799082, 0.855552, 0.891581, ... (200 values)]; u=[4.45344, 2.99297, 2.07041, 1.48768, 1.11963, 0.887205, ... (200 values)]",
+              "y=[0.349244, 0.570262, 0.710266, 0.799082, 0.855552, 0.891581, ... (200 values)]; u=[4.45344, 2.99297, 2.07041, 1.48768, 1.11963, 0.887205, ... (200 values)]",
+              "6.66e-16",
+              "1.24e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "20",
+              "large",
+              "Kp=[5.10465]; Ki=[5.95131]; Kd=[1e+06]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "21",
+              "tiny",
+              "Kp=[5.21158]; Ki=[9.65523]; Kd=[1e-12]",
+              "y=[0.392106, 0.629779, 0.7638, 0.83958, 0.882632, 0.907289, ... (200 values)]; u=[5, 3.22679, 2.02388, 1.34822, 0.968777, 0.755739, ... (200 values)]",
+              "y=[0.392106, 0.629779, 0.7638, 0.83958, 0.882632, 0.907289, ... (200 values)]; u=[5, 3.22679, 2.02388, 1.34822, 0.968777, 0.755739, ... (200 values)]",
+              "7.77e-16",
+              "1.56e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "22",
+              "invalid",
+              "Kp=[-1]; Ki=[4.92523]; Kd=[16.7697]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "23",
+              "invalid",
+              "Kp=[nan]; Ki=[17.2431]; Kd=[3.56599]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "24",
+              "invalid",
+              "Kp=[inf]; Ki=[12.2224]; Kd=[4.1831]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "25",
+              "invalid",
+              "Kp=[15.1974]; Ki=[-1]; Kd=[1.71143]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "26",
+              "invalid",
+              "Kp=[12.3611]; Ki=[nan]; Kd=[12.6905]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "27",
+              "invalid",
+              "Kp=[3.48748]; Ki=[inf]; Kd=[13.6965]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "28",
+              "invalid",
+              "Kp=[1.61743]; Ki=[17.5015]; Kd=[-1]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 3)."
+            ],
+            [
+              "29",
+              "invalid",
+              "Kp=[12.3679]; Ki=[6.26211]; Kd=[nan]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 3)."
+            ],
+            [
+              "30",
+              "invalid",
+              "Kp=[0.194243]; Ki=[4.20086]; Kd=[inf]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 3)."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

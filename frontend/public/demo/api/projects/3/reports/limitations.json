@@ -1,0 +1,124 @@
+{
+  "kind": "limitations",
+  "title": "Assumptions and Limitations Report",
+  "project": {
+    "id": 3,
+    "name": "DFT magnitude spectrum (signal processing)",
+    "description": "Single-sided magnitude spectrum of a real 64-sample frame. A Hann window is applied before a direct DFT. mag(k) is the amplitude of bin k-1; peak_bin is the 1-based index of the largest bin."
+  },
+  "generated_at": "2026-12-15T12:33:12+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "dft_spectrum"
+  },
+  "record_ids": {
+    "analysis_id": 4,
+    "conversion_id": 7,
+    "validation_run_id": 7,
+    "optimization_run_id": 6
+  },
+  "sections": [
+    {
+      "title": "General limitations",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Topic",
+            "Limitation"
+          ],
+          "rows": [
+            [
+              "Language subset",
+              "Only the documented fixed-size MATLAB subset is converted: non-complex double, single, integer and logical scalars, vectors and matrices whose sizes are known at conversion time. Cell arrays, structs, strings, classes, complex numbers, dynamic growth, recursion, global/persistent variables and dynamic evaluation are rejected with a diagnostic, never approximated."
+            ],
+            [
+              "Entry-point types",
+              "Input sizes and classes come from the entry function's arguments block. Without one, conversion stops, because C needs fixed types."
+            ],
+            [
+              "Reference validation",
+              "Numerical validation means the generated C was compiled, executed in the sandbox and compared case by case against outputs computed by MATLAB from the original source. When MATLAB is not available, results are labelled 'executed, not validated'. GNU Octave, when used, is a different implementation and its outputs are labelled as Octave results, not MATLAB results."
+            ],
+            [
+              "Tolerances",
+              "Floating-point outputs are compared with absolute and relative tolerances; integer and logical outputs must match exactly. A pass means agreement within the tolerance shown, not bit identity."
+            ],
+            [
+              "Linear solves",
+              "mldivide (A\\b) is generated as Gaussian elimination with partial pivoting. MATLAB selects LU, Cholesky or LDL depending on matrix structure. Well-conditioned systems agree to rounding error; singular or nearly singular systems can produce different Inf/NaN patterns or values."
+            ],
+            [
+              "Transcendental functions",
+              "sin, cos, exp, log, sqrt, pow and similar calls use the target C library. Results can differ from MATLAB in the last bits; the validation tolerance covers this."
+            ],
+            [
+              "Cross targets",
+              "Builds for Cortex-M4, Cortex-M0 and RV32 are compile-only checks (object code, size and stack estimates). Nothing is executed on those architectures and there is no hardware-in-the-loop testing."
+            ],
+            [
+              "Timing",
+              "Execution times are measured on the analysis server (x86-64) with repeated runs. They show a relative change between two variants on that host, not the timing on an embedded target."
+            ],
+            [
+              "Stack estimates",
+              "Stack figures are the frame size of each function, read from the compiler's assembly. They are not summed along call chains and exclude interrupt usage and C library internals; the code generator's own per-function estimate of local array storage is reported separately."
+            ],
+            [
+              "Sandbox",
+              "Generated code is compiled and run in a separate process with a job object (Windows) or resource limits (POSIX): CPU time, memory, process count and a wall-clock timeout. On Windows the job object does not block network access; the generated C cannot open sockets because the source gate rejects any header other than math.h, stdint.h, stdbool.h, stddef.h, float.h and limits.h and any use of operating-system functions. A process started through a broker (for example an app execution alias) is not held by the job object; generated C cannot start processes. For stronger isolation run the worker on a separate host or in a container without network."
+            ],
+            [
+              "Access control",
+              "The service has no user accounts or authentication. Run it on a trusted network or behind an authenticating reverse proxy."
+            ],
+            [
+              "AI assistance",
+              "AI output is advisory text only. It never changes generated code, and any code it suggests must go through conversion, compilation and validation like any other MATLAB change."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Project-specific assumptions",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Item"
+          ],
+          "rows": [
+            [
+              "The latest validation status is 'partially validated'."
+            ],
+            [
+              "1 numerical hazard(s) were found; see the analysis report."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

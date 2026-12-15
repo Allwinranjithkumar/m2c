@@ -1,0 +1,15 @@
+# Versions used during development (Python 3.11.9)
+fastapi==0.116.1
+uvicorn==0.57.0
+sqlalchemy==2.0.49
+pydantic==2.14.4
+python-multipart==0.0.34
+jinja2==3.1.6
+numpy==2.4.6
+reportlab==5.1.3
+ziglang==0.17.1        # bundled clang (zig cc); a system gcc or clang is used if this is missing
+anthropic==2.21.0      # optional AI notes
+# PostgreSQL (optional): psycopg[binary]
+# tests
+pytest==9.2.0
+httpx==0.29.0

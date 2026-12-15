@@ -1,0 +1,468 @@
+{
+  "kind": "optimization",
+  "title": "Optimization Report",
+  "project": {
+    "id": 3,
+    "name": "DFT magnitude spectrum (signal processing)",
+    "description": "Single-sided magnitude spectrum of a real 64-sample frame. A Hann window is applied before a direct DFT. mag(k) is the amplitude of bin k-1; peak_bin is the 1-based index of the largest bin."
+  },
+  "generated_at": "2026-12-15T12:33:13+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "dft_spectrum"
+  },
+  "record_ids": {
+    "analysis_id": 4,
+    "conversion_id": 7,
+    "validation_run_id": 7,
+    "optimization_run_id": 6
+  },
+  "sections": [
+    {
+      "title": "Run",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Options",
+              "licm, cse"
+            ],
+            [
+              "Status",
+              "completed"
+            ],
+            [
+              "Duration (s)",
+              "42.2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Findings",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Id",
+            "Category",
+            "Severity",
+            "Location",
+            "Finding",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "F1",
+              "redundant computation",
+              "medium",
+              "dft_spectrum:17",
+              "Loop-invariant expression. '((2.0*pi)*(k-1.0))' inside the loop at line 16 does not change between iterations.",
+              "Compute it once before the loop (transform 'licm'). Optimising C compilers often do this already at -O2; the benchmark shows whether it matters for this build."
+            ],
+            [
+              "F2",
+              "unnecessary loop",
+              "low",
+              "dft_spectrum:12",
+              "Initialisation overwritten. 'mag' is filled with zeros at line 12 and every element is then assigned by the loop at line 13 before being read.",
+              "The preallocation is still required by MATLAB semantics, but in C the fill loop can be removed by hand if the loop always runs to completion."
+            ],
+            [
+              "F3",
+              "computational cost",
+              "info",
+              "dft_spectrum:9",
+              "Division by a constant. Division by 2 at line 9.",
+              "Multiply by the reciprocal (transform 'recip_div'). Exact here because the divisor is a power of two."
+            ],
+            [
+              "F4",
+              "computational cost",
+              "info",
+              "dft_spectrum:17",
+              "Division by a constant. Division by 64 at line 17.",
+              "Multiply by the reciprocal (transform 'recip_div'). Exact here because the divisor is a power of two."
+            ],
+            [
+              "F5",
+              "computational cost",
+              "info",
+              "dft_spectrum:21",
+              "Division by a constant. Division by 64 at line 21.",
+              "Multiply by the reciprocal (transform 'recip_div'). Exact here because the divisor is a power of two."
+            ],
+            [
+              "F6",
+              "computational cost",
+              "low",
+              "dft_spectrum:21",
+              "pow() with a small integer exponent. x^2 at line 21 is generated as a pow() call.",
+              "Replace with multiplication (transform 'strength_reduce'); the result is identical because both are correctly rounded."
+            ],
+            [
+              "F7",
+              "computational cost",
+              "low",
+              "dft_spectrum:21",
+              "pow() with a small integer exponent. x^2 at line 21 is generated as a pow() call.",
+              "Replace with multiplication (transform 'strength_reduce'); the result is identical because both are correctly rounded."
+            ],
+            [
+              "F8",
+              "computational cost",
+              "info",
+              "hann_window:30",
+              "Division by a constant. Division by 63 at line 30.",
+              "Multiply by the reciprocal (transform 'recip_div'). Not bit-identical: the reciprocal is rounded, so results can differ by about one ulp; validation measures the difference."
+            ],
+            [
+              "F9",
+              "memory",
+              "info",
+              "",
+              "Stack usage (declared locals). Worst-case call path declares 1880 bytes of local data (budget 8192 bytes).",
+              "Within budget."
+            ],
+            [
+              "F10",
+              "memory",
+              "low",
+              "dft_spectrum",
+              "Large local array. w in dft_spectrum occupies 512 bytes (local).",
+              "Consider static allocation, a smaller type (single precision), or reusing a buffer."
+            ],
+            [
+              "F11",
+              "memory",
+              "low",
+              "dft_spectrum",
+              "Large local array. xw in dft_spectrum occupies 512 bytes (local).",
+              "Consider static allocation, a smaller type (single precision), or reusing a buffer."
+            ],
+            [
+              "F12",
+              "unnecessary copying",
+              "low",
+              "dft_spectrum",
+              "Temporary arrays. dft_spectrum uses 248 bytes of temporaries created for non-element-wise operations or to protect against aliasing (e.g. y = y(end:-1:1)).",
+              "Writing the operation as an explicit loop in MATLAB can remove the temporary."
+            ],
+            [
+              "F13",
+              "memory",
+              "low",
+              "hann_window",
+              "Large local array. n in hann_window occupies 512 bytes (local).",
+              "Consider static allocation, a smaller type (single precision), or reusing a buffer."
+            ],
+            [
+              "F14",
+              "memory",
+              "info",
+              "",
+              "Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).",
+              "None needed."
+            ],
+            [
+              "F15",
+              "deployment risk",
+              "medium",
+              "",
+              "Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.",
+              "Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it."
+            ],
+            [
+              "F16",
+              "deployment risk",
+              "info",
+              "",
+              "Math library functions. The code calls cos, sin, sqrt from <math.h>. Each pulls library code into the image and their accuracy depends on the target C library (MATLAB uses its own implementations).",
+              "Check the target libm accuracy; validation on the host measures the difference against MATLAB."
+            ],
+            [
+              "F17",
+              "precision / robustness",
+              "medium",
+              "dft_spectrum:21",
+              "Domain hazard. sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN",
+              "Restrict the input range with validators or clamp the argument."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Applied transformations",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Pass",
+            "Location",
+            "Change"
+          ],
+          "rows": [
+            [
+              "licm",
+              "dft_spectrum:17",
+              "((2.0*pi)*(k-1.0))"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Regression",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Variant",
+            "Status",
+            "Passed",
+            "Failed",
+            "Not compared",
+            "Max abs err"
+          ],
+          "rows": [
+            [
+              "original",
+              "partially_validated",
+              "19",
+              "1",
+              "0",
+              "2.38e+133"
+            ],
+            [
+              "optimized",
+              "partially_validated",
+              "19",
+              "1",
+              "0",
+              "2.38e+133"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Cases with bit-identical outputs",
+              "20 of 20"
+            ],
+            [
+              "Cases that newly fail after optimization",
+              "none"
+            ],
+            [
+              "Regression passed",
+              "yes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Execution time",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host",
+              "this server (x86-64)"
+            ],
+            [
+              "Original, best of runs (ns/call)",
+              "9.04e+04"
+            ],
+            [
+              "Optimized, best of runs (ns/call)",
+              "9.46e+04"
+            ],
+            [
+              "Change of the median per-round ratio (%)",
+              "-2.63"
+            ],
+            [
+              "Round-to-round spread of one variant (%)",
+              "50.3"
+            ],
+            [
+              "Interleaved rounds",
+              "5"
+            ],
+            [
+              "Verdict",
+              "no measurable difference"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A change is reported only when every round points the same way and the change is larger than both the spread between rounds of the same code and 3 %."
+        },
+        {
+          "type": "p",
+          "text": "Times are per call of the entry point on the build server, not on the embedded target."
+        }
+      ]
+    },
+    {
+      "title": "Code size (bytes, -Os object files)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            ".text before",
+            ".text after",
+            ".rodata before",
+            ".rodata after",
+            ".data before",
+            ".data after",
+            ".bss before",
+            ".bss after"
+          ],
+          "rows": [
+            [
+              "host",
+              "736",
+              "736",
+              "116",
+              "116",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m4",
+              "656",
+              "656",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m0",
+              "612",
+              "612",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "riscv32",
+              "1180",
+              "1180",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Stack frames (bytes, from compiler assembly)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            "Function",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "host",
+              "dft_spectrum",
+              "1248",
+              "1248"
+            ],
+            [
+              "host",
+              "dft_spectrum_validate_inputs",
+              "64",
+              "64"
+            ],
+            [
+              "cortex-m4",
+              "dft_spectrum",
+              "1360",
+              "1360"
+            ],
+            [
+              "cortex-m4",
+              "dft_spectrum_validate_inputs",
+              "8",
+              "8"
+            ],
+            [
+              "cortex-m0",
+              "dft_spectrum",
+              "528",
+              "528"
+            ],
+            [
+              "cortex-m0",
+              "dft_spectrum_validate_inputs",
+              "16",
+              "16"
+            ],
+            [
+              "riscv32",
+              "dft_spectrum",
+              "1360",
+              "1360"
+            ],
+            [
+              "riscv32",
+              "dft_spectrum_validate_inputs",
+              "16",
+              "16"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

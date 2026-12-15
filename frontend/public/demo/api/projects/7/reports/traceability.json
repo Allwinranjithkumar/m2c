@@ -1,0 +1,257 @@
+{
+  "kind": "traceability",
+  "title": "MATLAB to C Traceability Report",
+  "project": {
+    "id": 7,
+    "name": "Q15 scaling with saturation (integer arithmetic)",
+    "description": "Apply a gain to int16 audio samples with saturation. MATLAB integer arithmetic rounds to nearest and saturates at the class limits; clipped counts the samples that hit a limit."
+  },
+  "generated_at": "2026-12-15T12:33:20+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "scale_q15"
+  },
+  "record_ids": {
+    "analysis_id": 7,
+    "conversion_id": 4,
+    "validation_run_id": 4,
+    "optimization_run_id": 3
+  },
+  "sections": [
+    {
+      "title": "Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "scale_q15",
+              "scale_q15.m:1-16",
+              "scale_q15",
+              "scale_q15.c:9-37",
+              "external"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:10",
+              "* scale_q15  (from scale_q15.m, lines 1-16)"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:11",
+              "*   input  samples: int16 1x32"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:12",
+              "*   input  gain: double 1x1"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:13",
+              "*   output out: int16 1x32"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:14",
+              "*   output clipped: double 1x1"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:15",
+              "*/"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:16",
+              "void scale_q15(const int16_t samples[32], double gain, int16_t out[32], double *clipped_out)"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:17",
+              "{"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:18",
+              "double clipped = 0.0;  /* scalar output */"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:19",
+              "int32_t k;  /* loop counter */"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:20",
+              "int32_t k1;"
+            ],
+            [
+              "scale_q15.m:9",
+              "out = samples * gain;",
+              "scale_q15.c:23",
+              "for (k1 = 0; k1 < 32; k1++) {"
+            ],
+            [
+              "scale_q15.m:9",
+              "out = samples * gain;",
+              "scale_q15.c:24",
+              "out[k1] = mc_sat_i16((double)samples[k1] * gain);"
+            ],
+            [
+              "scale_q15.m:9",
+              "out = samples * gain;",
+              "scale_q15.c:25",
+              "}"
+            ],
+            [
+              "scale_q15.m:10",
+              "clipped = 0;",
+              "scale_q15.c:27",
+              "clipped = 0.0;"
+            ],
+            [
+              "scale_q15.m:11",
+              "for k = 1:numel(out)",
+              "scale_q15.c:29",
+              "for (k = 1; k <= 32; k++) {"
+            ],
+            [
+              "scale_q15.m:12",
+              "if out(k) == intmax('int16') || out(k) == intmin('int16')",
+              "scale_q15.c:31",
+              "if ((out[k - 1] == 32767) || (out[k - 1] == -32768)) {"
+            ],
+            [
+              "scale_q15.m:13",
+              "clipped = clipped + 1;",
+              "scale_q15.c:33",
+              "clipped = clipped + 1.0;"
+            ],
+            [
+              "scale_q15.m:13",
+              "clipped = clipped + 1;",
+              "scale_q15.c:34",
+              "}"
+            ],
+            [
+              "scale_q15.m:13",
+              "clipped = clipped + 1;",
+              "scale_q15.c:35",
+              "}"
+            ],
+            [
+              "scale_q15.m:16",
+              "end",
+              "scale_q15.c:36",
+              "*clipped_out = clipped;"
+            ],
+            [
+              "scale_q15.m:16",
+              "end",
+              "scale_q15.c:37",
+              "}"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:40",
+              "int scale_q15_validate_inputs(const int16_t samples[32], double gain)"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:41",
+              "{"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:42",
+              "(void)samples;  /* no validators */"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:43",
+              "(void)gain;  /* no validators */"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:44",
+              "{ double v = (double)gain; if (!(v >= -8.0 && v <= 8.0)) { return 2; } }  /* mustBeInRange */"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:45",
+              "return 0;"
+            ],
+            [
+              "scale_q15.m:1",
+              "function [out, clipped] = scale_q15(samples, gain)",
+              "scale_q15.c:46",
+              "}"
+            ]
+          ],
+          "caption": "29 C lines traced to MATLAB source lines"
+        }
+      ]
+    }
+  ]
+}

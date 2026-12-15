@@ -1,0 +1,306 @@
+{
+  "kind": "optimization",
+  "title": "Optimization Report",
+  "project": {
+    "id": 7,
+    "name": "Q15 scaling with saturation (integer arithmetic)",
+    "description": "Apply a gain to int16 audio samples with saturation. MATLAB integer arithmetic rounds to nearest and saturates at the class limits; clipped counts the samples that hit a limit."
+  },
+  "generated_at": "2026-12-15T12:33:20+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "scale_q15"
+  },
+  "record_ids": {
+    "analysis_id": 7,
+    "conversion_id": 4,
+    "validation_run_id": 4,
+    "optimization_run_id": 3
+  },
+  "sections": [
+    {
+      "title": "Run",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Options",
+              "licm, cse"
+            ],
+            [
+              "Status",
+              "completed"
+            ],
+            [
+              "Duration (s)",
+              "6.75"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Findings",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Id",
+            "Category",
+            "Severity",
+            "Location",
+            "Finding",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "F1",
+              "memory",
+              "info",
+              "",
+              "Stack usage (declared locals). Worst-case call path declares 16 bytes of local data (budget 8192 bytes).",
+              "Within budget."
+            ],
+            [
+              "F2",
+              "memory",
+              "info",
+              "",
+              "Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).",
+              "None needed."
+            ],
+            [
+              "F3",
+              "deployment risk",
+              "medium",
+              "",
+              "Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.",
+              "Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it."
+            ],
+            [
+              "F4",
+              "precision / robustness",
+              "low",
+              "scale_q15:9",
+              "Saturation hazard. int16 arithmetic saturates at the class limits (reproduced in C)",
+              "Confirm that saturation is the intended behaviour; it is reproduced exactly."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Regression",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Variant",
+            "Status",
+            "Passed",
+            "Failed",
+            "Not compared",
+            "Max abs err"
+          ],
+          "rows": [
+            [
+              "original",
+              "validated",
+              "26",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "optimized",
+              "validated",
+              "26",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Cases with bit-identical outputs",
+              "26 of 26"
+            ],
+            [
+              "Cases that newly fail after optimization",
+              "none"
+            ],
+            [
+              "Regression passed",
+              "yes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Execution time",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The selected rewrites did not change the code, so no timing comparison was made."
+        }
+      ]
+    },
+    {
+      "title": "Code size (bytes, -Os object files)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            ".text before",
+            ".text after",
+            ".rodata before",
+            ".rodata after",
+            ".data before",
+            ".data after",
+            ".bss before",
+            ".bss after"
+          ],
+          "rows": [
+            [
+              "host",
+              "234",
+              "234",
+              "56",
+              "56",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m4",
+              "244",
+              "244",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m0",
+              "236",
+              "236",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "riscv32",
+              "492",
+              "492",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Stack frames (bytes, from compiler assembly)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            "Function",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "host",
+              "scale_q15",
+              "128",
+              "128"
+            ],
+            [
+              "host",
+              "scale_q15_validate_inputs",
+              "16",
+              "16"
+            ],
+            [
+              "cortex-m4",
+              "scale_q15",
+              "40",
+              "40"
+            ],
+            [
+              "cortex-m4",
+              "scale_q15_validate_inputs",
+              "8",
+              "8"
+            ],
+            [
+              "cortex-m0",
+              "scale_q15",
+              "48",
+              "48"
+            ],
+            [
+              "cortex-m0",
+              "scale_q15_validate_inputs",
+              "16",
+              "16"
+            ],
+            [
+              "riscv32",
+              "scale_q15",
+              "64",
+              "64"
+            ],
+            [
+              "riscv32",
+              "scale_q15_validate_inputs",
+              "16",
+              "16"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

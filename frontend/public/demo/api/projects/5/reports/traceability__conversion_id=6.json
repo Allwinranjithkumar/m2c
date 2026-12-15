@@ -1,0 +1,455 @@
+{
+  "kind": "traceability",
+  "title": "MATLAB to C Traceability Report",
+  "project": {
+    "id": 5,
+    "name": "PID step response (control system)",
+    "description": "Discrete PID controller driving a first-order plant. Unit step set point, sample time 10 ms, plant gain 2 and time constant 0.25 s, actuator limited to +/-5 with conditional-integration anti-windup. Returns the plant output y and the controller output u for 200 samples."
+  },
+  "generated_at": "2026-12-15T12:33:16+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "pid_step_response"
+  },
+  "record_ids": {
+    "analysis_id": 5,
+    "conversion_id": 6,
+    "validation_run_id": 6,
+    "optimization_run_id": 5
+  },
+  "sections": [
+    {
+      "title": "Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "pid_step_response",
+              "pid_step_response.m:1-37",
+              "pid_step_response",
+              "pid_step_response.c:9-82",
+              "external"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:10",
+              "* pid_step_response  (from pid_step_response.m, lines 1-37)"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:11",
+              "*   input  Kp: double 1x1"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:12",
+              "*   input  Ki: double 1x1"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:13",
+              "*   input  Kd: double 1x1"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:14",
+              "*   output y: double 1x200"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:15",
+              "*   output u: double 1x200"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:16",
+              "*/"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:17",
+              "void pid_step_response(double Kp, double Ki, double Kd, double y[200], double u[200])"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:18",
+              "{"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:19",
+              "const double Ts = 0.01;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:20",
+              "const double tau = 0.25;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:21",
+              "const double Kplant = 2.0;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:22",
+              "const double umax = 5.0;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:23",
+              "double integ = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:24",
+              "double prev_err = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:25",
+              "double x = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:26",
+              "double a = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:27",
+              "int32_t k;  /* loop counter */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:28",
+              "double err = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:29",
+              "double deriv = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:30",
+              "double v = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:31",
+              "double uk = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:32",
+              "int32_t k1;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:33",
+              "int32_t k2;"
+            ],
+            [
+              "pid_step_response.m:16",
+              "y = zeros(1, N);",
+              "pid_step_response.c:41",
+              "for (k1 = 0; k1 < 200; k1++) {"
+            ],
+            [
+              "pid_step_response.m:16",
+              "y = zeros(1, N);",
+              "pid_step_response.c:42",
+              "y[k1] = 0.0;"
+            ],
+            [
+              "pid_step_response.m:16",
+              "y = zeros(1, N);",
+              "pid_step_response.c:43",
+              "}"
+            ],
+            [
+              "pid_step_response.m:17",
+              "u = zeros(1, N);",
+              "pid_step_response.c:45",
+              "for (k2 = 0; k2 < 200; k2++) {"
+            ],
+            [
+              "pid_step_response.m:17",
+              "u = zeros(1, N);",
+              "pid_step_response.c:46",
+              "u[k2] = 0.0;"
+            ],
+            [
+              "pid_step_response.m:17",
+              "u = zeros(1, N);",
+              "pid_step_response.c:47",
+              "}"
+            ],
+            [
+              "pid_step_response.m:18",
+              "integ = 0;",
+              "pid_step_response.c:49",
+              "integ = 0.0;"
+            ],
+            [
+              "pid_step_response.m:19",
+              "prev_err = 0;",
+              "pid_step_response.c:51",
+              "prev_err = 0.0;"
+            ],
+            [
+              "pid_step_response.m:20",
+              "x = 0;",
+              "pid_step_response.c:53",
+              "x = 0.0;"
+            ],
+            [
+              "pid_step_response.m:21",
+              "a = exp(-Ts / tau);",
+              "pid_step_response.c:55",
+              "a = exp(((-Ts) / tau));"
+            ],
+            [
+              "pid_step_response.m:22",
+              "for k = 1:N",
+              "pid_step_response.c:57",
+              "for (k = 1; k <= 200; k++) {"
+            ],
+            [
+              "pid_step_response.m:23",
+              "err = 1 - x;",
+              "pid_step_response.c:59",
+              "err = 1.0 - x;"
+            ],
+            [
+              "pid_step_response.m:24",
+              "integ = integ + Ki * err * Ts;",
+              "pid_step_response.c:61",
+              "integ = integ + ((Ki * err) * Ts);"
+            ],
+            [
+              "pid_step_response.m:25",
+              "deriv = Kd * (err - prev_err) / Ts;",
+              "pid_step_response.c:63",
+              "deriv = (Kd * (err - prev_err)) / Ts;"
+            ],
+            [
+              "pid_step_response.m:26",
+              "v = Kp * err + integ + deriv;",
+              "pid_step_response.c:65",
+              "v = ((Kp * err) + integ) + deriv;"
+            ],
+            [
+              "pid_step_response.m:27",
+              "uk = min(max(v, -umax), umax);",
+              "pid_step_response.c:67",
+              "uk = fmin(fmax(v, (-umax)), umax);"
+            ],
+            [
+              "pid_step_response.m:28",
+              "if uk ~= v",
+              "pid_step_response.c:69",
+              "if (uk != v) {"
+            ],
+            [
+              "pid_step_response.m:30",
+              "integ = integ - Ki * err * Ts;",
+              "pid_step_response.c:71",
+              "integ = integ - ((Ki * err) * Ts);"
+            ],
+            [
+              "pid_step_response.m:30",
+              "integ = integ - Ki * err * Ts;",
+              "pid_step_response.c:72",
+              "}"
+            ],
+            [
+              "pid_step_response.m:32",
+              "x = a * x + Kplant * (1 - a) * uk;",
+              "pid_step_response.c:74",
+              "x = (a * x) + ((Kplant * (1.0 - a)) * uk);"
+            ],
+            [
+              "pid_step_response.m:33",
+              "y(k) = x;",
+              "pid_step_response.c:76",
+              "y[k - 1] = x;"
+            ],
+            [
+              "pid_step_response.m:34",
+              "u(k) = uk;",
+              "pid_step_response.c:78",
+              "u[k - 1] = uk;"
+            ],
+            [
+              "pid_step_response.m:35",
+              "prev_err = err;",
+              "pid_step_response.c:80",
+              "prev_err = err;"
+            ],
+            [
+              "pid_step_response.m:35",
+              "prev_err = err;",
+              "pid_step_response.c:81",
+              "}"
+            ],
+            [
+              "pid_step_response.m:37",
+              "end",
+              "pid_step_response.c:82",
+              "}"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:85",
+              "int pid_step_response_validate_inputs(double Kp, double Ki, double Kd)"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:86",
+              "{"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:87",
+              "(void)Kp;  /* no validators */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:88",
+              "(void)Ki;  /* no validators */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:89",
+              "(void)Kd;  /* no validators */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:90",
+              "{ double v = (double)Kp; if (!(v >= 0)) { return 1; } }  /* mustBeNonnegative */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:91",
+              "{ double v = (double)Kp; if (!isfinite(v)) { return 1; } }  /* mustBeFinite */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:92",
+              "{ double v = (double)Ki; if (!(v >= 0)) { return 2; } }  /* mustBeNonnegative */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:93",
+              "{ double v = (double)Ki; if (!isfinite(v)) { return 2; } }  /* mustBeFinite */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:94",
+              "{ double v = (double)Kd; if (!(v >= 0)) { return 3; } }  /* mustBeNonnegative */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:95",
+              "{ double v = (double)Kd; if (!isfinite(v)) { return 3; } }  /* mustBeFinite */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:96",
+              "return 0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:97",
+              "}"
+            ]
+          ],
+          "caption": "62 C lines traced to MATLAB source lines"
+        }
+      ]
+    }
+  ]
+}

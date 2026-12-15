@@ -1,0 +1,204 @@
+1
+00:00:00,450 --> 00:00:06,296
+This is m2c. It converts a fixed-size subset of MATLAB into portable embedded C.
+
+2
+00:00:06,596 --> 00:00:11,965
+It then compiles that C, runs it, and checks every output against MATLAB itself.
+
+3
+00:00:12,265 --> 00:00:17,522
+This tour covers each page, using the fifteen-tap FIR filter that ships as an example.
+
+4
+00:00:18,522 --> 00:00:23,048
+The landing page says what the tool accepts, and how each conversion is checked.
+
+5
+00:00:23,348 --> 00:00:29,683
+AI assistance is optional. It explains and suggests, but never edits the generated code.
+
+6
+00:00:30,683 --> 00:00:37,792
+Below, a MATLAB excerpt sits next to the C the generator produced for it, each statement tagged with its MATLAB line.
+
+7
+00:00:38,092 --> 00:00:43,443
+Anything that executes code runs in a separate worker process, never inside the web server.
+
+8
+00:00:44,443 --> 00:00:53,369
+The dashboard is the home of the workspace. It lists every project, with the state of analysis, conversion, validation and optimization.
+
+9
+00:00:53,669 --> 00:00:57,178
+Projects can be filtered, opened or deleted from this table.
+
+10
+00:00:58,178 --> 00:01:04,223
+Below it is a log of recent activity. The tools found on the worker are shown at the foot of the sidebar.
+
+11
+00:01:05,223 --> 00:01:09,414
+New conversion creates a project from uploaded M-files or pasted code.
+
+12
+00:01:09,714 --> 00:01:18,515
+Uploads are checked: MATLAB identifier names, 256 kilobytes per file, and 32 files per project.
+
+13
+00:01:18,815 --> 00:01:21,579
+Creating the project runs the analysis straight away.
+
+14
+00:01:22,579 --> 00:01:28,602
+Each project opens on its overview. The pipeline table shows the latest result of every stage.
+
+15
+00:01:28,902 --> 00:01:35,883
+This FIR filter is analysed, generated and compiled, and numerically validated: twenty of twenty cases.
+
+16
+00:01:36,183 --> 00:01:38,704
+The MATLAB sources can be read and edited here.
+
+17
+00:01:39,704 --> 00:01:42,639
+MATLAB analysis parses the code without running it.
+
+18
+00:01:42,939 --> 00:01:49,357
+It takes classes and fixed sizes from the arguments block, builds the call graph and gives a feasibility verdict.
+
+19
+00:01:50,357 --> 00:01:55,508
+Diagnostics list each warning and error with its file, its line, and a suggested change.
+
+20
+00:01:56,508 --> 00:02:00,433
+Variables and types shows the class and size inferred for every variable.
+
+21
+00:02:01,433 --> 00:02:06,338
+And MATLAB functions lists each built-in the code calls, and how it is handled in C.
+
+22
+00:02:07,338 --> 00:02:16,574
+Code generation runs on the worker. Settings choose the C standard, double or float, the loop counter type, and where local arrays live.
+
+23
+00:02:17,574 --> 00:02:21,506
+The output is plain C with fixed-size arrays and no heap allocation.
+
+24
+00:02:21,806 --> 00:02:32,328
+The host build reported zero warnings. Builds for Cortex-M4, Cortex-M0 and RISC-V can be added here, and the optimization page measures them.
+
+25
+00:02:32,628 --> 00:02:39,332
+Other tabs show compiler output, the function mapping, memory use, and the decisions the converter made.
+
+26
+00:02:40,332 --> 00:02:44,100
+Code comparison puts the MATLAB and the generated C side by side.
+
+27
+00:02:45,100 --> 00:02:49,329
+Clicking MATLAB line seventeen highlights the two C lines generated from it.
+
+28
+00:02:49,629 --> 00:02:53,516
+Every C statement can be traced back to the MATLAB line it came from.
+
+29
+00:02:54,516 --> 00:03:00,316
+Test cases are generated from the input types, the validators, and the hazards found by analysis.
+
+30
+00:03:01,316 --> 00:03:11,381
+This suite has twenty cases: random inputs, boundaries, zeros, very large and very small values, and impulse, step and ramp patterns.
+
+31
+00:03:11,681 --> 00:03:16,653
+The same seed always gives the same cases, and cases can also be added by hand.
+
+32
+00:03:17,653 --> 00:03:26,546
+Validation runs the original MATLAB, here R2023a, and the generated C on the same inputs, and compares them case by case.
+
+33
+00:03:27,546 --> 00:03:33,935
+All twenty cases passed. The largest relative error was about five times ten to the minus fourteen.
+
+34
+00:03:34,235 --> 00:03:40,417
+The largest absolute error comes from case thirteen, whose inputs are ten to the power one hundred and fifty.
+
+35
+00:03:41,417 --> 00:03:46,238
+Opening a case shows its inputs, both outputs, and the element with the largest error.
+
+36
+00:03:47,238 --> 00:03:54,567
+Optimization starts with findings from a static look at the generated program, such as stack use and double-precision arithmetic.
+
+37
+00:03:55,567 --> 00:04:01,072
+Selected rewrites are applied to a copy, and both versions are regression-tested against MATLAB.
+
+38
+00:04:01,372 --> 00:04:11,212
+This run switched the code to single precision. It passed nineteen of twenty cases; case thirteen now fails, so the run is marked as new failures.
+
+39
+00:04:12,212 --> 00:04:19,674
+Timing uses five interleaved rounds. The change stayed inside the noise, so the verdict is no measurable difference.
+
+40
+00:04:19,974 --> 00:04:28,118
+Code size did shrink. On Cortex-M4 the text section went from 168 to 146 bytes.
+
+41
+00:04:29,118 --> 00:04:32,587
+Code changes shows the exact difference between the two versions.
+
+42
+00:04:33,587 --> 00:04:41,771
+Reports are built on request from the stored records. There are eight kinds, each as PDF, HTML or JSON.
+
+43
+00:04:42,771 --> 00:04:48,332
+The preview shows the report in a sandboxed frame, so nothing inside a report can run code.
+
+44
+00:04:49,332 --> 00:04:55,141
+Settings hold the defaults for code generation, validation tolerances and optimization targets.
+
+45
+00:04:56,141 --> 00:05:08,478
+They also list the tools on the worker, and the execution safeguards: resource limits, an allow-list of C headers, and no execution of MATLAB that calls system, eval or file functions.
+
+46
+00:05:09,478 --> 00:05:15,853
+Not everything converts. This example has no declared input types, and it calls eval.
+
+47
+00:05:16,853 --> 00:05:21,638
+The analysis blocks it with three errors, each with the change that would make it convertible.
+
+48
+00:05:21,938 --> 00:05:27,068
+Because it calls eval, MATLAB reference runs are disabled for this project as well.
+
+49
+00:05:28,068 --> 00:05:34,778
+Across the eight bundled examples, seven convert and compile for every target, all with zero host warnings.
+
+50
+00:05:35,078 --> 00:05:42,798
+Against MATLAB, five validate fully and two partially. The failing cases are reported as measured, not hidden.
+
+51
+00:05:43,098 --> 00:05:49,836
+Not tested on this machine: GNU Octave, GCC, and the AI notes, which need a key on the server.
+

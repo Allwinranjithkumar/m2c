@@ -1,0 +1,17 @@
+{
+  "example": "08_unsupported_constructs",
+  "project": "Peak collector (unsupported constructs)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "not_convertible",
+    "entry": "collect_peaks",
+    "errors": [
+      "E_ENTRY_TYPES",
+      "E_ENTRY_TYPES",
+      "E_FORBIDDEN"
+    ],
+    "warnings": [],
+    "hazards": []
+  },
+  "seconds": 0.1
+}

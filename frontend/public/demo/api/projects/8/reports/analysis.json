@@ -1,0 +1,175 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 8,
+    "name": "Peak collector (unsupported constructs)",
+    "description": "Example of MATLAB code that is NOT embedded-deployable as written. It grows an array dynamically, uses find (data-dependent size), a cell array and eval. The analyzer reports each construct with an alternative."
+  },
+  "generated_at": "2026-12-15T12:33:26+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": null,
+  "record_ids": {
+    "analysis_id": 10,
+    "conversion_id": null,
+    "validation_run_id": null,
+    "optimization_run_id": null
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "collect_peaks"
+            ],
+            [
+              "Feasibility",
+              "not convertible"
+            ],
+            [
+              "Errors",
+              "3"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "0"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "no"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Conversion is blocked by 3 error(s) (E_ENTRY_TYPES x2, E_FORBIDDEN x1). Each error lists a suggested change."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "collect_peaks.m",
+              "15",
+              "collect_peaks",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "eval",
+              "2",
+              "forbidden",
+              "",
+              "Accesses the operating system, files, network, or evaluates code. Files using it are never executed by the reference runner."
+            ],
+            [
+              "find",
+              "2",
+              "unsupported",
+              "",
+              "Result size depends on data, which requires dynamic memory. Rewrite with a fixed-size loop and an explicit count output."
+            ],
+            [
+              "numel",
+              "2",
+              "supported",
+              "compile-time constant",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Severity",
+            "Code",
+            "Location",
+            "Message",
+            "Suggested change"
+          ],
+          "rows": [
+            [
+              "error",
+              "E_ENTRY_TYPES",
+              "collect_peaks.m:1",
+              "input 'x' of entry point 'collect_peaks' has no size or class",
+              "Add an arguments block, e.g.\n  arguments\n    x (1,1) double\n  end"
+            ],
+            [
+              "error",
+              "E_ENTRY_TYPES",
+              "collect_peaks.m:1",
+              "input 'threshold' of entry point 'collect_peaks' has no size or class",
+              "Add an arguments block, e.g.\n  arguments\n    threshold (1,1) double\n  end"
+            ],
+            [
+              "error",
+              "E_FORBIDDEN",
+              "collect_peaks.m:13",
+              "'eval' reaches outside the process (Accesses the operating system, files, network, or evaluates code. Files using it are never executed by the reference runner.)",
+              "Remove it. Files using it are not converted and are never executed by the reference runner."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No numerical hazards were detected by the static checks."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "example": "03_signal_processing",
+  "project": "DFT magnitude spectrum (signal processing)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "convertible_with_warnings",
+    "entry": "dft_spectrum",
+    "errors": [],
+    "warnings": [],
+    "hazards": [
+      "domain"
+    ]
+  },
+  "conversion": {
+    "id": 3,
+    "status": "generated",
+    "files": [
+      "dft_spectrum.c",
+      "dft_spectrum.h",
+      "m2c_runtime.h"
+    ],
+    "host_compile_ok": true,
+    "host_warnings": 0,
+    "cross_targets": {
+      "cortex-m4": true,
+      "cortex-m0": true,
+      "riscv32": true
+    }
+  },
+  "validation": {
+    "status": "partially_validated",
+    "cases": 20,
+    "passed": 19,
+    "failed": 1,
+    "not_validated": 0,
+    "max_abs_err": 2.377841529678011e+133,
+    "max_abs_err_case": 13,
+    "max_rel_err": 4.0,
+    "max_rel_err_case": 17,
+    "max_rel_err_passed": 4.0,
+    "failures_by_class": {
+      "TOLERANCE_EXCEEDED_NOISE_FLOOR": 1
+    },
+    "reference": {
+      "available": true,
+      "engine": "matlab",
+      "version": "R2023a",
+      "seconds": 10.830285899995943,
+      "error": null,
+      "stdout": "",
+      "stderr": "",
+      "key": "e7bb4600841c1bf5c7d17f7004192bff5e5891a16a7ba212e1a7e49bef780f92"
+    }
+  },
+  "optimizations": [
+    {
+      "options": [
+        "licm",
+        "cse"
+      ],
+      "status": "completed",
+      "code_changed": true,
+      "regression_passed": true,
+      "bit_identical": "20/20",
+      "optimized_validation": "partially_validated",
+      "speed": "no measurable difference",
+      "speed_change_percent": -1.39,
+      "cortex_m4_text": [
+        656,
+        656
+      ],
+      "findings": 17
+    },
+    {
+      "options": [
+        "precision_single"
+      ],
+      "status": "completed",
+      "code_changed": true,
+      "regression_passed": false,
+      "bit_identical": "5/20",
+      "optimized_validation": "partially_validated",
+      "speed": "no measurable difference",
+      "speed_change_percent": -9.49,
+      "cortex_m4_text": [
+        656,
+        486
+      ],
+      "findings": 17
+    }
+  ],
+  "seconds": 59.4
+}

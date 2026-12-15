@@ -1,0 +1,74 @@
+{
+  "example": "07_fixed_point",
+  "project": "Q15 scaling with saturation (integer arithmetic)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "convertible_with_warnings",
+    "entry": "scale_q15",
+    "errors": [],
+    "warnings": [],
+    "hazards": [
+      "saturation"
+    ]
+  },
+  "conversion": {
+    "id": 7,
+    "status": "generated",
+    "files": [
+      "m2c_runtime.h",
+      "scale_q15.c",
+      "scale_q15.h"
+    ],
+    "host_compile_ok": true,
+    "host_warnings": 0,
+    "cross_targets": {
+      "cortex-m4": true,
+      "cortex-m0": true,
+      "riscv32": true
+    }
+  },
+  "validation": {
+    "status": "validated",
+    "cases": 26,
+    "passed": 26,
+    "failed": 0,
+    "not_validated": 0,
+    "max_abs_err": 0.0,
+    "max_abs_err_case": 22,
+    "max_rel_err": 0,
+    "max_rel_err_case": 22,
+    "max_rel_err_passed": 0,
+    "failures_by_class": {},
+    "reference": {
+      "available": true,
+      "engine": "matlab",
+      "version": "R2023a",
+      "seconds": 12.701481999996759,
+      "error": null,
+      "stdout": "",
+      "stderr": "",
+      "key": "bb4b2cf57be2b2e77a5035305c74ecdfe8a17bec8f852f5ec41df047c59ccbce"
+    }
+  },
+  "optimizations": [
+    {
+      "options": [
+        "licm",
+        "cse"
+      ],
+      "status": "completed",
+      "code_changed": false,
+      "regression_passed": true,
+      "bit_identical": "26/26",
+      "optimized_validation": "validated",
+      "speed": "not measured (code unchanged)",
+      "speed_change_percent": null,
+      "cortex_m4_text": [
+        244,
+        244
+      ],
+      "findings": 4
+    }
+  ],
+  "seconds": 21.0
+}

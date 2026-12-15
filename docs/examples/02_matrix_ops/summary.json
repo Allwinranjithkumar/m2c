@@ -1,0 +1,74 @@
+{
+  "example": "02_matrix_ops",
+  "project": "Point transform (matrix operations)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "convertible_with_warnings",
+    "entry": "transform_points",
+    "errors": [],
+    "warnings": [],
+    "hazards": [
+      "domain"
+    ]
+  },
+  "conversion": {
+    "id": 2,
+    "status": "generated",
+    "files": [
+      "m2c_runtime.h",
+      "transform_points.c",
+      "transform_points.h"
+    ],
+    "host_compile_ok": true,
+    "host_warnings": 0,
+    "cross_targets": {
+      "cortex-m4": true,
+      "cortex-m0": true,
+      "riscv32": true
+    }
+  },
+  "validation": {
+    "status": "validated",
+    "cases": 44,
+    "passed": 44,
+    "failed": 0,
+    "not_validated": 0,
+    "max_abs_err": 9.085484053695086e+133,
+    "max_abs_err_case": 13,
+    "max_rel_err": 7.516341783794744e-14,
+    "max_rel_err_case": 20,
+    "max_rel_err_passed": 7.516341783794744e-14,
+    "failures_by_class": {},
+    "reference": {
+      "available": true,
+      "engine": "matlab",
+      "version": "R2023a",
+      "seconds": 11.089860399995814,
+      "error": null,
+      "stdout": "",
+      "stderr": "",
+      "key": "114bf95280e6e734b4b2718cdc0d57168979a53dd95e4e6e6adc0d814e43beee"
+    }
+  },
+  "optimizations": [
+    {
+      "options": [
+        "licm",
+        "cse"
+      ],
+      "status": "completed",
+      "code_changed": false,
+      "regression_passed": true,
+      "bit_identical": "44/44",
+      "optimized_validation": "validated",
+      "speed": "not measured (code unchanged)",
+      "speed_change_percent": null,
+      "cortex_m4_text": [
+        490,
+        490
+      ],
+      "findings": 7
+    }
+  ],
+  "seconds": 19.9
+}

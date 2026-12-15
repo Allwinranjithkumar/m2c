@@ -1,0 +1,80 @@
+{
+  "example": "06_numerical_solver",
+  "project": "Least-squares line fit (numerical solver)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "convertible_with_warnings",
+    "entry": "linear_fit",
+    "errors": [],
+    "warnings": [],
+    "hazards": [
+      "singular",
+      "domain"
+    ]
+  },
+  "conversion": {
+    "id": 6,
+    "status": "generated",
+    "files": [
+      "linear_fit.c",
+      "linear_fit.h",
+      "m2c_runtime.h"
+    ],
+    "host_compile_ok": true,
+    "host_warnings": 0,
+    "cross_targets": {
+      "cortex-m4": true,
+      "cortex-m0": true,
+      "riscv32": true
+    }
+  },
+  "validation": {
+    "status": "partially_validated",
+    "cases": 34,
+    "passed": 24,
+    "failed": 10,
+    "not_validated": 0,
+    "max_abs_err": 4.805004898113036e+132,
+    "max_abs_err_case": 25,
+    "max_rel_err": 22.04681368140133,
+    "max_rel_err_case": 13,
+    "max_rel_err_passed": 1.3550538184787335,
+    "failures_by_class": {
+      "INF_MISMATCH": 4,
+      "TOLERANCE_EXCEEDED": 1,
+      "NAN_MISMATCH": 1,
+      "TOLERANCE_EXCEEDED_NOISE_FLOOR": 4
+    },
+    "reference": {
+      "available": true,
+      "engine": "matlab",
+      "version": "R2023a",
+      "seconds": 10.988568999993731,
+      "error": null,
+      "stdout": "[\bWarning: Matrix is singular to working precision.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 66)\r\n]\b \r\n[\bWarning: Matrix is singular to working precision.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 76)\r\n]\b \r\n[\bWarning: Matrix is singular to working precision.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 86)\r\n]\b \r\n[\bWarning: Matrix is singular to working precision.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 106)\r\n]\b \r\n[\bWarning: Matrix is singular to working precision.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 116)\r\n]\b \r\n[\bWarning: Matrix is close to singular or badly scaled. Results may be inaccurate. RCOND = 2.220446e-316.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 126)\r\n]\b \r\n[\bWarning: Matrix is singular, close to singular or badly scaled. Results may be inaccurate. RCOND = NaN.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 136)\r\n]\b \r\n[\bWarning: Matrix is singular to working precision.]\b \r\n[\b> In linear_fit (line 11)\r\nIn m2c_ref_main (line 156)\r\n]\b \r\n",
+      "stderr": "",
+      "key": "789061a753679c3ea9bacad958e10d4b2fed7c82dd816ce299e2d6b209978aae"
+    }
+  },
+  "optimizations": [
+    {
+      "options": [
+        "licm",
+        "cse"
+      ],
+      "status": "completed",
+      "code_changed": false,
+      "regression_passed": true,
+      "bit_identical": "34/34",
+      "optimized_validation": "partially_validated",
+      "speed": "not measured (code unchanged)",
+      "speed_change_percent": null,
+      "cortex_m4_text": [
+        768,
+        768
+      ],
+      "findings": 8
+    }
+  ],
+  "seconds": 20.8
+}

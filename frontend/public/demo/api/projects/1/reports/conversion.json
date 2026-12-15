@@ -1,0 +1,213 @@
+{
+  "kind": "conversion",
+  "title": "Code Conversion Report",
+  "project": {
+    "id": 1,
+    "name": "Quadratic roots (basic math)",
+    "description": "Real roots of a*x^2 + b*x + c = 0. Roots that do not exist are returned as NaN; nroots is 0, 1 or 2. Uses the cancellation-free form of the quadratic formula."
+  },
+  "generated_at": "2026-12-15T12:33:06+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "quadratic_roots"
+  },
+  "record_ids": {
+    "analysis_id": 2,
+    "conversion_id": 9,
+    "validation_run_id": 9,
+    "optimization_run_id": 8
+  },
+  "sections": [
+    {
+      "title": "Generation settings",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "c standard",
+              "c99"
+            ],
+            [
+              "real type",
+              "double"
+            ],
+            [
+              "index type",
+              "int32_t"
+            ],
+            [
+              "local arrays",
+              "stack"
+            ],
+            [
+              "bounds checks",
+              "True"
+            ],
+            [
+              "trace comments",
+              "True"
+            ],
+            [
+              "emit validate",
+              "True"
+            ],
+            [
+              "function prefix",
+              ""
+            ],
+            [
+              "stack budget bytes",
+              "8192"
+            ],
+            [
+              "target compiler",
+              "clang"
+            ],
+            [
+              "target arch",
+              "host"
+            ],
+            [
+              "optimizations",
+              ""
+            ],
+            [
+              "entry",
+              "quadratic_roots"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Generated files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              "m2c_runtime.h",
+              "15",
+              "332"
+            ],
+            [
+              "quadratic_roots.c",
+              "97",
+              "2813"
+            ],
+            [
+              "quadratic_roots.h",
+              "15",
+              "430"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Entry point",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "c",
+          "text": "void quadratic_roots(double a, double b, double c, double *r1_out, double *r2_out, double *nroots_out)",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Compilation",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host compile",
+              "ok"
+            ],
+            [
+              "Compiler",
+              "clang version 22.1.8"
+            ],
+            [
+              "Command",
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c quadratic_roots.c -o quadratic_roots.o"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Errors",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Memory",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Dynamic allocation",
+              "none (all arrays have fixed size)"
+            ],
+            [
+              "Static ROM tables (bytes)",
+              "0"
+            ],
+            [
+              "Static RAM (bytes)",
+              "0"
+            ],
+            [
+              "Worst-case stack estimate, declared locals (bytes)",
+              "56"
+            ],
+            [
+              "Stack budget (bytes)",
+              "8192"
+            ],
+            [
+              "Within budget",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code."
+        }
+      ]
+    }
+  ]
+}

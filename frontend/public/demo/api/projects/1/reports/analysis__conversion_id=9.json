@@ -1,0 +1,244 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 1,
+    "name": "Quadratic roots (basic math)",
+    "description": "Real roots of a*x^2 + b*x + c = 0. Roots that do not exist are returned as NaN; nroots is 0, 1 or 2. Uses the cancellation-free form of the quadratic formula."
+  },
+  "generated_at": "2026-12-15T12:33:07+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "quadratic_roots"
+  },
+  "record_ids": {
+    "analysis_id": 2,
+    "conversion_id": 9,
+    "validation_run_id": 9,
+    "optimization_run_id": 8
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "quadratic_roots"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "5"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 5 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "quadratic_roots takes a (double 1x1), b (double 1x1), c (double 1x1) and returns r1 (double 1x1), r2 (double 1x1), nroots (double 1x1). It has no explicit loops; array operations are expanded into loops in C. MATLAB functions used: NaN, sqrt. It calls discriminant. Points needing attention: 4 division, 1 domain."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "quadratic_roots.m",
+              "41",
+              "quadratic_roots, discriminant",
+              "discriminant"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "quadratic_roots",
+              "quadratic_roots.m",
+              "a: double 1x1; b: double 1x1; c: double 1x1",
+              "r1: double 1x1; r2: double 1x1; nroots: double 1x1",
+              "0",
+              "0 loop iterations"
+            ],
+            [
+              "discriminant",
+              "quadratic_roots.m",
+              "a: double 1x1; b: double 1x1; c: double 1x1",
+              "d: double 1x1",
+              "0",
+              "0 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Dependency graph",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Caller",
+            "Callee",
+            "Kind"
+          ],
+          "rows": [
+            [
+              "quadratic_roots",
+              "discriminant",
+              "call"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "NaN",
+              "2",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "sqrt",
+              "2",
+              "supported",
+              "sqrt / sqrtf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "division",
+              "quadratic_roots.m:16",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "domain",
+              "quadratic_roots.m:27",
+              "sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN"
+            ],
+            [
+              "division",
+              "quadratic_roots.m:28",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "division",
+              "quadratic_roots.m:29",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "division",
+              "quadratic_roots.m:32",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

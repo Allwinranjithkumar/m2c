@@ -1,0 +1,195 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 4,
+    "name": "15-tap FIR filter (digital filter)",
+    "description": "15-tap low-pass FIR filter (Hamming-windowed sinc, cutoff 0.2*fs). Direct-form convolution with zero initial conditions; the output has the same length as the input, like filter(h, 1, x)."
+  },
+  "generated_at": "2026-12-15T12:33:23+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "fir_filter"
+  },
+  "record_ids": {
+    "analysis_id": 9,
+    "conversion_id": 3,
+    "validation_run_id": 3,
+    "optimization_run_id": null
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "fir_filter"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "1"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 1 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "fir_filter takes x (double 1x128) and returns y (double 1x128). It contains 2 loops, nested up to 2 deep; all loop trip counts are fixed at generation time. MATLAB functions used: numel, zeros. Points needing attention: 1 index."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "fir_filter.m",
+              "24",
+              "fir_filter",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "fir_filter",
+              "fir_filter.m",
+              "x: double 1x128",
+              "y: double 1x128",
+              "2",
+              "2048 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "numel",
+              "4",
+              "supported",
+              "compile-time constant",
+              ""
+            ],
+            [
+              "zeros",
+              "2",
+              "supported",
+              "static array initialisation",
+              "Sizes must be compile-time constants."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "index",
+              "fir_filter.m:18",
+              "computed index into 'x' may fall outside 1..128"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

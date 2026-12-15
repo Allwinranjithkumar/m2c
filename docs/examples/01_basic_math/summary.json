@@ -1,0 +1,78 @@
+{
+  "example": "01_basic_math",
+  "project": "Quadratic roots (basic math)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "convertible_with_warnings",
+    "entry": "quadratic_roots",
+    "errors": [],
+    "warnings": [],
+    "hazards": [
+      "division",
+      "domain",
+      "division",
+      "division",
+      "division"
+    ]
+  },
+  "conversion": {
+    "id": 1,
+    "status": "generated",
+    "files": [
+      "m2c_runtime.h",
+      "quadratic_roots.c",
+      "quadratic_roots.h"
+    ],
+    "host_compile_ok": true,
+    "host_warnings": 0,
+    "cross_targets": {
+      "cortex-m4": true,
+      "cortex-m0": true,
+      "riscv32": true
+    }
+  },
+  "validation": {
+    "status": "validated",
+    "cases": 42,
+    "passed": 42,
+    "failed": 0,
+    "not_validated": 0,
+    "max_abs_err": 0.0,
+    "max_abs_err_case": 42,
+    "max_rel_err": 0,
+    "max_rel_err_case": 42,
+    "max_rel_err_passed": 0,
+    "failures_by_class": {},
+    "reference": {
+      "available": true,
+      "engine": "matlab",
+      "version": "R2023a",
+      "seconds": 11.267370499997924,
+      "error": null,
+      "stdout": "",
+      "stderr": "",
+      "key": "9b5b90bcc676f050792e1bbf9e36c31412bafbfb186ee511943bdc9a86eca299"
+    }
+  },
+  "optimizations": [
+    {
+      "options": [
+        "licm",
+        "cse"
+      ],
+      "status": "completed",
+      "code_changed": false,
+      "regression_passed": true,
+      "bit_identical": "42/42",
+      "optimized_validation": "validated",
+      "speed": "not measured (code unchanged)",
+      "speed_change_percent": null,
+      "cortex_m4_text": [
+        366,
+        366
+      ],
+      "findings": 10
+    }
+  ],
+  "seconds": 20.5
+}

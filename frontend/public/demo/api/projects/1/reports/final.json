@@ -1,0 +1,1896 @@
+{
+  "kind": "final",
+  "title": "Final Engineering Report",
+  "project": {
+    "id": 1,
+    "name": "Quadratic roots (basic math)",
+    "description": "Real roots of a*x^2 + b*x + c = 0. Roots that do not exist are returned as NaN; nroots is 0, 1 or 2. Uses the cancellation-free form of the quadratic formula."
+  },
+  "generated_at": "2026-12-15T12:33:07+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "quadratic_roots"
+  },
+  "record_ids": {
+    "analysis_id": 2,
+    "conversion_id": 9,
+    "validation_run_id": 9,
+    "optimization_run_id": 8
+  },
+  "sections": [
+    {
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Project",
+              "Quadratic roots (basic math)"
+            ],
+            [
+              "Entry function",
+              "quadratic_roots"
+            ],
+            [
+              "Feasibility",
+              "convertible_with_warnings"
+            ],
+            [
+              "Conversion",
+              "generated"
+            ],
+            [
+              "Validation status",
+              "validated"
+            ],
+            [
+              "Optimization",
+              "completed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "quadratic_roots"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "5"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 5 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "quadratic_roots takes a (double 1x1), b (double 1x1), c (double 1x1) and returns r1 (double 1x1), r2 (double 1x1), nroots (double 1x1). It has no explicit loops; array operations are expanded into loops in C. MATLAB functions used: NaN, sqrt. It calls discriminant. Points needing attention: 4 division, 1 domain."
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "quadratic_roots.m",
+              "41",
+              "quadratic_roots, discriminant",
+              "discriminant"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "quadratic_roots",
+              "quadratic_roots.m",
+              "a: double 1x1; b: double 1x1; c: double 1x1",
+              "r1: double 1x1; r2: double 1x1; nroots: double 1x1",
+              "0",
+              "0 loop iterations"
+            ],
+            [
+              "discriminant",
+              "quadratic_roots.m",
+              "a: double 1x1; b: double 1x1; c: double 1x1",
+              "d: double 1x1",
+              "0",
+              "0 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Dependency graph",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Caller",
+            "Callee",
+            "Kind"
+          ],
+          "rows": [
+            [
+              "quadratic_roots",
+              "discriminant",
+              "call"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "NaN",
+              "2",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "sqrt",
+              "2",
+              "supported",
+              "sqrt / sqrtf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "division",
+              "quadratic_roots.m:16",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "domain",
+              "quadratic_roots.m:27",
+              "sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN"
+            ],
+            [
+              "division",
+              "quadratic_roots.m:28",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "division",
+              "quadratic_roots.m:29",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "division",
+              "quadratic_roots.m:32",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Generation settings",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "c standard",
+              "c99"
+            ],
+            [
+              "real type",
+              "double"
+            ],
+            [
+              "index type",
+              "int32_t"
+            ],
+            [
+              "local arrays",
+              "stack"
+            ],
+            [
+              "bounds checks",
+              "True"
+            ],
+            [
+              "trace comments",
+              "True"
+            ],
+            [
+              "emit validate",
+              "True"
+            ],
+            [
+              "function prefix",
+              ""
+            ],
+            [
+              "stack budget bytes",
+              "8192"
+            ],
+            [
+              "target compiler",
+              "clang"
+            ],
+            [
+              "target arch",
+              "host"
+            ],
+            [
+              "optimizations",
+              ""
+            ],
+            [
+              "entry",
+              "quadratic_roots"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Generated files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              "m2c_runtime.h",
+              "15",
+              "332"
+            ],
+            [
+              "quadratic_roots.c",
+              "97",
+              "2813"
+            ],
+            [
+              "quadratic_roots.h",
+              "15",
+              "430"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Entry point",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "c",
+          "text": "void quadratic_roots(double a, double b, double c, double *r1_out, double *r2_out, double *nroots_out)",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Compilation",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host compile",
+              "ok"
+            ],
+            [
+              "Compiler",
+              "clang version 22.1.8"
+            ],
+            [
+              "Command",
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c quadratic_roots.c -o quadratic_roots.o"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Errors",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Memory",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Dynamic allocation",
+              "none (all arrays have fixed size)"
+            ],
+            [
+              "Static ROM tables (bytes)",
+              "0"
+            ],
+            [
+              "Static RAM (bytes)",
+              "0"
+            ],
+            [
+              "Worst-case stack estimate, declared locals (bytes)",
+              "56"
+            ],
+            [
+              "Stack budget (bytes)",
+              "8192"
+            ],
+            [
+              "Within budget",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code."
+        }
+      ]
+    },
+    {
+      "title": "Validation: Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "info",
+          "text": "Numerically validated: every case was compared against the reference and passed."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "validated"
+            ],
+            [
+              "Cases",
+              "42"
+            ],
+            [
+              "Passed",
+              "42"
+            ],
+            [
+              "Failed",
+              "0"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "0.0 (case 42)"
+            ],
+            [
+              "Max relative error (case)",
+              "0 (case 42)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "0"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "no"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "12.8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Validation: Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "a=[-5.45328]; b=[-3.66483]; c=[5.94731]",
+              "r1=[-1.43306]; r2=[0.761022]; nroots=[2]",
+              "r1=[-1.43306]; r2=[0.761022]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "a=[3.52509]; b=[-2.17781]; c=[-3.34372]",
+              "r1=[1.33065]; r2=[-0.712847]; nroots=[2]",
+              "r1=[1.33065]; r2=[-0.712847]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "a=[1.96618]; b=[-6.26532]; c=[3.45512]",
+              "r1=[2.47716]; r2=[0.709394]; nroots=[2]",
+              "r1=[2.47716]; r2=[0.709394]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "a=[8.83606]; b=[-5.03509]; c=[8.97762]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "a=[3.34475]; b=[-8.08204]; c=[-1.16321]",
+              "r1=[2.55258]; r2=[-0.136243]; nroots=[2]",
+              "r1=[2.55258]; r2=[-0.136243]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "a=[7.7296]; b=[3.94907]; c=[-3.47054]",
+              "r1=[-0.972563]; r2=[0.461661]; nroots=[2]",
+              "r1=[-0.972563]; r2=[0.461661]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "a=[-1e+06]; b=[-8.36811]; c=[-6.80209]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "a=[1e+06]; b=[-0.696137]; c=[-4.67158]",
+              "r1=[0.00216173]; r2=[-0.00216104]; nroots=[2]",
+              "r1=[0.00216173]; r2=[-0.00216104]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "a=[0]; b=[-6.13411]; c=[-7.41062]",
+              "r1=[-1.2081]; r2=[nan]; nroots=[1]",
+              "r1=[-1.2081]; r2=[nan]; nroots=[1]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "negative",
+              "a=[-5.17856]; b=[1.97136]; c=[7.09484]",
+              "r1=[1.3762]; r2=[-0.995523]; nroots=[2]",
+              "r1=[1.3762]; r2=[-0.995523]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "large",
+              "a=[1e+06]; b=[8.63977]; c=[4.49563]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "tiny",
+              "a=[1e-12]; b=[8.58676]; c=[0.92372]",
+              "r1=[-8.58676e+12]; r2=[-0.107575]; nroots=[2]",
+              "r1=[-8.58676e+12]; r2=[-0.107575]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "large",
+              "a=[1e+150]; b=[-0.100241]; c=[-4.52454]",
+              "r1=[2.1271e-75]; r2=[-2.1271e-75]; nroots=[2]",
+              "r1=[2.1271e-75]; r2=[-2.1271e-75]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "14",
+              "tiny",
+              "a=[4.94066e-324]; b=[3.30078]; c=[-3.38218]",
+              "r1=[-inf]; r2=[1.02466]; nroots=[2]",
+              "r1=[-inf]; r2=[1.02466]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "boundary_min",
+              "a=[-4.85852]; b=[-1e+06]; c=[-4.82293]",
+              "r1=[-205824]; r2=[-4.82293e-06]; nroots=[2]",
+              "r1=[-205824]; r2=[-4.82293e-06]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "boundary_max",
+              "a=[-2.89107]; b=[1e+06]; c=[2.57209]",
+              "r1=[345893]; r2=[-2.57209e-06]; nroots=[2]",
+              "r1=[345893]; r2=[-2.57209e-06]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "zero",
+              "a=[-4.35235]; b=[0]; c=[2.33658]",
+              "r1=[0.732704]; r2=[-0.732704]; nroots=[2]",
+              "r1=[0.732704]; r2=[-0.732704]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "negative",
+              "a=[-6.47347]; b=[-8.56908]; c=[-1.18226]",
+              "r1=[-1.16726]; r2=[-0.156462]; nroots=[2]",
+              "r1=[-1.16726]; r2=[-0.156462]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "large",
+              "a=[-6.99595]; b=[1e+06]; c=[-0.513338]",
+              "r1=[142940]; r2=[5.13338e-07]; nroots=[2]",
+              "r1=[142940]; r2=[5.13338e-07]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "20",
+              "tiny",
+              "a=[-0.472623]; b=[1e-12]; c=[-4.04869]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "21",
+              "large",
+              "a=[-4.41866]; b=[1e+150]; c=[-0.344768]",
+              "r1=[2.26313e+149]; r2=[3.44768e-151]; nroots=[2]",
+              "r1=[2.26313e+149]; r2=[3.44768e-151]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "22",
+              "tiny",
+              "a=[-5.76042]; b=[4.94066e-324]; c=[-5.07477]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "23",
+              "boundary_min",
+              "a=[-6.39739]; b=[7.24313]; c=[-1e+06]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "24",
+              "boundary_max",
+              "a=[5.01063]; b=[2.22241]; c=[1e+06]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "25",
+              "zero",
+              "a=[5.19745]; b=[-5.01479]; c=[0]",
+              "r1=[0.964856]; r2=[0]; nroots=[2]",
+              "r1=[0.964856]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "26",
+              "negative",
+              "a=[2.36113]; b=[0.739367]; c=[-7.26965]",
+              "r1=[-1.91822]; r2=[1.60508]; nroots=[2]",
+              "r1=[-1.91822]; r2=[1.60508]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "27",
+              "large",
+              "a=[-6.51252]; b=[-5.03671]; c=[1e+06]",
+              "r1=[-392.242]; r2=[391.469]; nroots=[2]",
+              "r1=[-392.242]; r2=[391.469]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "28",
+              "tiny",
+              "a=[-8.38257]; b=[7.50147]; c=[1e-12]",
+              "r1=[0.89489]; r2=[-1.33307e-13]; nroots=[2]",
+              "r1=[0.89489]; r2=[-1.33307e-13]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "29",
+              "large",
+              "a=[2.36788]; b=[-3.73789]; c=[1e+150]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "30",
+              "tiny",
+              "a=[-9.80576]; b=[-5.79914]; c=[4.94066e-324]",
+              "r1=[-0.591402]; r2=[0]; nroots=[2]",
+              "r1=[-0.591402]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "31",
+              "hazard",
+              "a=[9.4566]; b=[0]; c=[-2.42501]",
+              "r1=[-0.506395]; r2=[0.506395]; nroots=[2]",
+              "r1=[-0.506395]; r2=[0.506395]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "32",
+              "hazard",
+              "a=[-4.48106]; b=[-1]; c=[-8.83595]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "33",
+              "hazard",
+              "a=[0]; b=[-6.62742]; c=[-5.19712]",
+              "r1=[-0.784184]; r2=[nan]; nroots=[1]",
+              "r1=[-0.784184]; r2=[nan]; nroots=[1]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "34",
+              "hazard",
+              "a=[-1]; b=[-5.92465]; c=[1.04102]",
+              "r1=[-6.09543]; r2=[0.170787]; nroots=[2]",
+              "r1=[-6.09543]; r2=[0.170787]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "35",
+              "hazard",
+              "a=[0]; b=[0.145634]; c=[-3.33124]",
+              "r1=[22.874]; r2=[nan]; nroots=[1]",
+              "r1=[22.874]; r2=[nan]; nroots=[1]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "36",
+              "hazard",
+              "a=[-1]; b=[-4.36339]; c=[-8.29237]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "37",
+              "robustness",
+              "a=[nan]; b=[7.66686]; c=[8.94456]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "38",
+              "robustness",
+              "a=[inf]; b=[8.35504]; c=[-7.56951]",
+              "r1=[nan]; r2=[0]; nroots=[2]",
+              "r1=[nan]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "39",
+              "robustness",
+              "a=[4.95696]; b=[nan]; c=[-6.6414]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "40",
+              "robustness",
+              "a=[-3.37074]; b=[inf]; c=[-3.06302]",
+              "r1=[inf]; r2=[0]; nroots=[2]",
+              "r1=[inf]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "41",
+              "robustness",
+              "a=[0.325114]; b=[-9.82012]; c=[nan]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "42",
+              "robustness",
+              "a=[7.55315]; b=[-8.2519]; c=[inf]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Run",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Options",
+              "licm, cse"
+            ],
+            [
+              "Status",
+              "completed"
+            ],
+            [
+              "Duration (s)",
+              "5.86"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Findings",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Id",
+            "Category",
+            "Severity",
+            "Location",
+            "Finding",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "F1",
+              "computational cost",
+              "low",
+              "discriminant:39",
+              "pow() with a small integer exponent. x^2 at line 39 is generated as a pow() call.",
+              "Replace with multiplication (transform 'strength_reduce'); the result is identical because both are correctly rounded."
+            ],
+            [
+              "F2",
+              "memory",
+              "info",
+              "",
+              "Stack usage (declared locals). Worst-case call path declares 56 bytes of local data (budget 8192 bytes).",
+              "Within budget."
+            ],
+            [
+              "F3",
+              "memory",
+              "info",
+              "",
+              "Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).",
+              "None needed."
+            ],
+            [
+              "F4",
+              "deployment risk",
+              "medium",
+              "",
+              "Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.",
+              "Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it."
+            ],
+            [
+              "F5",
+              "deployment risk",
+              "info",
+              "",
+              "Math library functions. The code calls sqrt from <math.h>. Each pulls library code into the image and their accuracy depends on the target C library (MATLAB uses its own implementations).",
+              "Check the target libm accuracy; validation on the host measures the difference against MATLAB."
+            ],
+            [
+              "F6",
+              "precision / robustness",
+              "medium",
+              "quadratic_roots:16",
+              "Division hazard. division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)",
+              "Guard the divisor or document the valid input range with an arguments-block validator (mustBeNonzero, mustBePositive)."
+            ],
+            [
+              "F7",
+              "precision / robustness",
+              "medium",
+              "quadratic_roots:27",
+              "Domain hazard. sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN",
+              "Restrict the input range with validators or clamp the argument."
+            ],
+            [
+              "F8",
+              "precision / robustness",
+              "medium",
+              "quadratic_roots:28",
+              "Division hazard. division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)",
+              "Guard the divisor or document the valid input range with an arguments-block validator (mustBeNonzero, mustBePositive)."
+            ],
+            [
+              "F9",
+              "precision / robustness",
+              "medium",
+              "quadratic_roots:29",
+              "Division hazard. division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)",
+              "Guard the divisor or document the valid input range with an arguments-block validator (mustBeNonzero, mustBePositive)."
+            ],
+            [
+              "F10",
+              "precision / robustness",
+              "medium",
+              "quadratic_roots:32",
+              "Division hazard. division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)",
+              "Guard the divisor or document the valid input range with an arguments-block validator (mustBeNonzero, mustBePositive)."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Regression",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Variant",
+            "Status",
+            "Passed",
+            "Failed",
+            "Not compared",
+            "Max abs err"
+          ],
+          "rows": [
+            [
+              "original",
+              "validated",
+              "42",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "optimized",
+              "validated",
+              "42",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Cases with bit-identical outputs",
+              "42 of 42"
+            ],
+            [
+              "Cases that newly fail after optimization",
+              "none"
+            ],
+            [
+              "Regression passed",
+              "yes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Execution time",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The selected rewrites did not change the code, so no timing comparison was made."
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Code size (bytes, -Os object files)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            ".text before",
+            ".text after",
+            ".rodata before",
+            ".rodata after",
+            ".data before",
+            ".data after",
+            ".bss before",
+            ".bss after"
+          ],
+          "rows": [
+            [
+              "host",
+              "326",
+              "326",
+              "56",
+              "56",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m4",
+              "366",
+              "366",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m0",
+              "404",
+              "404",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "riscv32",
+              "728",
+              "728",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Stack frames (bytes, from compiler assembly)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            "Function",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "host",
+              "quadratic_roots",
+              "144",
+              "144"
+            ],
+            [
+              "cortex-m4",
+              "quadratic_roots",
+              "40",
+              "40"
+            ],
+            [
+              "cortex-m0",
+              "quadratic_roots",
+              "64",
+              "64"
+            ],
+            [
+              "riscv32",
+              "quadratic_roots",
+              "64",
+              "64"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Unsupported constructs: Blocking constructs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No construct blocks conversion."
+        }
+      ]
+    },
+    {
+      "title": "Unsupported constructs: Dynamic memory and variable-size data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "None found."
+        }
+      ]
+    },
+    {
+      "title": "Unsupported constructs: MATLAB functions outside the subset",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All MATLAB functions used are in the supported subset."
+        }
+      ]
+    },
+    {
+      "title": "Traceability: Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "quadratic_roots",
+              "quadratic_roots.m:1-36",
+              "quadratic_roots",
+              "quadratic_roots.c:11-80",
+              "external"
+            ],
+            [
+              "discriminant",
+              "quadratic_roots.m:38-40",
+              "discriminant",
+              "quadratic_roots.c:82-96",
+              "static"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Traceability: Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:12",
+              "* quadratic_roots  (from quadratic_roots.m, lines 1-36)"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:13",
+              "*   input  a: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:14",
+              "*   input  b: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:15",
+              "*   input  c: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:16",
+              "*   output r1: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:17",
+              "*   output r2: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:18",
+              "*   output nroots: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:19",
+              "*/"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:20",
+              "void quadratic_roots(double a, double b, double c, double *r1_out, double *r2_out, double *nroots_out)"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:21",
+              "{"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:22",
+              "double r1 = 0.0;  /* scalar output */"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:23",
+              "double r2 = 0.0;  /* scalar output */"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:24",
+              "double nroots = 0.0;  /* scalar output */"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:25",
+              "double d = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:26",
+              "double s = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:1",
+              "function [r1, r2, nroots] = quadratic_roots(a, b, c)",
+              "quadratic_roots.c:27",
+              "double q = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:10",
+              "r1 = NaN;",
+              "quadratic_roots.c:30",
+              "r1 = NAN;"
+            ],
+            [
+              "quadratic_roots.m:11",
+              "r2 = NaN;",
+              "quadratic_roots.c:32",
+              "r2 = NAN;"
+            ],
+            [
+              "quadratic_roots.m:12",
+              "nroots = 0;",
+              "quadratic_roots.c:34",
+              "nroots = 0.0;"
+            ],
+            [
+              "quadratic_roots.m:13",
+              "if a == 0",
+              "quadratic_roots.c:36",
+              "if (a == 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:15",
+              "if b ~= 0",
+              "quadratic_roots.c:38",
+              "if (b != 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:16",
+              "r1 = -c / b;",
+              "quadratic_roots.c:40",
+              "r1 = (-c) / b;"
+            ],
+            [
+              "quadratic_roots.m:17",
+              "nroots = 1;",
+              "quadratic_roots.c:42",
+              "nroots = 1.0;"
+            ],
+            [
+              "quadratic_roots.m:17",
+              "nroots = 1;",
+              "quadratic_roots.c:43",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:45",
+              "*r1_out = r1;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:46",
+              "*r2_out = r2;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:47",
+              "*nroots_out = nroots;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:48",
+              "return;"
+            ],
+            [
+              "quadratic_roots.m:19",
+              "return;",
+              "quadratic_roots.c:49",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:21",
+              "d = discriminant(a, b, c);",
+              "quadratic_roots.c:51",
+              "d = discriminant(a, b, c);"
+            ],
+            [
+              "quadratic_roots.m:22",
+              "if d > 0",
+              "quadratic_roots.c:53",
+              "if (d > 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:23",
+              "s = 1;",
+              "quadratic_roots.c:55",
+              "s = 1.0;"
+            ],
+            [
+              "quadratic_roots.m:24",
+              "if b < 0",
+              "quadratic_roots.c:57",
+              "if (b < 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:25",
+              "s = -1;",
+              "quadratic_roots.c:59",
+              "s = -1.0;"
+            ],
+            [
+              "quadratic_roots.m:25",
+              "s = -1;",
+              "quadratic_roots.c:60",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:27",
+              "q = -0.5 * (b + s * sqrt(d));",
+              "quadratic_roots.c:62",
+              "q = -0.5 * (b + (s * sqrt(d)));"
+            ],
+            [
+              "quadratic_roots.m:28",
+              "r1 = q / a;",
+              "quadratic_roots.c:64",
+              "r1 = q / a;"
+            ],
+            [
+              "quadratic_roots.m:29",
+              "r2 = c / q;",
+              "quadratic_roots.c:66",
+              "r2 = c / q;"
+            ],
+            [
+              "quadratic_roots.m:30",
+              "nroots = 2;",
+              "quadratic_roots.c:68",
+              "nroots = 2.0;"
+            ],
+            [
+              "quadratic_roots.m:31",
+              "elseif d == 0",
+              "quadratic_roots.c:69",
+              "} else if (d == 0.0) {"
+            ],
+            [
+              "quadratic_roots.m:32",
+              "r1 = -b / (2 * a);",
+              "quadratic_roots.c:71",
+              "r1 = (-b) / (2.0 * a);"
+            ],
+            [
+              "quadratic_roots.m:33",
+              "r2 = r1;",
+              "quadratic_roots.c:73",
+              "r2 = r1;"
+            ],
+            [
+              "quadratic_roots.m:34",
+              "nroots = 1;",
+              "quadratic_roots.c:75",
+              "nroots = 1.0;"
+            ],
+            [
+              "quadratic_roots.m:34",
+              "nroots = 1;",
+              "quadratic_roots.c:76",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:77",
+              "*r1_out = r1;"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:78",
+              "*r2_out = r2;"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:79",
+              "*nroots_out = nroots;"
+            ],
+            [
+              "quadratic_roots.m:36",
+              "end",
+              "quadratic_roots.c:80",
+              "}"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:83",
+              "* discriminant  (from quadratic_roots.m, lines 38-40)"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:84",
+              "*   input  a: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:85",
+              "*   input  b: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:86",
+              "*   input  c: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:87",
+              "*   output d: double 1x1"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:88",
+              "*/"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:89",
+              "static double discriminant(double a, double b, double c)"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:90",
+              "{"
+            ],
+            [
+              "quadratic_roots.m:38",
+              "function d = discriminant(a, b, c)",
+              "quadratic_roots.c:91",
+              "double d = 0.0;  /* returned output */"
+            ],
+            [
+              "quadratic_roots.m:39",
+              "d = b^2 - 4 * a * c;",
+              "quadratic_roots.c:94",
+              "d = pow(b, 2.0) - ((4.0 * a) * c);"
+            ],
+            [
+              "quadratic_roots.m:40",
+              "end",
+              "quadratic_roots.c:95",
+              "return d;"
+            ],
+            [
+              "quadratic_roots.m:40",
+              "end",
+              "quadratic_roots.c:96",
+              "}"
+            ]
+          ],
+          "caption": "60 C lines traced to MATLAB source lines"
+        }
+      ]
+    },
+    {
+      "title": "Assumptions and limitations: General limitations",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Topic",
+            "Limitation"
+          ],
+          "rows": [
+            [
+              "Language subset",
+              "Only the documented fixed-size MATLAB subset is converted: non-complex double, single, integer and logical scalars, vectors and matrices whose sizes are known at conversion time. Cell arrays, structs, strings, classes, complex numbers, dynamic growth, recursion, global/persistent variables and dynamic evaluation are rejected with a diagnostic, never approximated."
+            ],
+            [
+              "Entry-point types",
+              "Input sizes and classes come from the entry function's arguments block. Without one, conversion stops, because C needs fixed types."
+            ],
+            [
+              "Reference validation",
+              "Numerical validation means the generated C was compiled, executed in the sandbox and compared case by case against outputs computed by MATLAB from the original source. When MATLAB is not available, results are labelled 'executed, not validated'. GNU Octave, when used, is a different implementation and its outputs are labelled as Octave results, not MATLAB results."
+            ],
+            [
+              "Tolerances",
+              "Floating-point outputs are compared with absolute and relative tolerances; integer and logical outputs must match exactly. A pass means agreement within the tolerance shown, not bit identity."
+            ],
+            [
+              "Linear solves",
+              "mldivide (A\\b) is generated as Gaussian elimination with partial pivoting. MATLAB selects LU, Cholesky or LDL depending on matrix structure. Well-conditioned systems agree to rounding error; singular or nearly singular systems can produce different Inf/NaN patterns or values."
+            ],
+            [
+              "Transcendental functions",
+              "sin, cos, exp, log, sqrt, pow and similar calls use the target C library. Results can differ from MATLAB in the last bits; the validation tolerance covers this."
+            ],
+            [
+              "Cross targets",
+              "Builds for Cortex-M4, Cortex-M0 and RV32 are compile-only checks (object code, size and stack estimates). Nothing is executed on those architectures and there is no hardware-in-the-loop testing."
+            ],
+            [
+              "Timing",
+              "Execution times are measured on the analysis server (x86-64) with repeated runs. They show a relative change between two variants on that host, not the timing on an embedded target."
+            ],
+            [
+              "Stack estimates",
+              "Stack figures are the frame size of each function, read from the compiler's assembly. They are not summed along call chains and exclude interrupt usage and C library internals; the code generator's own per-function estimate of local array storage is reported separately."
+            ],
+            [
+              "Sandbox",
+              "Generated code is compiled and run in a separate process with a job object (Windows) or resource limits (POSIX): CPU time, memory, process count and a wall-clock timeout. On Windows the job object does not block network access; the generated C cannot open sockets because the source gate rejects any header other than math.h, stdint.h, stdbool.h, stddef.h, float.h and limits.h and any use of operating-system functions. A process started through a broker (for example an app execution alias) is not held by the job object; generated C cannot start processes. For stronger isolation run the worker on a separate host or in a container without network."
+            ],
+            [
+              "Access control",
+              "The service has no user accounts or authentication. Run it on a trusted network or behind an authenticating reverse proxy."
+            ],
+            [
+              "AI assistance",
+              "AI output is advisory text only. It never changes generated code, and any code it suggests must go through conversion, compilation and validation like any other MATLAB change."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Assumptions and limitations: Project-specific assumptions",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Item"
+          ],
+          "rows": [
+            [
+              "5 numerical hazard(s) were found; see the analysis report."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MATLAB Analysis Report - DFT magnitude spectrum (signal processing)</title>
+<style>
+body{font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#1b2430;margin:0;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 40px 64px}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:16px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #d5dbe3;font-weight:600}
+.meta{color:#5b6675;font-size:12.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:12.5px}
+th,td{border:1px solid #d5dbe3;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7;font-weight:600}
+table.kv td:first-child{width:34%;color:#3c4654;background:#f8fafb}
+td{word-break:break-word}
+pre{background:#f6f8fa;border:1px solid #d5dbe3;padding:10px 12px;font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
+overflow-x:auto;white-space:pre}
+.note{padding:8px 12px;margin:8px 0;border:1px solid #c9d3df;background:#f4f7fa}
+.note.warning{border-color:#e0b35a;background:#fff8e8}
+.caption{color:#5b6675;font-size:12px}
+footer{margin-top:40px;color:#5b6675;font-size:12px}
+</style></head><body><main>
+<h1>MATLAB Analysis Report</h1>
+<div class="meta">Project: DFT magnitude spectrum (signal processing) &middot; Generated 2026-12-15T12:33:13+00:00 (UTC)</div>
+<table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>4</td></tr><tr><td>conversion id</td><td>7</td></tr><tr><td>validation run id</td><td>7</td></tr><tr><td>optimization run id</td><td>6</td></tr></table>
+<h2>Summary</h2>
+
+<table class="kv"><tr><td>Entry function</td><td>dft_spectrum</td></tr><tr><td>Feasibility</td><td>convertible with warnings</td></tr><tr><td>Errors</td><td>0</td></tr><tr><td>Warnings</td><td>0</td></tr><tr><td>Numerical hazards</td><td>1</td></tr><tr><td>MATLAB execution allowed for reference runs</td><td>yes</td></tr></table>
+
+<p>The code is inside the supported subset. 0 warning(s) and 1 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases.</p>
+
+<p>dft_spectrum takes x (double 1x64) and returns mag (double 1x33), peak_bin (double 1x1), peak_mag (double 1x1). It contains 2 loops, nested up to 2 deep; all loop trip counts are fixed at generation time. MATLAB functions used: cos, max, numel, pi, sin, sqrt, zeros. It calls hann_window. Points needing attention: 1 domain.</p>
+<h2>Source files</h2>
+
+
+<table><thead><tr><th>File</th><th>Lines</th><th>Functions</th><th>Calls</th></tr></thead><tbody>
+<tr><td>dft_spectrum.m</td><td>32</td><td>dft_spectrum, hann_window</td><td>hann_window</td></tr></tbody></table>
+<h2>Functions, inputs and outputs</h2>
+
+
+<table><thead><tr><th>Function</th><th>File</th><th>Inputs</th><th>Outputs</th><th>Loops</th><th>Complexity</th></tr></thead><tbody>
+<tr><td>dft_spectrum</td><td>dft_spectrum.m</td><td>x: double 1x64</td><td>mag: double 1x33; peak_bin: double 1x1; peak_mag: double 1x1</td><td>2</td><td>2145 loop iterations</td></tr><tr><td>hann_window</td><td>dft_spectrum.m</td><td>N: double 1x1</td><td>w: double 1x64</td><td>0</td><td>0 loop iterations</td></tr></tbody></table>
+<h2>Dependency graph</h2>
+
+
+<table><thead><tr><th>Caller</th><th>Callee</th><th>Kind</th></tr></thead><tbody>
+<tr><td>dft_spectrum</td><td>hann_window</td><td>call</td></tr></tbody></table>
+<h2>MATLAB functions used</h2>
+
+
+<table><thead><tr><th>Function</th><th>Uses</th><th>Support</th><th>C equivalent</th><th>Note</th></tr></thead><tbody>
+<tr><td>cos</td><td>4</td><td>supported</td><td>cos / cosf from &lt;math.h&gt;</td><td>Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards.</td></tr><tr><td>max</td><td>2</td><td>supported</td><td>loop with NaN-skipping comparison</td><td>Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB.</td></tr><tr><td>numel</td><td>2</td><td>supported</td><td>compile-time constant</td><td></td></tr><tr><td>pi</td><td>2</td><td>supported</td><td>literal constant</td><td></td></tr><tr><td>sin</td><td>2</td><td>supported</td><td>sin / sinf from &lt;math.h&gt;</td><td>Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards.</td></tr><tr><td>sqrt</td><td>2</td><td>supported</td><td>sqrt / sqrtf from &lt;math.h&gt;</td><td>Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards.</td></tr><tr><td>zeros</td><td>2</td><td>supported</td><td>static array initialisation</td><td>Sizes must be compile-time constants.</td></tr></tbody></table>
+<h2>Diagnostics</h2>
+
+<p>No diagnostics.</p>
+<h2>Numerical hazards</h2>
+
+
+<table><thead><tr><th>Kind</th><th>Location</th><th>Description</th></tr></thead><tbody>
+<tr><td>domain</td><td>dft_spectrum.m:21</td><td>sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN</td></tr></tbody></table>
+
+<footer>Generated by m2c 0.9.0. Figures in this report come from stored analysis, build,
+validation and measurement records; anything that was not run is marked as not run.</footer>
+</main></body></html>

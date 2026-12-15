@@ -1,0 +1,259 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 3,
+    "name": "DFT magnitude spectrum (signal processing)",
+    "description": "Single-sided magnitude spectrum of a real 64-sample frame. A Hann window is applied before a direct DFT. mag(k) is the amplitude of bin k-1; peak_bin is the 1-based index of the largest bin."
+  },
+  "generated_at": "2026-12-15T12:33:12+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "dft_spectrum"
+  },
+  "record_ids": {
+    "analysis_id": 4,
+    "conversion_id": 7,
+    "validation_run_id": 7,
+    "optimization_run_id": 6
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "dft_spectrum"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "1"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 1 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "dft_spectrum takes x (double 1x64) and returns mag (double 1x33), peak_bin (double 1x1), peak_mag (double 1x1). It contains 2 loops, nested up to 2 deep; all loop trip counts are fixed at generation time. MATLAB functions used: cos, max, numel, pi, sin, sqrt, zeros. It calls hann_window. Points needing attention: 1 domain."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "dft_spectrum.m",
+              "32",
+              "dft_spectrum, hann_window",
+              "hann_window"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "dft_spectrum",
+              "dft_spectrum.m",
+              "x: double 1x64",
+              "mag: double 1x33; peak_bin: double 1x1; peak_mag: double 1x1",
+              "2",
+              "2145 loop iterations"
+            ],
+            [
+              "hann_window",
+              "dft_spectrum.m",
+              "N: double 1x1",
+              "w: double 1x64",
+              "0",
+              "0 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Dependency graph",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Caller",
+            "Callee",
+            "Kind"
+          ],
+          "rows": [
+            [
+              "dft_spectrum",
+              "hann_window",
+              "call"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "cos",
+              "4",
+              "supported",
+              "cos / cosf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "max",
+              "2",
+              "supported",
+              "loop with NaN-skipping comparison",
+              "Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB."
+            ],
+            [
+              "numel",
+              "2",
+              "supported",
+              "compile-time constant",
+              ""
+            ],
+            [
+              "pi",
+              "2",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "sin",
+              "2",
+              "supported",
+              "sin / sinf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "sqrt",
+              "2",
+              "supported",
+              "sqrt / sqrtf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "zeros",
+              "2",
+              "supported",
+              "static array initialisation",
+              "Sizes must be compile-time constants."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "domain",
+              "dft_spectrum.m:21",
+              "sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

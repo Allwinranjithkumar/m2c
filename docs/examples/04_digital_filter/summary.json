@@ -1,0 +1,91 @@
+{
+  "example": "04_digital_filter",
+  "project": "15-tap FIR filter (digital filter)",
+  "reference_engine": "matlab",
+  "analysis": {
+    "status": "convertible_with_warnings",
+    "entry": "fir_filter",
+    "errors": [],
+    "warnings": [],
+    "hazards": [
+      "index"
+    ]
+  },
+  "conversion": {
+    "id": 4,
+    "status": "generated",
+    "files": [
+      "fir_filter.c",
+      "fir_filter.h",
+      "m2c_runtime.h"
+    ],
+    "host_compile_ok": true,
+    "host_warnings": 0,
+    "cross_targets": {
+      "cortex-m4": true,
+      "cortex-m0": true,
+      "riscv32": true
+    }
+  },
+  "validation": {
+    "status": "validated",
+    "cases": 20,
+    "passed": 20,
+    "failed": 0,
+    "not_validated": 0,
+    "max_abs_err": 1.8170968107390172e+134,
+    "max_abs_err_case": 13,
+    "max_rel_err": 4.992918122654889e-14,
+    "max_rel_err_case": 3,
+    "max_rel_err_passed": 4.992918122654889e-14,
+    "failures_by_class": {},
+    "reference": {
+      "available": true,
+      "engine": "matlab",
+      "version": "R2023a",
+      "seconds": 10.881748300002073,
+      "error": null,
+      "stdout": "",
+      "stderr": "",
+      "key": "c79770338a1ea31531ba13f6ad4b8aef3b35be640bc9fb8dcab1c80ca3b36380"
+    }
+  },
+  "optimizations": [
+    {
+      "options": [
+        "licm",
+        "cse"
+      ],
+      "status": "completed",
+      "code_changed": false,
+      "regression_passed": true,
+      "bit_identical": "20/20",
+      "optimized_validation": "validated",
+      "speed": "not measured (code unchanged)",
+      "speed_change_percent": null,
+      "cortex_m4_text": [
+        168,
+        168
+      ],
+      "findings": 5
+    },
+    {
+      "options": [
+        "precision_single"
+      ],
+      "status": "completed",
+      "code_changed": true,
+      "regression_passed": false,
+      "bit_identical": "4/20",
+      "optimized_validation": "partially_validated",
+      "speed": "no measurable difference",
+      "speed_change_percent": 5.25,
+      "cortex_m4_text": [
+        168,
+        146
+      ],
+      "findings": 5
+    }
+  ],
+  "seconds": 40.9
+}

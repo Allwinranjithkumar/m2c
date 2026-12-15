@@ -1,0 +1,474 @@
+{
+  "kind": "validation",
+  "title": "Validation Report",
+  "project": {
+    "id": 7,
+    "name": "Q15 scaling with saturation (integer arithmetic)",
+    "description": "Apply a gain to int16 audio samples with saturation. MATLAB integer arithmetic rounds to nearest and saturates at the class limits; clipped counts the samples that hit a limit."
+  },
+  "generated_at": "2026-12-15T12:33:20+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "scale_q15"
+  },
+  "record_ids": {
+    "analysis_id": 7,
+    "conversion_id": 4,
+    "validation_run_id": 4,
+    "optimization_run_id": 3
+  },
+  "sections": [
+    {
+      "title": "Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "info",
+          "text": "Numerically validated: every case was compared against the reference and passed."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "validated"
+            ],
+            [
+              "Cases",
+              "26"
+            ],
+            [
+              "Passed",
+              "26"
+            ],
+            [
+              "Failed",
+              "0"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "0.0 (case 22)"
+            ],
+            [
+              "Max relative error (case)",
+              "0 (case 22)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "0"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "no"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "50.1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "samples=[399, -546, 578, -367, -592, 595, ... (32 values)]; gain=[3.15926]",
+              "out=[1261, -1725, 1826, -1159, -1870, 1880, ... (32 values)]; clipped=[0]",
+              "out=[1261, -1725, 1826, -1159, -1870, 1880, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "samples=[-575, -347, -768, 468, 549, -560, ... (32 values)]; gain=[3.5965]",
+              "out=[-2068, -1248, -2762, 1683, 1974, -2014, ... (32 values)]; clipped=[0]",
+              "out=[-2068, -1248, -2762, 1683, 1974, -2014, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "samples=[468, 721, 405, 859, 83, 92, ... (32 values)]; gain=[-3.48188]",
+              "out=[-1630, -2510, -1410, -2991, -289, -320, ... (32 values)]; clipped=[0]",
+              "out=[-1630, -2510, -1410, -2991, -289, -320, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "samples=[222, -864, 83, 234, -937, -648, ... (32 values)]; gain=[-4.05982]",
+              "out=[-901, 3508, -337, -950, 3804, 2631, ... (32 values)]; clipped=[0]",
+              "out=[-901, 3508, -337, -950, 3804, 2631, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "samples=[218, 677, -65, -640, -855, 725, ... (32 values)]; gain=[-6.70605]",
+              "out=[-1462, -4540, 436, 4292, 5734, -4862, ... (32 values)]; clipped=[0]",
+              "out=[-1462, -4540, 436, 4292, 5734, -4862, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "samples=[681, 751, 387, -143, -464, 237, ... (32 values)]; gain=[-4.1577]",
+              "out=[-2831, -3122, -1609, 595, 1929, -985, ... (32 values)]; clipped=[0]",
+              "out=[-2831, -3122, -1609, 595, 1929, -985, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "samples=[-32768, -32768, -32768, -32768, -32768, -32768, ... (32 values)]; gain=[2.72181]",
+              "out=[-32768, -32768, -32768, -32768, -32768, -32768, ... (32 values)]; clipped=[32]",
+              "out=[-32768, -32768, -32768, -32768, -32768, -32768, ... (32 values)]; clipped=[32]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "samples=[32767, 32767, 32767, 32767, 32767, 32767, ... (32 values)]; gain=[5.89233]",
+              "out=[32767, 32767, 32767, 32767, 32767, 32767, ... (32 values)]; clipped=[32]",
+              "out=[32767, 32767, 32767, 32767, 32767, 32767, ... (32 values)]; clipped=[32]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "samples=[0, 0, 0, 0, 0, 0, ... (32 values)]; gain=[3.35255]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "negative",
+              "samples=[-157, -560, -54, -593, -147, -104, ... (32 values)]; gain=[-2.54559]",
+              "out=[400, 1426, 137, 1510, 374, 265, ... (32 values)]; clipped=[0]",
+              "out=[400, 1426, 137, 1510, 374, 265, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "large",
+              "samples=[32767, 32767, 32767, 32767, 32767, 32767, ... (32 values)]; gain=[-4.48439]",
+              "out=[-32768, -32768, -32768, -32768, -32768, -32768, ... (32 values)]; clipped=[32]",
+              "out=[-32768, -32768, -32768, -32768, -32768, -32768, ... (32 values)]; clipped=[32]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "tiny",
+              "samples=[0, 0, 0, 0, 0, 0, ... (32 values)]; gain=[-0.469677]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "pattern_impulse",
+              "samples=[1, 0, 0, 0, 0, 0, ... (32 values)]; gain=[-4.44058]",
+              "out=[-4, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "out=[-4, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "14",
+              "pattern_step",
+              "samples=[1, 1, 1, 1, 1, 1, ... (32 values)]; gain=[5.15716]",
+              "out=[5, 5, 5, 5, 5, 5, ... (32 values)]; clipped=[0]",
+              "out=[5, 5, 5, 5, 5, 5, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "pattern_alternating",
+              "samples=[32767, -32768, 32767, -32768, 32767, -32768, ... (32 values)]; gain=[-0.705588]",
+              "out=[-23120, 23121, -23120, 23121, -23120, 23121, ... (32 values)]; clipped=[0]",
+              "out=[-23120, 23121, -23120, 23121, -23120, 23121, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "pattern_ramp",
+              "samples=[-32768, -30654, -28540, -26426, -24312, -22198, ... (32 values)]; gain=[-4.60167]",
+              "out=[32767, 32767, 32767, 32767, 32767, 32767, ... (32 values)]; clipped=[26]",
+              "out=[32767, 32767, 32767, 32767, 32767, 32767, ... (32 values)]; clipped=[26]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "boundary_min",
+              "samples=[866, -661, -961, 489, 443, -478, ... (32 values)]; gain=[-8]",
+              "out=[-6928, 5288, 7688, -3912, -3544, 3824, ... (32 values)]; clipped=[0]",
+              "out=[-6928, 5288, 7688, -3912, -3544, 3824, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "boundary_max",
+              "samples=[887, -196, -579, 953, -187, 796, ... (32 values)]; gain=[8]",
+              "out=[7096, -1568, -4632, 7624, -1496, 6368, ... (32 values)]; clipped=[0]",
+              "out=[7096, -1568, -4632, 7624, -1496, 6368, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "zero",
+              "samples=[923, -367, 29, -514, 9, -505, ... (32 values)]; gain=[0]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "20",
+              "negative",
+              "samples=[179, 72, 413, -23, 536, 11, ... (32 values)]; gain=[-7.43792]",
+              "out=[-1331, -536, -3072, 171, -3987, -82, ... (32 values)]; clipped=[0]",
+              "out=[-1331, -536, -3072, 171, -3987, -82, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "21",
+              "large",
+              "samples=[974, 554, -4, -146, 175, 605, ... (32 values)]; gain=[8]",
+              "out=[7792, 4432, -32, -1168, 1400, 4840, ... (32 values)]; clipped=[0]",
+              "out=[7792, 4432, -32, -1168, 1400, 4840, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "22",
+              "tiny",
+              "samples=[196, 309, -613, 949, 202, 365, ... (32 values)]; gain=[1e-12]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "out=[0, 0, 0, 0, 0, 0, ... (32 values)]; clipped=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09; exact",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "23",
+              "invalid",
+              "samples=[346, -674, 510, -308, -720, 814, ... (32 values)]; gain=[-9]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeInRange) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "24",
+              "invalid",
+              "samples=[-895, 145, -820, 872, 395, -165, ... (32 values)]; gain=[9]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeInRange) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "25",
+              "robustness",
+              "samples=[326, 428, 183, 238, 633, 898, ... (32 values)]; gain=[nan]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeInRange) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "26",
+              "robustness",
+              "samples=[-375, 761, -740, -753, 537, -64, ... (32 values)]; gain=[inf]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeInRange) and the generated validate function rejected it too (argument 2)."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

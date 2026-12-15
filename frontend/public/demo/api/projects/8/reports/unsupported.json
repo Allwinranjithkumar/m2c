@@ -1,0 +1,124 @@
+{
+  "kind": "unsupported",
+  "title": "Unsupported Constructs Report",
+  "project": {
+    "id": 8,
+    "name": "Peak collector (unsupported constructs)",
+    "description": "Example of MATLAB code that is NOT embedded-deployable as written. It grows an array dynamically, uses find (data-dependent size), a cell array and eval. The analyzer reports each construct with an alternative."
+  },
+  "generated_at": "2026-12-15T12:33:26+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": null,
+  "record_ids": {
+    "analysis_id": 10,
+    "conversion_id": null,
+    "validation_run_id": null,
+    "optimization_run_id": null
+  },
+  "sections": [
+    {
+      "title": "Blocking constructs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Code",
+            "Location",
+            "Construct",
+            "Suggested change"
+          ],
+          "rows": [
+            [
+              "E_ENTRY_TYPES",
+              "collect_peaks.m:1",
+              "input 'x' of entry point 'collect_peaks' has no size or class",
+              "Add an arguments block, e.g.\n  arguments\n    x (1,1) double\n  end"
+            ],
+            [
+              "E_ENTRY_TYPES",
+              "collect_peaks.m:1",
+              "input 'threshold' of entry point 'collect_peaks' has no size or class",
+              "Add an arguments block, e.g.\n  arguments\n    threshold (1,1) double\n  end"
+            ],
+            [
+              "E_FORBIDDEN",
+              "collect_peaks.m:13",
+              "'eval' reaches outside the process (Accesses the operating system, files, network, or evaluates code. Files using it are never executed by the reference runner.)",
+              "Remove it. Files using it are not converted and are never executed by the reference runner."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Dynamic memory and variable-size data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "None found."
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions outside the subset",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Status",
+            "Note"
+          ],
+          "rows": [
+            [
+              "eval",
+              "2",
+              "forbidden",
+              "Accesses the operating system, files, network, or evaluates code. Files using it are never executed by the reference runner."
+            ],
+            [
+              "find",
+              "2",
+              "unsupported",
+              "Result size depends on data, which requires dynamic memory. Rewrite with a fixed-size loop and an explicit count output."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Calls refused for security reasons",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Location",
+            "Call"
+          ],
+          "rows": [
+            [
+              "collect_peaks.m:13",
+              "eval"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "note",
+          "level": "warning",
+          "text": "Files containing these calls are never executed by the reference runner."
+        }
+      ]
+    }
+  ]
+}

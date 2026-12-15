@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+
+  --color-page: #ffffff;
+  --color-panel: #f5f7f9;
+  --color-panel-2: #eef1f4;
+  --color-line: #dde2e8;
+  --color-line-strong: #c3cad3;
+  --color-ink: #16202b;
+  --color-ink-2: #44505e;
+  --color-ink-3: #6a7684;
+
+  --color-accent: #1c4f8f;
+  --color-accent-hover: #163f73;
+  --color-accent-soft: #e7eef8;
+
+  --color-pass: #1d6f41;
+  --color-pass-soft: #e5f3ea;
+  --color-fail: #a8261b;
+  --color-fail-soft: #fbeae8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbf1dc;
+  --color-info: #1c4f8f;
+  --color-info-soft: #e7eef8;
+
+  --radius-sm: 3px;
+  --radius: 4px;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.data th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-line);
+  padding: 6px 10px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+table.data td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 6px 10px;
+  vertical-align: top;
+}
+table.data tr.clickable:hover td {
+  background: var(--color-panel);
+  cursor: pointer;
+}
+table.data tr.selected td {
+  background: var(--color-accent-soft);
+}
+
+.prose-plain p + p {
+  margin-top: 0.75em;
+}
+
+.trace-line {
+  background: #fff3c4;
+}
+.trace-glyph {
+  background: var(--color-accent);
+  width: 3px !important;
+  margin-left: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}

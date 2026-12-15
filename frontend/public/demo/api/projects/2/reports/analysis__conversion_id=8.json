@@ -1,0 +1,230 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 2,
+    "name": "Point transform (matrix operations)",
+    "description": "Rotate a set of 2-D points by theta and translate by t. Q        - transformed points (2x8) centroid - mean of the transformed points (2x1) spread   - distance of each point from the centroid (1x8)"
+  },
+  "generated_at": "2026-12-15T12:33:10+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "transform_points"
+  },
+  "record_ids": {
+    "analysis_id": 3,
+    "conversion_id": 8,
+    "validation_run_id": 8,
+    "optimization_run_id": 7
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "transform_points"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "1"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 1 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "transform_points takes P (double 2x8), theta (double 1x1), t (double 2x1) and returns Q (double 2x8), centroid (double 2x1), spread (double 1x8). It contains 1 loop; all loop trip counts are fixed at generation time. MATLAB functions used: cos, mean, repmat, sin, size, sqrt, sum. Points needing attention: 1 domain."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "transform_points.m",
+              "20",
+              "transform_points",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "transform_points",
+              "transform_points.m",
+              "P: double 2x8; theta: double 1x1; t: double 2x1",
+              "Q: double 2x8; centroid: double 2x1; spread: double 1x8",
+              "1",
+              "8 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "cos",
+              "4",
+              "supported",
+              "cos / cosf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "mean",
+              "2",
+              "supported",
+              "generated loop",
+              "Integer sum/prod accumulate in double and saturate once at the end. norm supports vectors (2, 1, Inf) and matrices with 'fro'."
+            ],
+            [
+              "repmat",
+              "2",
+              "supported",
+              "index remapping",
+              "Sizes must be compile-time constants."
+            ],
+            [
+              "sin",
+              "4",
+              "supported",
+              "sin / sinf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "size",
+              "4",
+              "supported",
+              "compile-time constant",
+              ""
+            ],
+            [
+              "sqrt",
+              "2",
+              "supported",
+              "sqrt / sqrtf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "sum",
+              "2",
+              "supported",
+              "generated loop",
+              "Integer sum/prod accumulate in double and saturate once at the end. norm supports vectors (2, 1, Inf) and matrices with 'fro'."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "domain",
+              "transform_points.m:18",
+              "sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

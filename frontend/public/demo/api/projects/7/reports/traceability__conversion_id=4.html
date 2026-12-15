@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MATLAB to C Traceability Report - Q15 scaling with saturation (integer arithmetic)</title>
+<style>
+body{font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#1b2430;margin:0;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 40px 64px}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:16px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #d5dbe3;font-weight:600}
+.meta{color:#5b6675;font-size:12.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:12.5px}
+th,td{border:1px solid #d5dbe3;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7;font-weight:600}
+table.kv td:first-child{width:34%;color:#3c4654;background:#f8fafb}
+td{word-break:break-word}
+pre{background:#f6f8fa;border:1px solid #d5dbe3;padding:10px 12px;font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
+overflow-x:auto;white-space:pre}
+.note{padding:8px 12px;margin:8px 0;border:1px solid #c9d3df;background:#f4f7fa}
+.note.warning{border-color:#e0b35a;background:#fff8e8}
+.caption{color:#5b6675;font-size:12px}
+footer{margin-top:40px;color:#5b6675;font-size:12px}
+</style></head><body><main>
+<h1>MATLAB to C Traceability Report</h1>
+<div class="meta">Project: Q15 scaling with saturation (integer arithmetic) &middot; Generated 2026-12-15T12:33:21+00:00 (UTC)</div>
+<table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>7</td></tr><tr><td>conversion id</td><td>4</td></tr><tr><td>validation run id</td><td>4</td></tr><tr><td>optimization run id</td><td>3</td></tr></table>
+<h2>Function mapping</h2>
+
+
+<table><thead><tr><th>MATLAB function</th><th>MATLAB file:lines</th><th>C function</th><th>C file:lines</th><th>Linkage</th></tr></thead><tbody>
+<tr><td>scale_q15</td><td>scale_q15.m:1-16</td><td>scale_q15</td><td>scale_q15.c:9-37</td><td>external</td></tr></tbody></table>
+<h2>Line mapping</h2>
+
+<div class="caption">29 C lines traced to MATLAB source lines</div>
+<table><thead><tr><th>MATLAB line</th><th>MATLAB source</th><th>C line</th><th>C code</th></tr></thead><tbody>
+<tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:10</td><td>* scale_q15  (from scale_q15.m, lines 1-16)</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:11</td><td>*   input  samples: int16 1x32</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:12</td><td>*   input  gain: double 1x1</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:13</td><td>*   output out: int16 1x32</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:14</td><td>*   output clipped: double 1x1</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:15</td><td>*/</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:16</td><td>void scale_q15(const int16_t samples[32], double gain, int16_t out[32], double *clipped_out)</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:17</td><td>{</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:18</td><td>double clipped = 0.0;  /* scalar output */</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:19</td><td>int32_t k;  /* loop counter */</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:20</td><td>int32_t k1;</td></tr><tr><td>scale_q15.m:9</td><td>out = samples * gain;</td><td>scale_q15.c:23</td><td>for (k1 = 0; k1 &lt; 32; k1++) {</td></tr><tr><td>scale_q15.m:9</td><td>out = samples * gain;</td><td>scale_q15.c:24</td><td>out[k1] = mc_sat_i16((double)samples[k1] * gain);</td></tr><tr><td>scale_q15.m:9</td><td>out = samples * gain;</td><td>scale_q15.c:25</td><td>}</td></tr><tr><td>scale_q15.m:10</td><td>clipped = 0;</td><td>scale_q15.c:27</td><td>clipped = 0.0;</td></tr><tr><td>scale_q15.m:11</td><td>for k = 1:numel(out)</td><td>scale_q15.c:29</td><td>for (k = 1; k &lt;= 32; k++) {</td></tr><tr><td>scale_q15.m:12</td><td>if out(k) == intmax(&#39;int16&#39;) || out(k) == intmin(&#39;int16&#39;)</td><td>scale_q15.c:31</td><td>if ((out[k - 1] == 32767) || (out[k - 1] == -32768)) {</td></tr><tr><td>scale_q15.m:13</td><td>clipped = clipped + 1;</td><td>scale_q15.c:33</td><td>clipped = clipped + 1.0;</td></tr><tr><td>scale_q15.m:13</td><td>clipped = clipped + 1;</td><td>scale_q15.c:34</td><td>}</td></tr><tr><td>scale_q15.m:13</td><td>clipped = clipped + 1;</td><td>scale_q15.c:35</td><td>}</td></tr><tr><td>scale_q15.m:16</td><td>end</td><td>scale_q15.c:36</td><td>*clipped_out = clipped;</td></tr><tr><td>scale_q15.m:16</td><td>end</td><td>scale_q15.c:37</td><td>}</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:40</td><td>int scale_q15_validate_inputs(const int16_t samples[32], double gain)</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:41</td><td>{</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:42</td><td>(void)samples;  /* no validators */</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:43</td><td>(void)gain;  /* no validators */</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:44</td><td>{ double v = (double)gain; if (!(v &gt;= -8.0 &amp;&amp; v &lt;= 8.0)) { return 2; } }  /* mustBeInRange */</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:45</td><td>return 0;</td></tr><tr><td>scale_q15.m:1</td><td>function [out, clipped] = scale_q15(samples, gain)</td><td>scale_q15.c:46</td><td>}</td></tr></tbody></table>
+
+<footer>Generated by m2c 0.9.0. Figures in this report come from stored analysis, build,
+validation and measurement records; anything that was not run is marked as not run.</footer>
+</main></body></html>

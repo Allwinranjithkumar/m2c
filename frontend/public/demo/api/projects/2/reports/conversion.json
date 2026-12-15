@@ -1,0 +1,234 @@
+{
+  "kind": "conversion",
+  "title": "Code Conversion Report",
+  "project": {
+    "id": 2,
+    "name": "Point transform (matrix operations)",
+    "description": "Rotate a set of 2-D points by theta and translate by t. Q        - transformed points (2x8) centroid - mean of the transformed points (2x1) spread   - distance of each point from the centroid (1x8)"
+  },
+  "generated_at": "2026-12-15T12:33:09+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "transform_points"
+  },
+  "record_ids": {
+    "analysis_id": 3,
+    "conversion_id": 8,
+    "validation_run_id": 8,
+    "optimization_run_id": 7
+  },
+  "sections": [
+    {
+      "title": "Generation settings",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "c standard",
+              "c99"
+            ],
+            [
+              "real type",
+              "double"
+            ],
+            [
+              "index type",
+              "int32_t"
+            ],
+            [
+              "local arrays",
+              "stack"
+            ],
+            [
+              "bounds checks",
+              "True"
+            ],
+            [
+              "trace comments",
+              "True"
+            ],
+            [
+              "emit validate",
+              "True"
+            ],
+            [
+              "function prefix",
+              ""
+            ],
+            [
+              "stack budget bytes",
+              "8192"
+            ],
+            [
+              "target compiler",
+              "clang"
+            ],
+            [
+              "target arch",
+              "host"
+            ],
+            [
+              "optimizations",
+              ""
+            ],
+            [
+              "entry",
+              "transform_points"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Generated files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              "m2c_runtime.h",
+              "15",
+              "332"
+            ],
+            [
+              "transform_points.c",
+              "104",
+              "3150"
+            ],
+            [
+              "transform_points.h",
+              "19",
+              "690"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Entry point",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "c",
+          "text": "void transform_points(const double P[16], double theta, const double t[2], double Q[16], double centroid[2], double spread[8])",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Compilation",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host compile",
+              "ok"
+            ],
+            [
+              "Compiler",
+              "clang version 22.1.8"
+            ],
+            [
+              "Command",
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c transform_points.c -o transform_points.o"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Errors",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Memory",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Dynamic allocation",
+              "none (all arrays have fixed size)"
+            ],
+            [
+              "Static ROM tables (bytes)",
+              "0"
+            ],
+            [
+              "Static RAM (bytes)",
+              "0"
+            ],
+            [
+              "Worst-case stack estimate, declared locals (bytes)",
+              "444"
+            ],
+            [
+              "Stack budget (bytes)",
+              "8192"
+            ],
+            [
+              "Within budget",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code."
+        }
+      ]
+    },
+    {
+      "title": "Conversion decisions",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Location",
+            "Kind",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "transform_points.m:13",
+              "loop",
+              "for-loop over 'k' emitted with an integer counter (int32_t); its value is only used inside the loop."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

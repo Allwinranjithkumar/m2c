@@ -1,0 +1,1703 @@
+{
+  "kind": "final",
+  "title": "Final Engineering Report",
+  "project": {
+    "id": 5,
+    "name": "PID step response (control system)",
+    "description": "Discrete PID controller driving a first-order plant. Unit step set point, sample time 10 ms, plant gain 2 and time constant 0.25 s, actuator limited to +/-5 with conditional-integration anti-windup. Returns the plant output y and the controller output u for 200 samples."
+  },
+  "generated_at": "2026-12-15T08:25:15+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "pid_step_response"
+  },
+  "record_ids": {
+    "analysis_id": 5,
+    "conversion_id": 5,
+    "validation_run_id": 5,
+    "optimization_run_id": 7
+  },
+  "sections": [
+    {
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Project",
+              "PID step response (control system)"
+            ],
+            [
+              "Entry function",
+              "pid_step_response"
+            ],
+            [
+              "Feasibility",
+              "convertible"
+            ],
+            [
+              "Conversion",
+              "generated"
+            ],
+            [
+              "Validation status",
+              "validated"
+            ],
+            [
+              "Optimization",
+              "completed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "pid_step_response"
+            ],
+            [
+              "Feasibility",
+              "convertible"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "0"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset with no warnings."
+        },
+        {
+          "type": "p",
+          "text": "pid_step_response takes Kp (double 1x1), Ki (double 1x1), Kd (double 1x1) and returns y (double 1x200), u (double 1x200). It contains 1 loop; all loop trip counts are fixed at generation time. MATLAB functions used: exp, max, min, zeros."
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "pid_step_response.m",
+              "38",
+              "pid_step_response",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "pid_step_response",
+              "pid_step_response.m",
+              "Kp: double 1x1; Ki: double 1x1; Kd: double 1x1",
+              "y: double 1x200; u: double 1x200",
+              "1",
+              "200 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "exp",
+              "2",
+              "supported",
+              "exp / expf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "max",
+              "2",
+              "supported",
+              "loop with NaN-skipping comparison",
+              "Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB."
+            ],
+            [
+              "min",
+              "2",
+              "supported",
+              "loop with NaN-skipping comparison",
+              "Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB."
+            ],
+            [
+              "zeros",
+              "4",
+              "supported",
+              "static array initialisation",
+              "Sizes must be compile-time constants."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Analysis: Numerical hazards",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No numerical hazards were detected by the static checks."
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Generation settings",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "c standard",
+              "c99"
+            ],
+            [
+              "real type",
+              "double"
+            ],
+            [
+              "index type",
+              "int32_t"
+            ],
+            [
+              "local arrays",
+              "stack"
+            ],
+            [
+              "bounds checks",
+              "True"
+            ],
+            [
+              "trace comments",
+              "True"
+            ],
+            [
+              "emit validate",
+              "True"
+            ],
+            [
+              "function prefix",
+              ""
+            ],
+            [
+              "stack budget bytes",
+              "8192"
+            ],
+            [
+              "target compiler",
+              "clang"
+            ],
+            [
+              "target arch",
+              "host"
+            ],
+            [
+              "optimizations",
+              ""
+            ],
+            [
+              "entry",
+              "pid_step_response"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Generated files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              "m2c_runtime.h",
+              "15",
+              "332"
+            ],
+            [
+              "pid_step_response.c",
+              "98",
+              "3661"
+            ],
+            [
+              "pid_step_response.h",
+              "19",
+              "633"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Entry point",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "c",
+          "text": "void pid_step_response(double Kp, double Ki, double Kd, double y[200], double u[200])",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Compilation",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host compile",
+              "ok"
+            ],
+            [
+              "Compiler",
+              "clang version 22.1.8"
+            ],
+            [
+              "Command",
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c pid_step_response.c -o pid_step_response.o"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Errors",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Memory",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Dynamic allocation",
+              "none (all arrays have fixed size)"
+            ],
+            [
+              "Static ROM tables (bytes)",
+              "0"
+            ],
+            [
+              "Static RAM (bytes)",
+              "0"
+            ],
+            [
+              "Worst-case stack estimate, declared locals (bytes)",
+              "108"
+            ],
+            [
+              "Stack budget (bytes)",
+              "8192"
+            ],
+            [
+              "Within budget",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code."
+        }
+      ]
+    },
+    {
+      "title": "Conversion: Conversion decisions",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Location",
+            "Kind",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "pid_step_response.m:22",
+              "loop",
+              "for-loop over 'k' emitted with an integer counter (int32_t); its value is only used inside the loop."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Validation: Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "info",
+          "text": "Numerically validated: every case was compared against the reference and passed."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "validated"
+            ],
+            [
+              "Cases",
+              "30"
+            ],
+            [
+              "Passed",
+              "30"
+            ],
+            [
+              "Failed",
+              "0"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "7.771561172376096e-16 (case 21)"
+            ],
+            [
+              "Max relative error (case)",
+              "1.7888467092651947e-15 (case 20)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "1.79e-15"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "no"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "11.4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Validation: Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "Kp=[4.54672]; Ki=[6.33517]; Kd=[15.9473]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "Kp=[13.5251]; Ki=[7.82219]; Kd=[6.65628]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "Kp=[11.9662]; Ki=[3.73468]; Kd=[13.4551]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "Kp=[18.8361]; Ki=[4.96491]; Kd=[18.9776]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "Kp=[13.3447]; Ki=[1.91796]; Kd=[8.83679]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "Kp=[17.7296]; Ki=[13.9491]; Kd=[6.52946]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "Kp=[0]; Ki=[1.63189]; Kd=[3.19791]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "Kp=[20]; Ki=[9.30386]; Kd=[5.32842]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "Kp=[0]; Ki=[3.86589]; Kd=[2.58938]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "large",
+              "Kp=[1e+06]; Ki=[11.9714]; Kd=[17.0948]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "6.66e-16",
+              "1.16e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "tiny",
+              "Kp=[1e-12]; Ki=[18.6398]; Kd=[14.4956]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "boundary_min",
+              "Kp=[18.5868]; Ki=[0]; Kd=[18.7535]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "boundary_max",
+              "Kp=[9.89976]; Ki=[20]; Kd=[9.03557]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "14",
+              "zero",
+              "Kp=[13.3008]; Ki=[0]; Kd=[18.0691]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "large",
+              "Kp=[5.14148]; Ki=[1e+06]; Kd=[5.17707]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, 0.768837, 1.1308, 0.694351, 1.05923, 0.625592, ... (200 values)]; u=[5, 5, 5, -5, 5, -5, ... (200 values)]",
+              "6.66e-16",
+              "1.2e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "tiny",
+              "Kp=[7.10893]; Ki=[1e-12]; Kd=[12.5721]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "boundary_min",
+              "Kp=[1.36175]; Ki=[12.3366]; Kd=[0]",
+              "y=[0.116465, 0.224473, 0.324215, 0.415933, 0.49991, 0.576465, ... (200 values)]; u=[1.48512, 1.43552, 1.38411, 1.33166, 1.27882, 1.22615, ... (200 values)]",
+              "y=[0.116465, 0.224473, 0.324215, 0.415933, 0.49991, 0.576465, ... (200 values)]; u=[1.48512, 1.43552, 1.38411, 1.33166, 1.27882, 1.22615, ... (200 values)]",
+              "7.77e-16",
+              "1.55e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "boundary_max",
+              "Kp=[6.08777]; Ki=[8.81774]; Kd=[20]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "zero",
+              "Kp=[4.35858]; Ki=[9.48666]; Kd=[0]",
+              "y=[0.349244, 0.570262, 0.710266, 0.799082, 0.855552, 0.891581, ... (200 values)]; u=[4.45344, 2.99297, 2.07041, 1.48768, 1.11963, 0.887205, ... (200 values)]",
+              "y=[0.349244, 0.570262, 0.710266, 0.799082, 0.855552, 0.891581, ... (200 values)]; u=[4.45344, 2.99297, 2.07041, 1.48768, 1.11963, 0.887205, ... (200 values)]",
+              "6.66e-16",
+              "1.24e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "20",
+              "large",
+              "Kp=[5.10465]; Ki=[5.95131]; Kd=[1e+06]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "y=[0.392106, -0.0153747, 0.377334, -0.0295673, 0.363698, -0.0426687, ... (200 values)]; u=[5, -5, 5, -5, 5, -5, ... (200 values)]",
+              "1.11e-16",
+              "1.79e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "21",
+              "tiny",
+              "Kp=[5.21158]; Ki=[9.65523]; Kd=[1e-12]",
+              "y=[0.392106, 0.629779, 0.7638, 0.83958, 0.882632, 0.907289, ... (200 values)]; u=[5, 3.22679, 2.02388, 1.34822, 0.968777, 0.755739, ... (200 values)]",
+              "y=[0.392106, 0.629779, 0.7638, 0.83958, 0.882632, 0.907289, ... (200 values)]; u=[5, 3.22679, 2.02388, 1.34822, 0.968777, 0.755739, ... (200 values)]",
+              "7.77e-16",
+              "1.56e-15",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "22",
+              "invalid",
+              "Kp=[-1]; Ki=[4.92523]; Kd=[16.7697]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "23",
+              "invalid",
+              "Kp=[nan]; Ki=[17.2431]; Kd=[3.56599]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "24",
+              "invalid",
+              "Kp=[inf]; Ki=[12.2224]; Kd=[4.1831]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1)."
+            ],
+            [
+              "25",
+              "invalid",
+              "Kp=[15.1974]; Ki=[-1]; Kd=[1.71143]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "26",
+              "invalid",
+              "Kp=[12.3611]; Ki=[nan]; Kd=[12.6905]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "27",
+              "invalid",
+              "Kp=[3.48748]; Ki=[inf]; Kd=[13.6965]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 2)."
+            ],
+            [
+              "28",
+              "invalid",
+              "Kp=[1.61743]; Ki=[17.5015]; Kd=[-1]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 3)."
+            ],
+            [
+              "29",
+              "invalid",
+              "Kp=[12.3679]; Ki=[6.26211]; Kd=[nan]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeNonnegative) and the generated validate function rejected it too (argument 3)."
+            ],
+            [
+              "30",
+              "invalid",
+              "Kp=[0.194243]; Ki=[4.20086]; Kd=[inf]",
+              "-",
+              "-",
+              "-",
+              "-",
+              "abs 1e-12 / rel 1e-09",
+              "pass",
+              "BOTH_REJECTED",
+              "MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 3)."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Run",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Options",
+              "licm, cse"
+            ],
+            [
+              "Status",
+              "completed"
+            ],
+            [
+              "Duration (s)",
+              "6.37"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Findings",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Id",
+            "Category",
+            "Severity",
+            "Location",
+            "Finding",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "F1",
+              "computational cost",
+              "info",
+              "pid_step_response:21",
+              "Division by a constant. Division by 0.25 at line 21.",
+              "Multiply by the reciprocal (transform 'recip_div'). Exact here because the divisor is a power of two."
+            ],
+            [
+              "F2",
+              "computational cost",
+              "info",
+              "pid_step_response:25",
+              "Division by a constant. Division by 0.01 at line 25.",
+              "Multiply by the reciprocal (transform 'recip_div'). Not bit-identical: the reciprocal is rounded, so results can differ by about one ulp; validation measures the difference."
+            ],
+            [
+              "F3",
+              "memory",
+              "info",
+              "",
+              "Stack usage (declared locals). Worst-case call path declares 108 bytes of local data (budget 8192 bytes).",
+              "Within budget."
+            ],
+            [
+              "F4",
+              "memory",
+              "info",
+              "",
+              "Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).",
+              "None needed."
+            ],
+            [
+              "F5",
+              "deployment risk",
+              "medium",
+              "",
+              "Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.",
+              "Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it."
+            ],
+            [
+              "F6",
+              "deployment risk",
+              "info",
+              "",
+              "Math library functions. The code calls exp from <math.h>. Each pulls library code into the image and their accuracy depends on the target C library (MATLAB uses its own implementations).",
+              "Check the target libm accuracy; validation on the host measures the difference against MATLAB."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Regression",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Variant",
+            "Status",
+            "Passed",
+            "Failed",
+            "Not compared",
+            "Max abs err"
+          ],
+          "rows": [
+            [
+              "original",
+              "validated",
+              "30",
+              "0",
+              "0",
+              "7.77e-16"
+            ],
+            [
+              "optimized",
+              "validated",
+              "30",
+              "0",
+              "0",
+              "7.77e-16"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Cases with bit-identical outputs",
+              "30 of 30"
+            ],
+            [
+              "Cases that newly fail after optimization",
+              "none"
+            ],
+            [
+              "Regression passed",
+              "yes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Execution time",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The selected rewrites did not change the code, so no timing comparison was made."
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Code size (bytes, -Os object files)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            ".text before",
+            ".text after",
+            ".rodata before",
+            ".rodata after",
+            ".data before",
+            ".data after",
+            ".bss before",
+            ".bss after"
+          ],
+          "rows": [
+            [
+              "host",
+              "487",
+              "487",
+              "48",
+              "48",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m4",
+              "692",
+              "692",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m0",
+              "472",
+              "472",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "riscv32",
+              "1128",
+              "1128",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Optimization: Stack frames (bytes, from compiler assembly)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            "Function",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "host",
+              "pid_step_response",
+              "224",
+              "224"
+            ],
+            [
+              "host",
+              "pid_step_response_validate_inputs",
+              "96",
+              "96"
+            ],
+            [
+              "cortex-m4",
+              "pid_step_response",
+              "96",
+              "96"
+            ],
+            [
+              "cortex-m4",
+              "pid_step_response_validate_inputs",
+              "20",
+              "20"
+            ],
+            [
+              "cortex-m0",
+              "pid_step_response",
+              "104",
+              "104"
+            ],
+            [
+              "cortex-m0",
+              "pid_step_response_validate_inputs",
+              "24",
+              "24"
+            ],
+            [
+              "riscv32",
+              "pid_step_response",
+              "128",
+              "128"
+            ],
+            [
+              "riscv32",
+              "pid_step_response_validate_inputs",
+              "16",
+              "16"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Unsupported constructs: Blocking constructs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No construct blocks conversion."
+        }
+      ]
+    },
+    {
+      "title": "Unsupported constructs: Dynamic memory and variable-size data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "None found."
+        }
+      ]
+    },
+    {
+      "title": "Unsupported constructs: MATLAB functions outside the subset",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All MATLAB functions used are in the supported subset."
+        }
+      ]
+    },
+    {
+      "title": "Traceability: Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "pid_step_response",
+              "pid_step_response.m:1-37",
+              "pid_step_response",
+              "pid_step_response.c:9-82",
+              "external"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Traceability: Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:10",
+              "* pid_step_response  (from pid_step_response.m, lines 1-37)"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:11",
+              "*   input  Kp: double 1x1"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:12",
+              "*   input  Ki: double 1x1"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:13",
+              "*   input  Kd: double 1x1"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:14",
+              "*   output y: double 1x200"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:15",
+              "*   output u: double 1x200"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:16",
+              "*/"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:17",
+              "void pid_step_response(double Kp, double Ki, double Kd, double y[200], double u[200])"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:18",
+              "{"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:19",
+              "const double Ts = 0.01;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:20",
+              "const double tau = 0.25;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:21",
+              "const double Kplant = 2.0;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:22",
+              "const double umax = 5.0;  /* constant */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:23",
+              "double integ = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:24",
+              "double prev_err = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:25",
+              "double x = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:26",
+              "double a = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:27",
+              "int32_t k;  /* loop counter */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:28",
+              "double err = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:29",
+              "double deriv = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:30",
+              "double v = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:31",
+              "double uk = 0.0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:32",
+              "int32_t k1;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:33",
+              "int32_t k2;"
+            ],
+            [
+              "pid_step_response.m:16",
+              "y = zeros(1, N);",
+              "pid_step_response.c:41",
+              "for (k1 = 0; k1 < 200; k1++) {"
+            ],
+            [
+              "pid_step_response.m:16",
+              "y = zeros(1, N);",
+              "pid_step_response.c:42",
+              "y[k1] = 0.0;"
+            ],
+            [
+              "pid_step_response.m:16",
+              "y = zeros(1, N);",
+              "pid_step_response.c:43",
+              "}"
+            ],
+            [
+              "pid_step_response.m:17",
+              "u = zeros(1, N);",
+              "pid_step_response.c:45",
+              "for (k2 = 0; k2 < 200; k2++) {"
+            ],
+            [
+              "pid_step_response.m:17",
+              "u = zeros(1, N);",
+              "pid_step_response.c:46",
+              "u[k2] = 0.0;"
+            ],
+            [
+              "pid_step_response.m:17",
+              "u = zeros(1, N);",
+              "pid_step_response.c:47",
+              "}"
+            ],
+            [
+              "pid_step_response.m:18",
+              "integ = 0;",
+              "pid_step_response.c:49",
+              "integ = 0.0;"
+            ],
+            [
+              "pid_step_response.m:19",
+              "prev_err = 0;",
+              "pid_step_response.c:51",
+              "prev_err = 0.0;"
+            ],
+            [
+              "pid_step_response.m:20",
+              "x = 0;",
+              "pid_step_response.c:53",
+              "x = 0.0;"
+            ],
+            [
+              "pid_step_response.m:21",
+              "a = exp(-Ts / tau);",
+              "pid_step_response.c:55",
+              "a = exp(((-Ts) / tau));"
+            ],
+            [
+              "pid_step_response.m:22",
+              "for k = 1:N",
+              "pid_step_response.c:57",
+              "for (k = 1; k <= 200; k++) {"
+            ],
+            [
+              "pid_step_response.m:23",
+              "err = 1 - x;",
+              "pid_step_response.c:59",
+              "err = 1.0 - x;"
+            ],
+            [
+              "pid_step_response.m:24",
+              "integ = integ + Ki * err * Ts;",
+              "pid_step_response.c:61",
+              "integ = integ + ((Ki * err) * Ts);"
+            ],
+            [
+              "pid_step_response.m:25",
+              "deriv = Kd * (err - prev_err) / Ts;",
+              "pid_step_response.c:63",
+              "deriv = (Kd * (err - prev_err)) / Ts;"
+            ],
+            [
+              "pid_step_response.m:26",
+              "v = Kp * err + integ + deriv;",
+              "pid_step_response.c:65",
+              "v = ((Kp * err) + integ) + deriv;"
+            ],
+            [
+              "pid_step_response.m:27",
+              "uk = min(max(v, -umax), umax);",
+              "pid_step_response.c:67",
+              "uk = fmin(fmax(v, (-umax)), umax);"
+            ],
+            [
+              "pid_step_response.m:28",
+              "if uk ~= v",
+              "pid_step_response.c:69",
+              "if (uk != v) {"
+            ],
+            [
+              "pid_step_response.m:30",
+              "integ = integ - Ki * err * Ts;",
+              "pid_step_response.c:71",
+              "integ = integ - ((Ki * err) * Ts);"
+            ],
+            [
+              "pid_step_response.m:30",
+              "integ = integ - Ki * err * Ts;",
+              "pid_step_response.c:72",
+              "}"
+            ],
+            [
+              "pid_step_response.m:32",
+              "x = a * x + Kplant * (1 - a) * uk;",
+              "pid_step_response.c:74",
+              "x = (a * x) + ((Kplant * (1.0 - a)) * uk);"
+            ],
+            [
+              "pid_step_response.m:33",
+              "y(k) = x;",
+              "pid_step_response.c:76",
+              "y[k - 1] = x;"
+            ],
+            [
+              "pid_step_response.m:34",
+              "u(k) = uk;",
+              "pid_step_response.c:78",
+              "u[k - 1] = uk;"
+            ],
+            [
+              "pid_step_response.m:35",
+              "prev_err = err;",
+              "pid_step_response.c:80",
+              "prev_err = err;"
+            ],
+            [
+              "pid_step_response.m:35",
+              "prev_err = err;",
+              "pid_step_response.c:81",
+              "}"
+            ],
+            [
+              "pid_step_response.m:37",
+              "end",
+              "pid_step_response.c:82",
+              "}"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:85",
+              "int pid_step_response_validate_inputs(double Kp, double Ki, double Kd)"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:86",
+              "{"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:87",
+              "(void)Kp;  /* no validators */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:88",
+              "(void)Ki;  /* no validators */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:89",
+              "(void)Kd;  /* no validators */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:90",
+              "{ double v = (double)Kp; if (!(v >= 0)) { return 1; } }  /* mustBeNonnegative */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:91",
+              "{ double v = (double)Kp; if (!isfinite(v)) { return 1; } }  /* mustBeFinite */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:92",
+              "{ double v = (double)Ki; if (!(v >= 0)) { return 2; } }  /* mustBeNonnegative */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:93",
+              "{ double v = (double)Ki; if (!isfinite(v)) { return 2; } }  /* mustBeFinite */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:94",
+              "{ double v = (double)Kd; if (!(v >= 0)) { return 3; } }  /* mustBeNonnegative */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:95",
+              "{ double v = (double)Kd; if (!isfinite(v)) { return 3; } }  /* mustBeFinite */"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:96",
+              "return 0;"
+            ],
+            [
+              "pid_step_response.m:1",
+              "function [y, u] = pid_step_response(Kp, Ki, Kd)",
+              "pid_step_response.c:97",
+              "}"
+            ]
+          ],
+          "caption": "62 C lines traced to MATLAB source lines"
+        }
+      ]
+    },
+    {
+      "title": "Assumptions and limitations: General limitations",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Topic",
+            "Limitation"
+          ],
+          "rows": [
+            [
+              "Language subset",
+              "Only the documented fixed-size MATLAB subset is converted: non-complex double, single, integer and logical scalars, vectors and matrices whose sizes are known at conversion time. Cell arrays, structs, strings, classes, complex numbers, dynamic growth, recursion, global/persistent variables and dynamic evaluation are rejected with a diagnostic, never approximated."
+            ],
+            [
+              "Entry-point types",
+              "Input sizes and classes come from the entry function's arguments block. Without one, conversion stops, because C needs fixed types."
+            ],
+            [
+              "Reference validation",
+              "Numerical validation means the generated C was compiled, executed in the sandbox and compared case by case against outputs computed by MATLAB from the original source. When MATLAB is not available, results are labelled 'executed, not validated'. GNU Octave, when used, is a different implementation and its outputs are labelled as Octave results, not MATLAB results."
+            ],
+            [
+              "Tolerances",
+              "Floating-point outputs are compared with absolute and relative tolerances; integer and logical outputs must match exactly. A pass means agreement within the tolerance shown, not bit identity."
+            ],
+            [
+              "Linear solves",
+              "mldivide (A\\b) is generated as Gaussian elimination with partial pivoting. MATLAB selects LU, Cholesky or LDL depending on matrix structure. Well-conditioned systems agree to rounding error; singular or nearly singular systems can produce different Inf/NaN patterns or values."
+            ],
+            [
+              "Transcendental functions",
+              "sin, cos, exp, log, sqrt, pow and similar calls use the target C library. Results can differ from MATLAB in the last bits; the validation tolerance covers this."
+            ],
+            [
+              "Cross targets",
+              "Builds for Cortex-M4, Cortex-M0 and RV32 are compile-only checks (object code, size and stack estimates). Nothing is executed on those architectures and there is no hardware-in-the-loop testing."
+            ],
+            [
+              "Timing",
+              "Execution times are measured on the analysis server (x86-64) with repeated runs. They show a relative change between two variants on that host, not the timing on an embedded target."
+            ],
+            [
+              "Stack estimates",
+              "Stack figures are the frame size of each function, read from the compiler's assembly. They are not summed along call chains and exclude interrupt usage and C library internals; the code generator's own per-function estimate of local array storage is reported separately."
+            ],
+            [
+              "Sandbox",
+              "Generated code is compiled and run in a separate process with a job object (Windows) or resource limits (POSIX): CPU time, memory, process count and a wall-clock timeout. On Windows the job object does not block network access; the generated C cannot open sockets because the source gate rejects any header other than math.h, stdint.h, stdbool.h, stddef.h, float.h and limits.h and any use of operating-system functions. A process started through a broker (for example an app execution alias) is not held by the job object; generated C cannot start processes. For stronger isolation run the worker on a separate host or in a container without network."
+            ],
+            [
+              "Access control",
+              "The service has no user accounts or authentication. Run it on a trusted network or behind an authenticating reverse proxy."
+            ],
+            [
+              "AI assistance",
+              "AI output is advisory text only. It never changes generated code, and any code it suggests must go through conversion, compilation and validation like any other MATLAB change."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Assumptions and limitations: Project-specific assumptions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No project-specific assumptions were recorded."
+        }
+      ]
+    }
+  ]
+}

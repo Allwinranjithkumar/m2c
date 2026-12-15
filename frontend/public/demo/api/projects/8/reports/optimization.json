@@ -1,0 +1,37 @@
+{
+  "kind": "optimization",
+  "title": "Optimization Report",
+  "project": {
+    "id": 8,
+    "name": "Peak collector (unsupported constructs)",
+    "description": "Example of MATLAB code that is NOT embedded-deployable as written. It grows an array dynamically, uses find (data-dependent size), a cell array and eval. The analyzer reports each construct with an alternative."
+  },
+  "generated_at": "2026-12-15T12:33:26+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": null,
+  "record_ids": {
+    "analysis_id": 10,
+    "conversion_id": null,
+    "validation_run_id": null,
+    "optimization_run_id": null
+  },
+  "sections": [
+    {
+      "title": "Optimization",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "warning",
+          "text": "No optimization run is stored for this conversion."
+        }
+      ]
+    }
+  ]
+}

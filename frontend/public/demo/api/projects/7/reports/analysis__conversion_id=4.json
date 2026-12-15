@@ -1,0 +1,202 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 7,
+    "name": "Q15 scaling with saturation (integer arithmetic)",
+    "description": "Apply a gain to int16 audio samples with saturation. MATLAB integer arithmetic rounds to nearest and saturates at the class limits; clipped counts the samples that hit a limit."
+  },
+  "generated_at": "2026-12-15T12:33:20+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "scale_q15"
+  },
+  "record_ids": {
+    "analysis_id": 7,
+    "conversion_id": 4,
+    "validation_run_id": 4,
+    "optimization_run_id": 3
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "scale_q15"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "1"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 1 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "scale_q15 takes samples (int16 1x32), gain (double 1x1) and returns out (int16 1x32), clipped (double 1x1). It contains 1 loop; all loop trip counts are fixed at generation time. MATLAB functions used: intmax, intmin, numel. Integer classes in use (int16) follow MATLAB saturation and rounding rules, which the generated C reproduces. Points needing attention: 1 saturation."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "scale_q15.m",
+              "17",
+              "scale_q15",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "scale_q15",
+              "scale_q15.m",
+              "samples: int16 1x32; gain: double 1x1",
+              "out: int16 1x32; clipped: double 1x1",
+              "1",
+              "32 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "intmax",
+              "2",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "intmin",
+              "2",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "numel",
+              "2",
+              "supported",
+              "compile-time constant",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No diagnostics."
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "saturation",
+              "scale_q15.m:9",
+              "int16 arithmetic saturates at the class limits (reproduced in C)"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

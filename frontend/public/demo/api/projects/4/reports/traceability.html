@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MATLAB to C Traceability Report - 15-tap FIR filter (digital filter)</title>
+<style>
+body{font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#1b2430;margin:0;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 40px 64px}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:16px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #d5dbe3;font-weight:600}
+.meta{color:#5b6675;font-size:12.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:12.5px}
+th,td{border:1px solid #d5dbe3;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7;font-weight:600}
+table.kv td:first-child{width:34%;color:#3c4654;background:#f8fafb}
+td{word-break:break-word}
+pre{background:#f6f8fa;border:1px solid #d5dbe3;padding:10px 12px;font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
+overflow-x:auto;white-space:pre}
+.note{padding:8px 12px;margin:8px 0;border:1px solid #c9d3df;background:#f4f7fa}
+.note.warning{border-color:#e0b35a;background:#fff8e8}
+.caption{color:#5b6675;font-size:12px}
+footer{margin-top:40px;color:#5b6675;font-size:12px}
+</style></head><body><main>
+<h1>MATLAB to C Traceability Report</h1>
+<div class="meta">Project: 15-tap FIR filter (digital filter) &middot; Generated 2026-12-15T12:33:22+00:00 (UTC)</div>
+<table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>9</td></tr><tr><td>conversion id</td><td>3</td></tr><tr><td>validation run id</td><td>3</td></tr><tr><td>optimization run id</td><td>-</td></tr></table>
+<h2>Function mapping</h2>
+
+
+<table><thead><tr><th>MATLAB function</th><th>MATLAB file:lines</th><th>C function</th><th>C file:lines</th><th>Linkage</th></tr></thead><tbody>
+<tr><td>fir_filter</td><td>fir_filter.m:1-23</td><td>fir_filter</td><td>fir_filter.c:9-44</td><td>external</td></tr></tbody></table>
+<h2>Line mapping</h2>
+
+<div class="caption">33 C lines traced to MATLAB source lines</div>
+<table><thead><tr><th>MATLAB line</th><th>MATLAB source</th><th>C line</th><th>C code</th></tr></thead><tbody>
+<tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:10</td><td>* fir_filter  (from fir_filter.m, lines 1-23)</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:11</td><td>*   input  x: double 1x128</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:12</td><td>*   output y: double 1x128</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:13</td><td>*/</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:14</td><td>void fir_filter(const double x[128], double y[128])</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:15</td><td>{</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:16</td><td>static const double h[15] = {0.0021315396, 0.0063149441, 0.0, -0.0330176746, -0.039935437, 0.077103611, 0.2880317172, 0.3987425995, 0.2880317172, 0.077103611, -0.039935437, -0.0330176746, 0.0, 0.0063149441, 0.0021315396};  /* 1x15 constant table */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:17</td><td>int32_t n;  /* loop counter */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:18</td><td>double acc = 0.0;</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:19</td><td>int32_t k;  /* loop counter */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:20</td><td>int32_t k1;</td></tr><tr><td>fir_filter.m:13</td><td>y = zeros(1, N);</td><td>fir_filter.c:26</td><td>for (k1 = 0; k1 &lt; 128; k1++) {</td></tr><tr><td>fir_filter.m:13</td><td>y = zeros(1, N);</td><td>fir_filter.c:27</td><td>y[k1] = 0.0;</td></tr><tr><td>fir_filter.m:13</td><td>y = zeros(1, N);</td><td>fir_filter.c:28</td><td>}</td></tr><tr><td>fir_filter.m:14</td><td>for n = 1:N</td><td>fir_filter.c:30</td><td>for (n = 1; n &lt;= 128; n++) {</td></tr><tr><td>fir_filter.m:15</td><td>acc = 0;</td><td>fir_filter.c:32</td><td>acc = 0.0;</td></tr><tr><td>fir_filter.m:16</td><td>for k = 1:L</td><td>fir_filter.c:34</td><td>for (k = 1; k &lt;= 15; k++) {</td></tr><tr><td>fir_filter.m:17</td><td>if n - k + 1 &gt;= 1</td><td>fir_filter.c:36</td><td>if ((-k + n + 1) &gt;= 1) {</td></tr><tr><td>fir_filter.m:18</td><td>acc = acc + h(k) * x(n - k + 1);</td><td>fir_filter.c:38</td><td>acc = acc + (h[MC_IDX(k, 15, &#34;h&#34;)] * x[MC_IDX(-k + n + 1, 128, &#34;x&#34;)]);</td></tr><tr><td>fir_filter.m:18</td><td>acc = acc + h(k) * x(n - k + 1);</td><td>fir_filter.c:39</td><td>}</td></tr><tr><td>fir_filter.m:18</td><td>acc = acc + h(k) * x(n - k + 1);</td><td>fir_filter.c:40</td><td>}</td></tr><tr><td>fir_filter.m:21</td><td>y(n) = acc;</td><td>fir_filter.c:42</td><td>y[n - 1] = acc;</td></tr><tr><td>fir_filter.m:21</td><td>y(n) = acc;</td><td>fir_filter.c:43</td><td>}</td></tr><tr><td>fir_filter.m:23</td><td>end</td><td>fir_filter.c:44</td><td>}</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:47</td><td>int fir_filter_validate_inputs(const double x[128])</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:48</td><td>{</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:49</td><td>int32_t k;</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:50</td><td>for (k = 0; k &lt; 128; k++) {  /* mustBeFinite */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:51</td><td>double v = (double)x[k];</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:52</td><td>if (!isfinite(v)) { return 1; }</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:53</td><td>}</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:54</td><td>return 0;</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:55</td><td>}</td></tr></tbody></table>
+
+<footer>Generated by m2c 0.9.0. Figures in this report come from stored analysis, build,
+validation and measurement records; anything that was not run is marked as not run.</footer>
+</main></body></html>

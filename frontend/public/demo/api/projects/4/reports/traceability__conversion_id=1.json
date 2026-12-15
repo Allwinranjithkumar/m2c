@@ -1,0 +1,281 @@
+{
+  "kind": "traceability",
+  "title": "MATLAB to C Traceability Report",
+  "project": {
+    "id": 4,
+    "name": "15-tap FIR filter (digital filter)",
+    "description": "15-tap low-pass FIR filter (Hamming-windowed sinc, cutoff 0.2*fs). Direct-form convolution with zero initial conditions; the output has the same length as the input, like filter(h, 1, x)."
+  },
+  "generated_at": "2026-12-15T12:33:25+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "fir_filter"
+  },
+  "record_ids": {
+    "analysis_id": 9,
+    "conversion_id": 1,
+    "validation_run_id": 1,
+    "optimization_run_id": 1
+  },
+  "sections": [
+    {
+      "title": "Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "fir_filter",
+              "fir_filter.m:1-23",
+              "fir_filter",
+              "fir_filter.c:9-44",
+              "external"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:10",
+              "* fir_filter  (from fir_filter.m, lines 1-23)"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:11",
+              "*   input  x: double 1x128"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:12",
+              "*   output y: double 1x128"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:13",
+              "*/"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:14",
+              "void fir_filter(const double x[128], double y[128])"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:15",
+              "{"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:16",
+              "static const double h[15] = {0.0021315396, 0.0063149441, 0.0, -0.0330176746, -0.039935437, 0.077103611, 0.2880317172, 0.3987425995, 0.2880317172, 0.077103611, -0.039935437, -0.0330176746, 0.0, 0.0063149441, 0.0021315396};  /* 1x15 constant table */"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:17",
+              "int32_t n;  /* loop counter */"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:18",
+              "double acc = 0.0;"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:19",
+              "int32_t k;  /* loop counter */"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:20",
+              "int32_t k1;"
+            ],
+            [
+              "fir_filter.m:13",
+              "y = zeros(1, N);",
+              "fir_filter.c:26",
+              "for (k1 = 0; k1 < 128; k1++) {"
+            ],
+            [
+              "fir_filter.m:13",
+              "y = zeros(1, N);",
+              "fir_filter.c:27",
+              "y[k1] = 0.0;"
+            ],
+            [
+              "fir_filter.m:13",
+              "y = zeros(1, N);",
+              "fir_filter.c:28",
+              "}"
+            ],
+            [
+              "fir_filter.m:14",
+              "for n = 1:N",
+              "fir_filter.c:30",
+              "for (n = 1; n <= 128; n++) {"
+            ],
+            [
+              "fir_filter.m:15",
+              "acc = 0;",
+              "fir_filter.c:32",
+              "acc = 0.0;"
+            ],
+            [
+              "fir_filter.m:16",
+              "for k = 1:L",
+              "fir_filter.c:34",
+              "for (k = 1; k <= 15; k++) {"
+            ],
+            [
+              "fir_filter.m:17",
+              "if n - k + 1 >= 1",
+              "fir_filter.c:36",
+              "if (((((double)n) - ((double)k)) + 1.0) >= 1.0) {"
+            ],
+            [
+              "fir_filter.m:18",
+              "acc = acc + h(k) * x(n - k + 1);",
+              "fir_filter.c:38",
+              "acc = acc + (h[MC_IDX(((double)k), 15, \"h\")] * x[MC_IDX(((((double)n) - ((double)k)) + 1.0), 128, \"x\")]);"
+            ],
+            [
+              "fir_filter.m:18",
+              "acc = acc + h(k) * x(n - k + 1);",
+              "fir_filter.c:39",
+              "}"
+            ],
+            [
+              "fir_filter.m:18",
+              "acc = acc + h(k) * x(n - k + 1);",
+              "fir_filter.c:40",
+              "}"
+            ],
+            [
+              "fir_filter.m:21",
+              "y(n) = acc;",
+              "fir_filter.c:42",
+              "y[n - 1] = acc;"
+            ],
+            [
+              "fir_filter.m:21",
+              "y(n) = acc;",
+              "fir_filter.c:43",
+              "}"
+            ],
+            [
+              "fir_filter.m:23",
+              "end",
+              "fir_filter.c:44",
+              "}"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:47",
+              "int fir_filter_validate_inputs(const double x[128])"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:48",
+              "{"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:49",
+              "int32_t k;"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:50",
+              "for (k = 0; k < 128; k++) {  /* mustBeFinite */"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:51",
+              "double v = (double)x[k];"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:52",
+              "if (!isfinite(v)) { return 1; }"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:53",
+              "}"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:54",
+              "return 0;"
+            ],
+            [
+              "fir_filter.m:1",
+              "function y = fir_filter(x)",
+              "fir_filter.c:55",
+              "}"
+            ]
+          ],
+          "caption": "33 C lines traced to MATLAB source lines"
+        }
+      ]
+    }
+  ]
+}

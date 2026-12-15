@@ -1,0 +1,606 @@
+{
+  "kind": "traceability",
+  "title": "MATLAB to C Traceability Report",
+  "project": {
+    "id": 3,
+    "name": "DFT magnitude spectrum (signal processing)",
+    "description": "Single-sided magnitude spectrum of a real 64-sample frame. A Hann window is applied before a direct DFT. mag(k) is the amplitude of bin k-1; peak_bin is the 1-based index of the largest bin."
+  },
+  "generated_at": "2026-12-15T12:33:13+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "dft_spectrum"
+  },
+  "record_ids": {
+    "analysis_id": 4,
+    "conversion_id": 7,
+    "validation_run_id": 7,
+    "optimization_run_id": 6
+  },
+  "sections": [
+    {
+      "title": "Function mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB function",
+            "MATLAB file:lines",
+            "C function",
+            "C file:lines",
+            "Linkage"
+          ],
+          "rows": [
+            [
+              "dft_spectrum",
+              "dft_spectrum.m:1-25",
+              "dft_spectrum",
+              "dft_spectrum.c:11-88",
+              "external"
+            ],
+            [
+              "hann_window",
+              "dft_spectrum.m:27-31",
+              "hann_window",
+              "dft_spectrum.c:90-109",
+              "static"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Line mapping",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "MATLAB line",
+            "MATLAB source",
+            "C line",
+            "C code"
+          ],
+          "rows": [
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:12",
+              "* dft_spectrum  (from dft_spectrum.m, lines 1-25)"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:13",
+              "*   input  x: double 1x64"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:14",
+              "*   output mag: double 1x33"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:15",
+              "*   output peak_bin: double 1x1"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:16",
+              "*   output peak_mag: double 1x1"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:17",
+              "*/"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:18",
+              "void dft_spectrum(const double x[64], double mag[33], double *peak_bin_out, double *peak_mag_out)"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:19",
+              "{"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:20",
+              "double peak_bin = 0.0;  /* scalar output */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:21",
+              "double peak_mag = 0.0;  /* scalar output */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:22",
+              "const double N = 64.0;  /* constant */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:23",
+              "double w[64];  /* 1x64 */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:24",
+              "double xw[64];  /* 1x64 */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:25",
+              "int32_t k;  /* loop counter */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:26",
+              "double re = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:27",
+              "double im = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:28",
+              "int32_t n;  /* loop counter */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:29",
+              "double ang = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:30",
+              "int32_t k1;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:31",
+              "int32_t k2;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:32",
+              "double t3[31];  /* 1x31 temporary */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:33",
+              "int32_t k4;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:34",
+              "int32_t k5;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:35",
+              "int32_t pos6 = 0;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:36",
+              "int32_t k7;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:37",
+              "double acc8;"
+            ],
+            [
+              "dft_spectrum.m:10",
+              "w = hann_window(N);",
+              "dft_spectrum.c:42",
+              "hann_window(N, w);"
+            ],
+            [
+              "dft_spectrum.m:11",
+              "xw = x .* w;",
+              "dft_spectrum.c:44",
+              "for (k1 = 0; k1 < 64; k1++) {"
+            ],
+            [
+              "dft_spectrum.m:11",
+              "xw = x .* w;",
+              "dft_spectrum.c:45",
+              "xw[k1] = x[k1] * w[k1];"
+            ],
+            [
+              "dft_spectrum.m:11",
+              "xw = x .* w;",
+              "dft_spectrum.c:46",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:12",
+              "mag = zeros(1, M);",
+              "dft_spectrum.c:48",
+              "for (k2 = 0; k2 < 33; k2++) {"
+            ],
+            [
+              "dft_spectrum.m:12",
+              "mag = zeros(1, M);",
+              "dft_spectrum.c:49",
+              "mag[k2] = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:12",
+              "mag = zeros(1, M);",
+              "dft_spectrum.c:50",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:13",
+              "for k = 1:M",
+              "dft_spectrum.c:52",
+              "for (k = 1; k <= 33; k++) {"
+            ],
+            [
+              "dft_spectrum.m:14",
+              "re = 0;",
+              "dft_spectrum.c:54",
+              "re = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:15",
+              "im = 0;",
+              "dft_spectrum.c:56",
+              "im = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:16",
+              "for n = 1:N",
+              "dft_spectrum.c:58",
+              "for (n = 1; n <= 64; n++) {"
+            ],
+            [
+              "dft_spectrum.m:17",
+              "ang = 2 * pi * (k - 1) * (n - 1) / N;",
+              "dft_spectrum.c:60",
+              "ang = ((6.283185307179586 * (((double)k) - 1.0)) * (((double)n) - 1.0)) / N;"
+            ],
+            [
+              "dft_spectrum.m:18",
+              "re = re + xw(n) * cos(ang);",
+              "dft_spectrum.c:62",
+              "re = re + (xw[n - 1] * cos(ang));"
+            ],
+            [
+              "dft_spectrum.m:19",
+              "im = im - xw(n) * sin(ang);",
+              "dft_spectrum.c:64",
+              "im = im - (xw[n - 1] * sin(ang));"
+            ],
+            [
+              "dft_spectrum.m:19",
+              "im = im - xw(n) * sin(ang);",
+              "dft_spectrum.c:65",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:21",
+              "mag(k) = sqrt(re^2 + im^2) / N;",
+              "dft_spectrum.c:67",
+              "mag[k - 1] = sqrt((pow(re, 2.0) + pow(im, 2.0))) / N;"
+            ],
+            [
+              "dft_spectrum.m:21",
+              "mag(k) = sqrt(re^2 + im^2) / N;",
+              "dft_spectrum.c:68",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:23",
+              "mag(2:M-1) = 2 * mag(2:M-1);",
+              "dft_spectrum.c:70",
+              "for (k4 = 0; k4 < 31; k4++) {"
+            ],
+            [
+              "dft_spectrum.m:23",
+              "mag(2:M-1) = 2 * mag(2:M-1);",
+              "dft_spectrum.c:71",
+              "t3[k4] = 2.0 * mag[1 + k4];"
+            ],
+            [
+              "dft_spectrum.m:23",
+              "mag(2:M-1) = 2 * mag(2:M-1);",
+              "dft_spectrum.c:72",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:23",
+              "mag(2:M-1) = 2 * mag(2:M-1);",
+              "dft_spectrum.c:73",
+              "for (k5 = 0; k5 < 31; k5++) {"
+            ],
+            [
+              "dft_spectrum.m:23",
+              "mag(2:M-1) = 2 * mag(2:M-1);",
+              "dft_spectrum.c:74",
+              "mag[1 + k5] = t3[k5];"
+            ],
+            [
+              "dft_spectrum.m:23",
+              "mag(2:M-1) = 2 * mag(2:M-1);",
+              "dft_spectrum.c:75",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:77",
+              "acc8 = 0.0;"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:78",
+              "for (k7 = 0; k7 < 33; k7++) {"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:79",
+              "if (k7 == 0 || mag[k7] > acc8 || (isnan(acc8) && !isnan(mag[k7]))) {"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:80",
+              "acc8 = mag[k7];"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:81",
+              "pos6 = k7;"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:82",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:83",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:84",
+              "peak_mag = acc8;"
+            ],
+            [
+              "dft_spectrum.m:24",
+              "[peak_mag, peak_bin] = max(mag);",
+              "dft_spectrum.c:85",
+              "peak_bin = (double)(pos6 + 1);"
+            ],
+            [
+              "dft_spectrum.m:25",
+              "end",
+              "dft_spectrum.c:86",
+              "*peak_bin_out = peak_bin;"
+            ],
+            [
+              "dft_spectrum.m:25",
+              "end",
+              "dft_spectrum.c:87",
+              "*peak_mag_out = peak_mag;"
+            ],
+            [
+              "dft_spectrum.m:25",
+              "end",
+              "dft_spectrum.c:88",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:91",
+              "* hann_window  (from dft_spectrum.m, lines 27-31)"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:92",
+              "*   input  N: double 1x1"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:93",
+              "*   output w: double 1x64"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:94",
+              "*/"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:95",
+              "static void hann_window(double N, double w[64])"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:96",
+              "{"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:97",
+              "double n[64];  /* 1x64 */"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:98",
+              "int32_t k1;"
+            ],
+            [
+              "dft_spectrum.m:27",
+              "function w = hann_window(N)",
+              "dft_spectrum.c:99",
+              "int32_t k2;"
+            ],
+            [
+              "dft_spectrum.m:29",
+              "n = 0:N-1;",
+              "dft_spectrum.c:102",
+              "for (k1 = 0; k1 < 64; k1++) {"
+            ],
+            [
+              "dft_spectrum.m:29",
+              "n = 0:N-1;",
+              "dft_spectrum.c:103",
+              "n[k1] = (double)k1;"
+            ],
+            [
+              "dft_spectrum.m:29",
+              "n = 0:N-1;",
+              "dft_spectrum.c:104",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:30",
+              "w = 0.5 - 0.5 * cos(2 * pi * n / (N - 1));",
+              "dft_spectrum.c:106",
+              "for (k2 = 0; k2 < 64; k2++) {"
+            ],
+            [
+              "dft_spectrum.m:30",
+              "w = 0.5 - 0.5 * cos(2 * pi * n / (N - 1));",
+              "dft_spectrum.c:107",
+              "w[k2] = 0.5 - (0.5 * cos(((6.283185307179586 * n[k2]) / (N - 1.0))));"
+            ],
+            [
+              "dft_spectrum.m:30",
+              "w = 0.5 - 0.5 * cos(2 * pi * n / (N - 1));",
+              "dft_spectrum.c:108",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:31",
+              "end",
+              "dft_spectrum.c:109",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:112",
+              "int dft_spectrum_validate_inputs(const double x[64])"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:113",
+              "{"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:114",
+              "int32_t k;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:115",
+              "for (k = 0; k < 64; k++) {  /* mustBeFinite */"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:116",
+              "double v = (double)x[k];"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:117",
+              "if (!isfinite(v)) { return 1; }"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:118",
+              "}"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:119",
+              "return 0;"
+            ],
+            [
+              "dft_spectrum.m:1",
+              "function [mag, peak_bin, peak_mag] = dft_spectrum(x)",
+              "dft_spectrum.c:120",
+              "}"
+            ]
+          ],
+          "caption": "86 C lines traced to MATLAB source lines"
+        }
+      ]
+    }
+  ]
+}

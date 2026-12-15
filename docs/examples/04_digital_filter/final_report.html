@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Final Engineering Report - 15-tap FIR filter (digital filter)</title>
+<style>
+body{font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#1b2430;margin:0;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 40px 64px}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:16px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #d5dbe3;font-weight:600}
+.meta{color:#5b6675;font-size:12.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:12.5px}
+th,td{border:1px solid #d5dbe3;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7;font-weight:600}
+table.kv td:first-child{width:34%;color:#3c4654;background:#f8fafb}
+td{word-break:break-word}
+pre{background:#f6f8fa;border:1px solid #d5dbe3;padding:10px 12px;font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
+overflow-x:auto;white-space:pre}
+.note{padding:8px 12px;margin:8px 0;border:1px solid #c9d3df;background:#f4f7fa}
+.note.warning{border-color:#e0b35a;background:#fff8e8}
+.caption{color:#5b6675;font-size:12px}
+footer{margin-top:40px;color:#5b6675;font-size:12px}
+</style></head><body><main>
+<h1>Final Engineering Report</h1>
+<div class="meta">Project: 15-tap FIR filter (digital filter) &middot; Generated 2026-12-15T08:24:57+00:00 (UTC)</div>
+<table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>4</td></tr><tr><td>conversion id</td><td>4</td></tr><tr><td>validation run id</td><td>4</td></tr><tr><td>optimization run id</td><td>6</td></tr></table>
+<h2>Overview</h2>
+
+<table class="kv"><tr><td>Project</td><td>15-tap FIR filter (digital filter)</td></tr><tr><td>Entry function</td><td>fir_filter</td></tr><tr><td>Feasibility</td><td>convertible_with_warnings</td></tr><tr><td>Conversion</td><td>generated</td></tr><tr><td>Validation status</td><td>validated</td></tr><tr><td>Optimization</td><td>completed</td></tr></table>
+<h2>Analysis: Summary</h2>
+
+<table class="kv"><tr><td>Entry function</td><td>fir_filter</td></tr><tr><td>Feasibility</td><td>convertible with warnings</td></tr><tr><td>Errors</td><td>0</td></tr><tr><td>Warnings</td><td>0</td></tr><tr><td>Numerical hazards</td><td>1</td></tr><tr><td>MATLAB execution allowed for reference runs</td><td>yes</td></tr></table>
+
+<p>The code is inside the supported subset. 0 warning(s) and 1 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases.</p>
+
+<p>fir_filter takes x (double 1x128) and returns y (double 1x128). It contains 2 loops, nested up to 2 deep; all loop trip counts are fixed at generation time. MATLAB functions used: numel, zeros. Points needing attention: 1 index.</p>
+<h2>Analysis: Source files</h2>
+
+
+<table><thead><tr><th>File</th><th>Lines</th><th>Functions</th><th>Calls</th></tr></thead><tbody>
+<tr><td>fir_filter.m</td><td>24</td><td>fir_filter</td><td></td></tr></tbody></table>
+<h2>Analysis: Functions, inputs and outputs</h2>
+
+
+<table><thead><tr><th>Function</th><th>File</th><th>Inputs</th><th>Outputs</th><th>Loops</th><th>Complexity</th></tr></thead><tbody>
+<tr><td>fir_filter</td><td>fir_filter.m</td><td>x: double 1x128</td><td>y: double 1x128</td><td>2</td><td>2048 loop iterations</td></tr></tbody></table>
+<h2>Analysis: MATLAB functions used</h2>
+
+
+<table><thead><tr><th>Function</th><th>Uses</th><th>Support</th><th>C equivalent</th><th>Note</th></tr></thead><tbody>
+<tr><td>numel</td><td>4</td><td>supported</td><td>compile-time constant</td><td></td></tr><tr><td>zeros</td><td>2</td><td>supported</td><td>static array initialisation</td><td>Sizes must be compile-time constants.</td></tr></tbody></table>
+<h2>Analysis: Diagnostics</h2>
+
+<p>No diagnostics.</p>
+<h2>Analysis: Numerical hazards</h2>
+
+
+<table><thead><tr><th>Kind</th><th>Location</th><th>Description</th></tr></thead><tbody>
+<tr><td>index</td><td>fir_filter.m:18</td><td>computed index into &#39;x&#39; may fall outside 1..128</td></tr></tbody></table>
+<h2>Conversion: Generation settings</h2>
+
+<table class="kv"><tr><td>c standard</td><td>c99</td></tr><tr><td>real type</td><td>double</td></tr><tr><td>index type</td><td>int32_t</td></tr><tr><td>local arrays</td><td>stack</td></tr><tr><td>bounds checks</td><td>True</td></tr><tr><td>trace comments</td><td>True</td></tr><tr><td>emit validate</td><td>True</td></tr><tr><td>function prefix</td><td></td></tr><tr><td>stack budget bytes</td><td>8192</td></tr><tr><td>target compiler</td><td>clang</td></tr><tr><td>target arch</td><td>host</td></tr><tr><td>optimizations</td><td></td></tr><tr><td>entry</td><td>fir_filter</td></tr></table>
+<h2>Conversion: Generated files</h2>
+
+
+<table><thead><tr><th>File</th><th>Lines</th><th>Bytes</th></tr></thead><tbody>
+<tr><td>fir_filter.c</td><td>56</td><td>1924</td></tr><tr><td>fir_filter.h</td><td>19</td><td>559</td></tr><tr><td>m2c_runtime.h</td><td>30</td><td>931</td></tr></tbody></table>
+<h2>Conversion: Entry point</h2>
+
+<pre>void fir_filter(const double x[128], double y[128])</pre>
+<h2>Conversion: Compilation</h2>
+
+<table class="kv"><tr><td>Host compile</td><td>ok</td></tr><tr><td>Compiler</td><td>clang version 22.1.8</td></tr><tr><td>Command</td><td>zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c fir_filter.c -o fir_filter.o</td></tr><tr><td>Warnings</td><td>0</td></tr><tr><td>Errors</td><td>0</td></tr></table>
+<h2>Conversion: Memory</h2>
+
+<table class="kv"><tr><td>Dynamic allocation</td><td>none (all arrays have fixed size)</td></tr><tr><td>Static ROM tables (bytes)</td><td>120</td></tr><tr><td>Static RAM (bytes)</td><td>0</td></tr><tr><td>Worst-case stack estimate, declared locals (bytes)</td><td>20</td></tr><tr><td>Stack budget (bytes)</td><td>8192</td></tr><tr><td>Within budget</td><td>yes</td></tr></table>
+
+<p>Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code.</p>
+<h2>Conversion: Conversion decisions</h2>
+
+
+<table><thead><tr><th>Location</th><th>Kind</th><th>Decision</th></tr></thead><tbody>
+<tr><td>fir_filter.m:8</td><td>rom</td><td>&#39;h&#39; is a constant 1x15 table; emitted as static const so it can be placed in read-only memory.</td></tr><tr><td>fir_filter.m:14</td><td>loop</td><td>for-loop over &#39;n&#39; emitted with an integer counter (int32_t); its value is only used inside the loop.</td></tr><tr><td>fir_filter.m:16</td><td>loop</td><td>for-loop over &#39;k&#39; emitted with an integer counter (int32_t); its value is only used inside the loop.</td></tr></tbody></table>
+<h2>Validation: Result</h2>
+
+<div class="note info">Numerically validated: every case was compared against the reference and passed.</div>
+
+<table class="kv"><tr><td>Status</td><td>validated</td></tr><tr><td>Cases</td><td>20</td></tr><tr><td>Passed</td><td>20</td></tr><tr><td>Failed</td><td>0</td></tr><tr><td>Not compared</td><td>0</td></tr><tr><td>Max absolute error (case)</td><td>1.8170968107390172e+134 (case 13)</td></tr><tr><td>Max relative error (case)</td><td>4.992918122654889e-14 (case 3)</td></tr><tr><td>Max relative error among passing cases</td><td>4.99e-14</td></tr><tr><td>Reference engine</td><td>matlab</td></tr><tr><td>Reference version</td><td>R2023a</td></tr><tr><td>Reference available</td><td>yes</td></tr><tr><td>Reference results reused from cache</td><td>no</td></tr><tr><td>Tolerance</td><td>abs 1e-12, rel 1e-09 (element)</td></tr><tr><td>Duration (s)</td><td>12.2</td></tr></table>
+<h2>Validation: Test cases</h2>
+
+
+<table><thead><tr><th>Case</th><th>Category</th><th>Inputs</th><th>MATLAB output</th><th>C output</th><th>Abs err</th><th>Rel err</th><th>Tolerance</th><th>Result</th><th>Class</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>1</td><td>nominal</td><td>x=[-5.45328, -3.66483, 5.94731, 3.52509, -2.17781, -3.34372, ... (128 values)]</td><td>y=[-0.0116239, -0.0422489, -0.0104663, 0.225125, 0.356402, -0.491357, ... (128 values)]</td><td>y=[-0.0116239, -0.0422489, -0.0104663, 0.225125, 0.356402, -0.491357, ... (128 values)]</td><td>1.78e-15</td><td>2.3e-15</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>2</td><td>nominal</td><td>x=[-0.318304, -0.375445, 5.65143, 9.29119, 4.14193, -4.52527, ... (128 values)]</td><td>y=[-0.000678477, -0.00281035, 0.00967533, 0.0660027, 0.09261, -0.179636, ... (128 values)]</td><td>y=[-0.000678477, -0.00281035, 0.00967533, 0.0660027, 0.09261, -0.179636, ... (128 values)]</td><td>1.78e-15</td><td>2.87e-15</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>3</td><td>nominal</td><td>x=[-8.56796, 2.49254, 5.57224, 0.220825, -0.445802, 5.44214, ... (128 values)]</td><td>y=[-0.018263, -0.0487932, 0.0276177, 0.318553, 0.260312, -0.935359, ... (128 values)]</td><td>y=[-0.018263, -0.0487932, 0.0276177, 0.318553, 0.260312, -0.935359, ... (128 values)]</td><td>1.78e-15</td><td>4.99e-14</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>4</td><td>nominal</td><td>x=[-6.96658, -3.32152, 9.31654, 0.673946, 3.85368, -4.24807, ... (128 values)]</td><td>y=[-0.0148495, -0.0510735, -0.00111664, 0.29029, 0.400353, -0.696832, ... (128 values)]</td><td>y=[-0.0148495, -0.0510735, -0.00111664, 0.29029, 0.400353, -0.696832, ... (128 values)]</td><td>8.88e-16</td><td>1.04e-14</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>5</td><td>nominal</td><td>x=[9.87636, -2.388, -6.64063, 8.07622, -1.71243, -0.95441, ... (128 values)]</td><td>y=[0.0210518, 0.0572785, -0.0292348, -0.350815, -0.26822, 1.06328, ... (128 values)]</td><td>y=[0.0210518, 0.0572785, -0.0292348, -0.350815, -0.26822, 1.06328, ... (128 values)]</td><td>8.88e-16</td><td>5.51e-15</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>6</td><td>nominal</td><td>x=[1.67017, -2.18625, 7.21378, -3.76494, 0.395665, -8.35843, ... (128 values)]</td><td>y=[0.00356004, 0.00588697, 0.00157038, -0.0176158, -0.0174461, -0.0374144, ... (128 values)]</td><td>y=[0.00356004, 0.00588697, 0.00157038, -0.0176158, -0.0174461, -0.0374144, ... (128 values)]</td><td>1.33e-15</td><td>2.71e-15</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>7</td><td>boundary_min</td><td>x=[-1e+06, -1e+06, -1e+06, -1e+06, -1e+06, -1e+06, ... (128 values)]</td><td>y=[-2131.54, -8446.48, -8446.48, 24571.2, 64506.6, -12597, ... (128 values)]</td><td>y=[-2131.54, -8446.48, -8446.48, 24571.2, 64506.6, -12597, ... (128 values)]</td><td>2.33e-10</td><td>2.35e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>8</td><td>boundary_max</td><td>x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (128 values)]</td><td>y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]</td><td>y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]</td><td>2.33e-10</td><td>2.35e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>9</td><td>zero</td><td>x=[0, 0, 0, 0, 0, 0, ... (128 values)]</td><td>y=[0, 0, 0, 0, 0, 0, ... (128 values)]</td><td>y=[0, 0, 0, 0, 0, 0, ... (128 values)]</td><td>0</td><td>0</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>10</td><td>negative</td><td>x=[-5.55675, -6.86015, -2.3863, -5.27453, -1.8866, -7.32215, ... (128 values)]</td><td>y=[-0.0118444, -0.0497133, -0.048408, 0.157159, 0.411088, -0.103214, ... (128 values)]</td><td>y=[-0.0118444, -0.0497133, -0.048408, 0.157159, 0.411088, -0.103214, ... (128 values)]</td><td>1.78e-15</td><td>2.69e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>11</td><td>large</td><td>x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (128 values)]</td><td>y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]</td><td>y=[2131.54, 8446.48, 8446.48, -24571.2, -64506.6, 12597, ... (128 values)]</td><td>2.33e-10</td><td>2.35e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>12</td><td>tiny</td><td>x=[1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, ... (128 values)]</td><td>y=[2.13154e-15, 8.44648e-15, 8.44648e-15, -2.45712e-14, -6.45066e-14, 1.2597e-14, ... (128 values)]</td><td>y=[2.13154e-15, 8.44648e-15, 8.44648e-15, -2.45712e-14, -6.45066e-14, 1.2597e-14, ... (128 values)]</td><td>5.05e-29</td><td>5.01e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>13</td><td>large</td><td>x=[1e+150, 1e+150, 1e+150, 1e+150, 1e+150, 1e+150, ... (128 values)]</td><td>y=[2.13154e+147, 8.44648e+147, 8.44648e+147, -2.45712e+148, -6.45066e+148, 1.2597e+148, ... (128 values)]</td><td>y=[2.13154e+147, 8.44648e+147, 8.44648e+147, -2.45712e+148, -6.45066e+148, 1.2597e+148, ... (128 values)]</td><td>1.82e+134</td><td>4.51e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>14</td><td>tiny</td><td>x=[4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, 4.94066e-324, ... (128 values)]</td><td>y=[0, 0, 0, 0, 0, 0, ... (128 values)]</td><td>y=[0, 0, 0, -0, -0, 0, ... (128 values)]</td><td>0</td><td>0</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>15</td><td>pattern_impulse</td><td>x=[1, 0, 0, 0, 0, 0, ... (128 values)]</td><td>y=[0.00213154, 0.00631494, 0, -0.0330177, -0.0399354, 0.0771036, ... (128 values)]</td><td>y=[0.00213154, 0.00631494, 0, -0.0330177, -0.0399354, 0.0771036, ... (128 values)]</td><td>0</td><td>0</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>16</td><td>pattern_step</td><td>x=[1, 1, 1, 1, 1, 1, ... (128 values)]</td><td>y=[0.00213154, 0.00844648, 0.00844648, -0.0245712, -0.0645066, 0.012597, ... (128 values)]</td><td>y=[0.00213154, 0.00844648, 0.00844648, -0.0245712, -0.0645066, 0.012597, ... (128 values)]</td><td>0</td><td>0</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>17</td><td>pattern_alternating</td><td>x=[10, -10, 10, -10, 10, -10, ... (128 values)]</td><td>y=[0.0213154, 0.041834, -0.041834, -0.288343, -0.111012, 0.882048, ... (128 values)]</td><td>y=[0.0213154, 0.041834, -0.041834, -0.288343, -0.111012, 0.882048, ... (128 values)]</td><td>1.11e-16</td><td>1.9e-15</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>18</td><td>pattern_ramp</td><td>x=[-10, -9.84252, -9.68504, -9.52756, -9.37008, -9.2126, ... (128 values)]</td><td>y=[-0.0213154, -0.0841292, -0.082799, 0.248708, 0.644193, -0.137002, ... (128 values)]</td><td>y=[-0.0213154, -0.0841292, -0.082799, 0.248708, 0.644193, -0.137002, ... (128 values)]</td><td>1.78e-15</td><td>3.37e-16</td><td>abs 1e-12, rel 1e-09</td><td>pass</td><td>MATCH</td><td>All outputs match the reference within tolerance.</td></tr><tr><td>19</td><td>invalid</td><td>x=[nan, -8.20927, 2.1566, -0.0451888, -4.13724, 2.36357, ... (128 values)]</td><td>-</td><td>-</td><td>-</td><td>-</td><td>abs 1e-12 / rel 1e-09</td><td>pass</td><td>BOTH_REJECTED</td><td>MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1).</td></tr><tr><td>20</td><td>invalid</td><td>x=[inf, 1.04313, -0.840643, 6.27165, -4.71753, -5.05586, ... (128 values)]</td><td>-</td><td>-</td><td>-</td><td>-</td><td>abs 1e-12 / rel 1e-09</td><td>pass</td><td>BOTH_REJECTED</td><td>MATLAB rejected the input (MATLAB:validators:mustBeFinite) and the generated validate function rejected it too (argument 1).</td></tr></tbody></table>
+<h2>Optimization: Run</h2>
+
+<table class="kv"><tr><td>Options</td><td>precision_single</td></tr><tr><td>Status</td><td>completed</td></tr><tr><td>Duration (s)</td><td>21.9</td></tr></table>
+<h2>Optimization: Findings</h2>
+
+
+<table><thead><tr><th>Id</th><th>Category</th><th>Severity</th><th>Location</th><th>Finding</th><th>Recommendation</th></tr></thead><tbody>
+<tr><td>F1</td><td>unnecessary loop</td><td>low</td><td>fir_filter:13</td><td>Initialisation overwritten. &#39;y&#39; is filled with zeros at line 13 and every element is then assigned by the loop at line 14 before being read.</td><td>The preallocation is still required by MATLAB semantics, but in C the fill loop can be removed by hand if the loop always runs to completion.</td></tr><tr><td>F2</td><td>memory</td><td>info</td><td></td><td>Stack usage (declared locals). Worst-case call path declares 20 bytes of local data (budget 8192 bytes).</td><td>Within budget.</td></tr><tr><td>F3</td><td>memory</td><td>info</td><td></td><td>Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).</td><td>None needed.</td></tr><tr><td>F4</td><td>deployment risk</td><td>medium</td><td></td><td>Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.</td><td>Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it.</td></tr><tr><td>F5</td><td>precision / robustness</td><td>medium</td><td>fir_filter:18</td><td>Index hazard. computed index into &#39;x&#39; may fall outside 1..128</td><td>Keep bounds checks enabled during validation; prove the range or clamp the index.</td></tr></tbody></table>
+<h2>Optimization: Regression</h2>
+
+
+<table><thead><tr><th>Variant</th><th>Status</th><th>Passed</th><th>Failed</th><th>Not compared</th><th>Max abs err</th></tr></thead><tbody>
+<tr><td>original</td><td>validated</td><td>20</td><td>0</td><td>0</td><td>1.82e+134</td></tr><tr><td>optimized</td><td>partially_validated</td><td>19</td><td>1</td><td>0</td><td>0.0455</td></tr></tbody></table>
+
+<table class="kv"><tr><td>Cases with bit-identical outputs</td><td>4 of 20</td></tr><tr><td>Cases that newly fail after optimization</td><td>13</td></tr><tr><td>Regression passed</td><td>no</td></tr></table>
+<h2>Optimization: Execution time</h2>
+
+<table class="kv"><tr><td>Host</td><td>this server (x86-64)</td></tr><tr><td>Original, best of runs (ns/call)</td><td>357</td></tr><tr><td>Optimized, best of runs (ns/call)</td><td>384</td></tr><tr><td>Change of the median per-round ratio (%)</td><td>5.25</td></tr><tr><td>Round-to-round spread of one variant (%)</td><td>10.3</td></tr><tr><td>Interleaved rounds</td><td>5</td></tr><tr><td>Verdict</td><td>no measurable difference</td></tr></table>
+
+<p>A change is reported only when every round points the same way and the change is larger than both the spread between rounds of the same code and 3 %.</p>
+
+<p>Times are per call of the entry point on the build server, not on the embedded target.</p>
+<h2>Optimization: Code size (bytes, -Os object files)</h2>
+
+
+<table><thead><tr><th>Target</th><th>.text before</th><th>.text after</th><th>.rodata before</th><th>.rodata after</th><th>.data before</th><th>.data after</th><th>.bss before</th><th>.bss after</th></tr></thead><tbody>
+<tr><td>host</td><td>178</td><td>178</td><td>120</td><td>60</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>cortex-m4</td><td>168</td><td>146</td><td>120</td><td>60</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>cortex-m0</td><td>148</td><td>144</td><td>120</td><td>60</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>riscv32</td><td>340</td><td>216</td><td>120</td><td>60</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<h2>Optimization: Stack frames (bytes, from compiler assembly)</h2>
+
+
+<table><thead><tr><th>Target</th><th>Function</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>host</td><td>fir_filter</td><td>112</td><td>64</td></tr><tr><td>host</td><td>fir_filter_validate_inputs</td><td>64</td><td>64</td></tr><tr><td>cortex-m4</td><td>fir_filter</td><td>64</td><td>56</td></tr><tr><td>cortex-m4</td><td>fir_filter_validate_inputs</td><td>8</td><td>8</td></tr><tr><td>cortex-m0</td><td>fir_filter</td><td>56</td><td>56</td></tr><tr><td>cortex-m0</td><td>fir_filter_validate_inputs</td><td>16</td><td>24</td></tr><tr><td>riscv32</td><td>fir_filter</td><td>64</td><td>16</td></tr><tr><td>riscv32</td><td>fir_filter_validate_inputs</td><td>16</td><td>16</td></tr></tbody></table>
+<h2>Unsupported constructs: Blocking constructs</h2>
+
+<p>No construct blocks conversion.</p>
+<h2>Unsupported constructs: Dynamic memory and variable-size data</h2>
+
+<p>None found.</p>
+<h2>Unsupported constructs: MATLAB functions outside the subset</h2>
+
+<p>All MATLAB functions used are in the supported subset.</p>
+<h2>Traceability: Function mapping</h2>
+
+
+<table><thead><tr><th>MATLAB function</th><th>MATLAB file:lines</th><th>C function</th><th>C file:lines</th><th>Linkage</th></tr></thead><tbody>
+<tr><td>fir_filter</td><td>fir_filter.m:1-23</td><td>fir_filter</td><td>fir_filter.c:9-44</td><td>external</td></tr></tbody></table>
+<h2>Traceability: Line mapping</h2>
+
+<div class="caption">33 C lines traced to MATLAB source lines</div>
+<table><thead><tr><th>MATLAB line</th><th>MATLAB source</th><th>C line</th><th>C code</th></tr></thead><tbody>
+<tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:10</td><td>* fir_filter  (from fir_filter.m, lines 1-23)</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:11</td><td>*   input  x: double 1x128</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:12</td><td>*   output y: double 1x128</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:13</td><td>*/</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:14</td><td>void fir_filter(const double x[128], double y[128])</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:15</td><td>{</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:16</td><td>static const double h[15] = {0.0021315396, 0.0063149441, 0.0, -0.0330176746, -0.039935437, 0.077103611, 0.2880317172, 0.3987425995, 0.2880317172, 0.077103611, -0.039935437, -0.0330176746, 0.0, 0.0063149441, 0.0021315396};  /* 1x15 constant table */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:17</td><td>int32_t n;  /* loop counter */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:18</td><td>double acc = 0.0;</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:19</td><td>int32_t k;  /* loop counter */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:20</td><td>int32_t k1;</td></tr><tr><td>fir_filter.m:13</td><td>y = zeros(1, N);</td><td>fir_filter.c:26</td><td>for (k1 = 0; k1 &lt; 128; k1++) {</td></tr><tr><td>fir_filter.m:13</td><td>y = zeros(1, N);</td><td>fir_filter.c:27</td><td>y[k1] = 0.0;</td></tr><tr><td>fir_filter.m:13</td><td>y = zeros(1, N);</td><td>fir_filter.c:28</td><td>}</td></tr><tr><td>fir_filter.m:14</td><td>for n = 1:N</td><td>fir_filter.c:30</td><td>for (n = 1; n &lt;= 128; n++) {</td></tr><tr><td>fir_filter.m:15</td><td>acc = 0;</td><td>fir_filter.c:32</td><td>acc = 0.0;</td></tr><tr><td>fir_filter.m:16</td><td>for k = 1:L</td><td>fir_filter.c:34</td><td>for (k = 1; k &lt;= 15; k++) {</td></tr><tr><td>fir_filter.m:17</td><td>if n - k + 1 &gt;= 1</td><td>fir_filter.c:36</td><td>if ((-k + n + 1) &gt;= 1) {</td></tr><tr><td>fir_filter.m:18</td><td>acc = acc + h(k) * x(n - k + 1);</td><td>fir_filter.c:38</td><td>acc = acc + (h[MC_IDX(k, 15, &#34;h&#34;)] * x[MC_IDX(-k + n + 1, 128, &#34;x&#34;)]);</td></tr><tr><td>fir_filter.m:18</td><td>acc = acc + h(k) * x(n - k + 1);</td><td>fir_filter.c:39</td><td>}</td></tr><tr><td>fir_filter.m:18</td><td>acc = acc + h(k) * x(n - k + 1);</td><td>fir_filter.c:40</td><td>}</td></tr><tr><td>fir_filter.m:21</td><td>y(n) = acc;</td><td>fir_filter.c:42</td><td>y[n - 1] = acc;</td></tr><tr><td>fir_filter.m:21</td><td>y(n) = acc;</td><td>fir_filter.c:43</td><td>}</td></tr><tr><td>fir_filter.m:23</td><td>end</td><td>fir_filter.c:44</td><td>}</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:47</td><td>int fir_filter_validate_inputs(const double x[128])</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:48</td><td>{</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:49</td><td>int32_t k;</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:50</td><td>for (k = 0; k &lt; 128; k++) {  /* mustBeFinite */</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:51</td><td>double v = (double)x[k];</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:52</td><td>if (!isfinite(v)) { return 1; }</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:53</td><td>}</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:54</td><td>return 0;</td></tr><tr><td>fir_filter.m:1</td><td>function y = fir_filter(x)</td><td>fir_filter.c:55</td><td>}</td></tr></tbody></table>
+<h2>Assumptions and limitations: General limitations</h2>
+
+
+<table><thead><tr><th>Topic</th><th>Limitation</th></tr></thead><tbody>
+<tr><td>Language subset</td><td>Only the documented fixed-size MATLAB subset is converted: non-complex double, single, integer and logical scalars, vectors and matrices whose sizes are known at conversion time. Cell arrays, structs, strings, classes, complex numbers, dynamic growth, recursion, global/persistent variables and dynamic evaluation are rejected with a diagnostic, never approximated.</td></tr><tr><td>Entry-point types</td><td>Input sizes and classes come from the entry function&#39;s arguments block. Without one, conversion stops, because C needs fixed types.</td></tr><tr><td>Reference validation</td><td>Numerical validation means the generated C was compiled, executed in the sandbox and compared case by case against outputs computed by MATLAB from the original source. When MATLAB is not available, results are labelled &#39;executed, not validated&#39;. GNU Octave, when used, is a different implementation and its outputs are labelled as Octave results, not MATLAB results.</td></tr><tr><td>Tolerances</td><td>Floating-point outputs are compared with absolute and relative tolerances; integer and logical outputs must match exactly. A pass means agreement within the tolerance shown, not bit identity.</td></tr><tr><td>Linear solves</td><td>mldivide (A\b) is generated as Gaussian elimination with partial pivoting. MATLAB selects LU, Cholesky or LDL depending on matrix structure. Well-conditioned systems agree to rounding error; singular or nearly singular systems can produce different Inf/NaN patterns or values.</td></tr><tr><td>Transcendental functions</td><td>sin, cos, exp, log, sqrt, pow and similar calls use the target C library. Results can differ from MATLAB in the last bits; the validation tolerance covers this.</td></tr><tr><td>Cross targets</td><td>Builds for Cortex-M4, Cortex-M0 and RV32 are compile-only checks (object code, size and stack estimates). Nothing is executed on those architectures and there is no hardware-in-the-loop testing.</td></tr><tr><td>Timing</td><td>Execution times are measured on the analysis server (x86-64) with repeated runs. They show a relative change between two variants on that host, not the timing on an embedded target.</td></tr><tr><td>Stack estimates</td><td>Stack figures are the frame size of each function, read from the compiler&#39;s assembly. They are not summed along call chains and exclude interrupt usage and C library internals; the code generator&#39;s own per-function estimate of local array storage is reported separately.</td></tr><tr><td>Sandbox</td><td>Generated code is compiled and run in a separate process with a job object (Windows) or resource limits (POSIX): CPU time, memory, process count and a wall-clock timeout. On Windows the job object does not block network access; the generated C cannot open sockets because the source gate rejects any header other than math.h, stdint.h, stdbool.h, stddef.h, float.h and limits.h and any use of operating-system functions. A process started through a broker (for example an app execution alias) is not held by the job object; generated C cannot start processes. For stronger isolation run the worker on a separate host or in a container without network.</td></tr><tr><td>Access control</td><td>The service has no user accounts or authentication. Run it on a trusted network or behind an authenticating reverse proxy.</td></tr><tr><td>AI assistance</td><td>AI output is advisory text only. It never changes generated code, and any code it suggests must go through conversion, compilation and validation like any other MATLAB change.</td></tr></tbody></table>
+<h2>Assumptions and limitations: Project-specific assumptions</h2>
+
+
+<table><thead><tr><th>Item</th></tr></thead><tbody>
+<tr><td>1 numerical hazard(s) were found; see the analysis report.</td></tr></tbody></table>
+
+<footer>Generated by m2c 0.9.0. Figures in this report come from stored analysis, build,
+validation and measurement records; anything that was not run is marked as not run.</footer>
+</main></body></html>

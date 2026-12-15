@@ -1,0 +1,682 @@
+{
+  "kind": "validation",
+  "title": "Validation Report",
+  "project": {
+    "id": 1,
+    "name": "Quadratic roots (basic math)",
+    "description": "Real roots of a*x^2 + b*x + c = 0. Roots that do not exist are returned as NaN; nroots is 0, 1 or 2. Uses the cancellation-free form of the quadratic formula."
+  },
+  "generated_at": "2026-12-15T12:33:07+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "quadratic_roots"
+  },
+  "record_ids": {
+    "analysis_id": 2,
+    "conversion_id": 9,
+    "validation_run_id": 9,
+    "optimization_run_id": 8
+  },
+  "sections": [
+    {
+      "title": "Result",
+      "blocks": [
+        {
+          "type": "note",
+          "level": "info",
+          "text": "Numerically validated: every case was compared against the reference and passed."
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Status",
+              "validated"
+            ],
+            [
+              "Cases",
+              "42"
+            ],
+            [
+              "Passed",
+              "42"
+            ],
+            [
+              "Failed",
+              "0"
+            ],
+            [
+              "Not compared",
+              "0"
+            ],
+            [
+              "Max absolute error (case)",
+              "0.0 (case 42)"
+            ],
+            [
+              "Max relative error (case)",
+              "0 (case 42)"
+            ],
+            [
+              "Max relative error among passing cases",
+              "0"
+            ],
+            [
+              "Reference engine",
+              "matlab"
+            ],
+            [
+              "Reference version",
+              "R2023a"
+            ],
+            [
+              "Reference available",
+              "yes"
+            ],
+            [
+              "Reference results reused from cache",
+              "no"
+            ],
+            [
+              "Tolerance",
+              "abs 1e-12, rel 1e-09 (element)"
+            ],
+            [
+              "Duration (s)",
+              "12.8"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Case",
+            "Category",
+            "Inputs",
+            "MATLAB output",
+            "C output",
+            "Abs err",
+            "Rel err",
+            "Tolerance",
+            "Result",
+            "Class",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "1",
+              "nominal",
+              "a=[-5.45328]; b=[-3.66483]; c=[5.94731]",
+              "r1=[-1.43306]; r2=[0.761022]; nroots=[2]",
+              "r1=[-1.43306]; r2=[0.761022]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "2",
+              "nominal",
+              "a=[3.52509]; b=[-2.17781]; c=[-3.34372]",
+              "r1=[1.33065]; r2=[-0.712847]; nroots=[2]",
+              "r1=[1.33065]; r2=[-0.712847]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "3",
+              "nominal",
+              "a=[1.96618]; b=[-6.26532]; c=[3.45512]",
+              "r1=[2.47716]; r2=[0.709394]; nroots=[2]",
+              "r1=[2.47716]; r2=[0.709394]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "4",
+              "nominal",
+              "a=[8.83606]; b=[-5.03509]; c=[8.97762]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "5",
+              "nominal",
+              "a=[3.34475]; b=[-8.08204]; c=[-1.16321]",
+              "r1=[2.55258]; r2=[-0.136243]; nroots=[2]",
+              "r1=[2.55258]; r2=[-0.136243]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "6",
+              "nominal",
+              "a=[7.7296]; b=[3.94907]; c=[-3.47054]",
+              "r1=[-0.972563]; r2=[0.461661]; nroots=[2]",
+              "r1=[-0.972563]; r2=[0.461661]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "7",
+              "boundary_min",
+              "a=[-1e+06]; b=[-8.36811]; c=[-6.80209]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "8",
+              "boundary_max",
+              "a=[1e+06]; b=[-0.696137]; c=[-4.67158]",
+              "r1=[0.00216173]; r2=[-0.00216104]; nroots=[2]",
+              "r1=[0.00216173]; r2=[-0.00216104]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "9",
+              "zero",
+              "a=[0]; b=[-6.13411]; c=[-7.41062]",
+              "r1=[-1.2081]; r2=[nan]; nroots=[1]",
+              "r1=[-1.2081]; r2=[nan]; nroots=[1]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "10",
+              "negative",
+              "a=[-5.17856]; b=[1.97136]; c=[7.09484]",
+              "r1=[1.3762]; r2=[-0.995523]; nroots=[2]",
+              "r1=[1.3762]; r2=[-0.995523]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "11",
+              "large",
+              "a=[1e+06]; b=[8.63977]; c=[4.49563]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "12",
+              "tiny",
+              "a=[1e-12]; b=[8.58676]; c=[0.92372]",
+              "r1=[-8.58676e+12]; r2=[-0.107575]; nroots=[2]",
+              "r1=[-8.58676e+12]; r2=[-0.107575]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "13",
+              "large",
+              "a=[1e+150]; b=[-0.100241]; c=[-4.52454]",
+              "r1=[2.1271e-75]; r2=[-2.1271e-75]; nroots=[2]",
+              "r1=[2.1271e-75]; r2=[-2.1271e-75]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "14",
+              "tiny",
+              "a=[4.94066e-324]; b=[3.30078]; c=[-3.38218]",
+              "r1=[-inf]; r2=[1.02466]; nroots=[2]",
+              "r1=[-inf]; r2=[1.02466]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "15",
+              "boundary_min",
+              "a=[-4.85852]; b=[-1e+06]; c=[-4.82293]",
+              "r1=[-205824]; r2=[-4.82293e-06]; nroots=[2]",
+              "r1=[-205824]; r2=[-4.82293e-06]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "16",
+              "boundary_max",
+              "a=[-2.89107]; b=[1e+06]; c=[2.57209]",
+              "r1=[345893]; r2=[-2.57209e-06]; nroots=[2]",
+              "r1=[345893]; r2=[-2.57209e-06]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "17",
+              "zero",
+              "a=[-4.35235]; b=[0]; c=[2.33658]",
+              "r1=[0.732704]; r2=[-0.732704]; nroots=[2]",
+              "r1=[0.732704]; r2=[-0.732704]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "18",
+              "negative",
+              "a=[-6.47347]; b=[-8.56908]; c=[-1.18226]",
+              "r1=[-1.16726]; r2=[-0.156462]; nroots=[2]",
+              "r1=[-1.16726]; r2=[-0.156462]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "19",
+              "large",
+              "a=[-6.99595]; b=[1e+06]; c=[-0.513338]",
+              "r1=[142940]; r2=[5.13338e-07]; nroots=[2]",
+              "r1=[142940]; r2=[5.13338e-07]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "20",
+              "tiny",
+              "a=[-0.472623]; b=[1e-12]; c=[-4.04869]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "21",
+              "large",
+              "a=[-4.41866]; b=[1e+150]; c=[-0.344768]",
+              "r1=[2.26313e+149]; r2=[3.44768e-151]; nroots=[2]",
+              "r1=[2.26313e+149]; r2=[3.44768e-151]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "22",
+              "tiny",
+              "a=[-5.76042]; b=[4.94066e-324]; c=[-5.07477]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "23",
+              "boundary_min",
+              "a=[-6.39739]; b=[7.24313]; c=[-1e+06]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "24",
+              "boundary_max",
+              "a=[5.01063]; b=[2.22241]; c=[1e+06]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "25",
+              "zero",
+              "a=[5.19745]; b=[-5.01479]; c=[0]",
+              "r1=[0.964856]; r2=[0]; nroots=[2]",
+              "r1=[0.964856]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "26",
+              "negative",
+              "a=[2.36113]; b=[0.739367]; c=[-7.26965]",
+              "r1=[-1.91822]; r2=[1.60508]; nroots=[2]",
+              "r1=[-1.91822]; r2=[1.60508]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "27",
+              "large",
+              "a=[-6.51252]; b=[-5.03671]; c=[1e+06]",
+              "r1=[-392.242]; r2=[391.469]; nroots=[2]",
+              "r1=[-392.242]; r2=[391.469]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "28",
+              "tiny",
+              "a=[-8.38257]; b=[7.50147]; c=[1e-12]",
+              "r1=[0.89489]; r2=[-1.33307e-13]; nroots=[2]",
+              "r1=[0.89489]; r2=[-1.33307e-13]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "29",
+              "large",
+              "a=[2.36788]; b=[-3.73789]; c=[1e+150]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "30",
+              "tiny",
+              "a=[-9.80576]; b=[-5.79914]; c=[4.94066e-324]",
+              "r1=[-0.591402]; r2=[0]; nroots=[2]",
+              "r1=[-0.591402]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "31",
+              "hazard",
+              "a=[9.4566]; b=[0]; c=[-2.42501]",
+              "r1=[-0.506395]; r2=[0.506395]; nroots=[2]",
+              "r1=[-0.506395]; r2=[0.506395]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "32",
+              "hazard",
+              "a=[-4.48106]; b=[-1]; c=[-8.83595]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "33",
+              "hazard",
+              "a=[0]; b=[-6.62742]; c=[-5.19712]",
+              "r1=[-0.784184]; r2=[nan]; nroots=[1]",
+              "r1=[-0.784184]; r2=[nan]; nroots=[1]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "34",
+              "hazard",
+              "a=[-1]; b=[-5.92465]; c=[1.04102]",
+              "r1=[-6.09543]; r2=[0.170787]; nroots=[2]",
+              "r1=[-6.09543]; r2=[0.170787]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "35",
+              "hazard",
+              "a=[0]; b=[0.145634]; c=[-3.33124]",
+              "r1=[22.874]; r2=[nan]; nroots=[1]",
+              "r1=[22.874]; r2=[nan]; nroots=[1]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "36",
+              "hazard",
+              "a=[-1]; b=[-4.36339]; c=[-8.29237]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "37",
+              "robustness",
+              "a=[nan]; b=[7.66686]; c=[8.94456]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "38",
+              "robustness",
+              "a=[inf]; b=[8.35504]; c=[-7.56951]",
+              "r1=[nan]; r2=[0]; nroots=[2]",
+              "r1=[nan]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "39",
+              "robustness",
+              "a=[4.95696]; b=[nan]; c=[-6.6414]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "40",
+              "robustness",
+              "a=[-3.37074]; b=[inf]; c=[-3.06302]",
+              "r1=[inf]; r2=[0]; nroots=[2]",
+              "r1=[inf]; r2=[0]; nroots=[2]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "41",
+              "robustness",
+              "a=[0.325114]; b=[-9.82012]; c=[nan]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ],
+            [
+              "42",
+              "robustness",
+              "a=[7.55315]; b=[-8.2519]; c=[inf]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "r1=[nan]; r2=[nan]; nroots=[0]",
+              "0",
+              "0",
+              "abs 1e-12, rel 1e-09",
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}
