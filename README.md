@@ -36,7 +36,7 @@ cd ..\backend
 
 ## Hosted demo
 
-`vercel.json` deploys a read-only demo: the real interface over API responses recorded from a running
+`frontend/vercel.json` deploys a read-only demo (import the `frontend` folder as the Vercel project root): the real interface over API responses recorded from a running
 server (MATLAB R2023a, clang 22.1.8) and stored in `frontend/public/demo`. A banner on every page says
 so, and anything that would convert, validate or optimize is refused, because a static host cannot run
 the worker, the compiler or MATLAB. To refresh the recording, start the server and run
