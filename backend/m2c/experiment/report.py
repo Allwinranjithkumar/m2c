@@ -246,6 +246,30 @@ def excerpt_lines(text: str, lines: list[int] | None = None, max_lines=60) -> st
     return "\n".join(r.rstrip().replace("\t", "    ") for r in rows)
 
 
+def real_windows(va: dict) -> str:
+    """Describe the real-signal cases: how many distinct windows, how many bands each, and the sampling stride.
+
+    Reads the case descriptions written by the experiment script ('real window: FILE samples A-B, BAND-band ...')."""
+    import re
+    wins, bands, starts = set(), set(), {}
+    for c in va.get("cases") or []:
+        m = re.match(r"real window: (\S+) samples (\d+)-(\d+), (\w+)-band", c.get("description") or "")
+        if c.get("category") == "real_signal" and m:
+            wins.add((m[1], int(m[2])))
+            bands.add(m[4])
+            starts.setdefault(m[1], set()).add(int(m[2]))
+    if not wins:
+        return "windows of the repository's recorded signals"
+    steps = {b - a for s in starts.values() for a, b in zip(sorted(s), sorted(s)[1:])}
+    stride = ""
+    if len(steps) == 1 and next(iter(steps)) % 51 == 0:
+        k = steps.pop() // 51
+        suf = "th" if 10 <= k % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
+        stride = f", every {k}{suf} window that main.m processes"
+    return (f"{len(wins)} 102-sample windows from {len(starts)} recorded signals{stride}, each checked at the "
+            f"{' and '.join(f'{x}-band' for x in sorted(bands, reverse=True))} frequencies; a sample, not every window")
+
+
 def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dict:
     proj = rec["project"]
     si = proj.get("source_info") or {}
@@ -288,6 +312,18 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         txt = f"{r['median']:.2f}x (median of {r['rounds']} rounds, range {r['min_round']:.2f}-{r['max_round']:.2f})"
         return txt + f"; {b} was faster in {r['rounds_favouring']} of {r['rounds']} rounds"
     bit_identical = vm.get("max_abs") == 0 and not vm.get("nonfinite_mismatches") and vm.get("elements_compared")
+    applied = [p for p in (opt or {}).get("options") or []
+               if any(t.get("pass") == p for t in (opt or {}).get("transform_log") or [])]
+    unused = [p for p in (opt or {}).get("options") or [] if p not in applied]
+
+    def opt_options_text():
+        """Requested versus applied rewrites: a requested pass that changed nothing is named as such."""
+        if not opt:
+            return "none"
+        if not opt.get("options"):
+            return "none requested (findings only)"
+        txt = f"requested {', '.join(opt['options'])}; applied {', '.join(applied) or 'none'}"
+        return txt + (f"; {', '.join(unused)} found nothing to rewrite" if unused else "")
 
     # ---------------------------------------------------------------- 1 executive summary
     validated_n = vs.get("passed")
@@ -297,9 +333,10 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         f"Converted function: {entry}, from {', '.join(rec['analysis']['security'].get('program_files') or [])}. "
         f"The platform generated {len([f for f in cv['files'] if f.endswith(('.c', '.h'))])} C/header files; "
         f"host compilation: {'succeeded' if host.get('ok') else 'failed'}, {len(host.get('warnings') or [])} warnings.",
-        f"Original project run in MATLAB {orun.get('matlab_version') or ''}: "
-        + (f"driver '{orun['driver']}' completed and printed {orun['output'].strip()!r}." if orun.get("output")
-           else f"{orun.get('error') or 'not run'}."),
+        f"Original project, unconverted, run in MATLAB {orun.get('matlab_version') or ''}: "
+        + (f"driver '{orun['driver']}' completed and printed {orun['output'].strip()!r}. This decoded output comes from "
+           f"the original MATLAB code; the driver was not converted, and no C program produced it."
+           if orun.get("output") else f"{orun.get('error') or 'not run'}."),
         f"Validation against {ENGINE.get(ref.get('engine'), 'the reference')} {ref.get('version') or ''}: {vs.get('status', '-').replace('_', ' ')}, "
         f"{validated_n}/{vs.get('cases')} cases passed; over {vm.get('elements_compared')} compared values MAE "
         f"{fnum(vm.get('mae'))}, RMSE {fnum(vm.get('rmse'))}, maximum absolute error {fnum(vm.get('max_abs'))}"
@@ -307,13 +344,14 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
            if bit_identical else f" (case {vm.get('max_abs_case')})."),
     ]
     rs = next((m for m in va.get("metrics_by_category") or [] if m["category"] == "real_signal"), None)
+    rw = real_windows(va)
     if rs:
-        facts.append(f"On the {rs['cases']} windows of the repository's recorded DTMF signals: {rs['passed']}/{rs['cases']} "
+        facts.append(f"On {rs['cases']} real-signal cases ({rw}): {rs['passed']}/{rs['cases']} "
                      f"passed, MAE {fnum(rs.get('mae'))}, RMSE {fnum(rs.get('rmse'))}, maximum absolute error "
                      f"{fnum(rs.get('max_abs'))}, maximum relative error {fnum(rs.get('max_rel'))}.")
     if vs.get("failed"):
         facts.append(f"{vs.get('failed')} case(s) failed: {', '.join(f'{k} {v}' for k, v in (vs.get('failures_by_class') or {}).items())}; "
-                     "see section 8 for each one.")
+                     "see section 9 for each one.")
     if sp:
         facts.append(f"Time per call on the same input, MATLAB and C timed in alternating rounds in one session: "
                      f"MATLAB median {ftime_ns(bench['matlab']['per_call_ns']['median'])}, generated C "
@@ -325,7 +363,7 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
                      + ". Measured on the build host, not on embedded hardware.")
     if opt:
         reg = opt.get("regression") or {}
-        facts.append(f"Optimization ({', '.join(opt['options']) or 'findings only'}): regression "
+        facts.append(f"Optimization ({opt_options_text()}): regression "
                      f"{'passed' if opt.get('regression_passed') else 'shows new failures'}, "
                      f"{reg.get('bit_identical_cases')}/{reg.get('compared_cases')} cases bit-identical to the "
                      f"unoptimized C. Optimized C median {ftime_ns((bench.get('c_opt') or {}).get('per_call_ns', {}).get('median'))} "
@@ -340,7 +378,51 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
           f"workflow and stored in experiment record #{exp_id}; nothing is estimated unless it says so."),
         UL(facts)]})
 
-    # ---------------------------------------------------------------- 2 original project
+    # ---------------------------------------------------------------- 2 capability overview
+    reg = (opt or {}).get("regression") or {}
+    fpc = "-ffp-contract=off" in (host.get("command") or [])
+    targets = [t for t in (mem.get("object_sizes") or {}) if t != "host"]
+    yes, no, part = "Yes", "No", "Partly"
+    cap = [
+        ["Import of a MATLAB project from GitHub", yes,
+         f"{si.get('url', '-')} at commit {(si.get('commit') or '-')[:12]}, licence recorded"] if si.get("url") else None,
+        ["Analysis of the MATLAB source", yes, f"{len(proj['files'])} files analysed; program reached from {entry}: "
+                                                f"{', '.join(an['security'].get('program_files') or [])} (section 5)"],
+        ["C generation", yes, f"{len([f for f in cv['files'] if f.endswith(('.c', '.h'))])} C/header files from the "
+                              "deterministic generator (section 6)"],
+        ["AI-assisted conversion", "Not exercised", "no AI model was used in this experiment; the platform's AI notes "
+                                                    "are advisory and never write the C"],
+        ["Compilation", yes if host.get("ok") else no, f"{env.get('compiler_kind') or 'C compiler'}, "
+                                                       f"{len(host.get('warnings') or [])} warnings (section 8)"],
+        ["Numerical validation against MATLAB", yes if vs.get("passed") == vs.get("cases") else part,
+         f"{vs.get('passed')}/{vs.get('cases')} cases passed, maximum absolute error {fnum(vm.get('max_abs'))} (section 9)"],
+        ["Validation on real recorded signals", yes if rs and rs["passed"] == rs["cases"] else part,
+         f"{rs['passed']}/{rs['cases']} cases: {rw}"] if rs else None,
+        ["Bit-identical results", yes + (", with -ffp-contract=off" if fpc else ""),
+         "depends on disabling floating-point contraction; with the compiler's default (fused multiply-add) the "
+         "results differed from MATLAB in an earlier run (section 14)"
+         if fpc and any("FMA" in x for x in rec.get("platform_fixes") or []) else
+         "compiled with floating-point contraction disabled" if fpc else "see section 9"] if bit_identical else None,
+        ["Performance benchmarking", yes if sp else no,
+         f"MATLAB and C in {sp.get('rounds')} alternating rounds, build host only (section 10)" if sp else "not measured"],
+        ["Code optimization", yes if applied else no,
+         f"{opt_options_text()}; {reg.get('bit_identical_cases')}/{reg.get('compared_cases')} cases bit-identical "
+         "(section 12)" if opt else "not run"],
+        ["Memory analysis", yes, f"object sizes for {', '.join(['host'] + targets)}; stack frames from assembly; "
+                                 f"{'no' if not q.get('dynamic_allocation') else 'some'} heap allocation (section 11)"],
+        ["Execution on a microcontroller", no, f"{', '.join(targets) or 'embedded targets'}: compile-only; nothing ran "
+                                               "on, or was simulated for, them"],
+        ["Conversion of the complete project", no if "goertzel" in (entry or "") else part,
+         "only the goertzel kernel; the driver and decision code use strings, outside the supported subset "
+         "(section 13)" if "goertzel" in (entry or "") else "entry function and its callees only"],
+    ]
+    secs.append({"title": "Capabilities Demonstrated", "blocks": [
+        P("What this experiment shows about the platform, and what it does not. Each row points to the section "
+          "holding the evidence."),
+        T(["Capability", "Demonstrated", "Evidence"], [r for r in cap if r],
+          widths=[48 * 2.835, 30 * 2.835, 86 * 2.835], caption="Capabilities demonstrated by this experiment")]})
+
+    # ---------------------------------------------------------------- 3 original project
     files_tbl = [[f["name"], "script" if f.get("is_script") else "function file" if f["kind"] == "matlab" else f["kind"],
                   f["lines"] or "-", f["bytes"], f["sha256"][:12]] for f in proj["files"]]
     secs.append({"title": "Original MATLAB Project", "blocks": [
@@ -409,7 +491,11 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     cfg = cv.get("config") or {}
     secs.append({"title": "Conversion Results", "blocks": [
         P("Methodology: the platform parsed the imported sources, specialised the entry function for the input "
-          "types set on the project, and emitted C with its deterministic generator (no AI model is involved). "
+          "types set on the project, and emitted C with its deterministic generator. No AI model was used at any "
+          "step of this experiment: it tests the platform's rule-based conversion, validation and optimization "
+          "path. The platform's optional AI notes (explanations, alternatives for unsupported functions, "
+          "optimization ideas) were not used; they are advisory, do not write the generated C, and nothing here "
+          "measures them. "
           f"Settings: C standard {cfg.get('c_standard')}, MATLAB double mapped to {cfg.get('real_type')}, loop "
           f"counters {cfg.get('index_type')}, local arrays on the {cfg.get('local_arrays')}, index checks "
           f"{'compiled in (active with -DM2C_BOUNDS_CHECK)' if cfg.get('bounds_checks') else 'off'}."),
@@ -451,7 +537,7 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
              if not q.get("source_gate_violations") else str(q.get("source_gate_violations"))),
             ("Validation harness build", f"{'succeeded' if vh.get('ok') else 'failed'}: "
                                          f"{' '.join(vh.get('command') or [])}"),
-            ("Execution", f"{vs.get('cases')} cases run in the sandbox; C status per case in section 8"),
+            ("Execution", f"{vs.get('cases')} cases run in the sandbox; C status per case in section 9"),
             ("Strict re-compile", f"{q['strict_compile'].get('warnings')} warnings with "
                                   f"{' '.join(q['strict_compile'].get('flags') or [])}")]),
         P("Compilation log (conversion): " + ((host.get("stderr") or "").strip() or "the compiler printed nothing "
@@ -569,7 +655,7 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         P(f"Whole original program in MATLAB (main.m, decoding one recorded signal): first run "
           f"{fnum(o_first)} s (cold: the first call in a fresh MATLAB session), then median {fnum(o_st.get('median'))} s over "
           f"{o_st.get('n', 0)} runs (min {fnum(o_st.get('min'))} s, max {fnum(o_st.get('max'))} s). There is no C "
-          f"equivalent of the whole program to compare it with: only goertzel was converted (section 12)."
+          f"equivalent of the whole program to compare it with: only goertzel was converted (section 13)."
           if orun.get("runs") else "The original driver was not run."),
         P("All times were measured on the build host (x86-64). They say nothing about the time on an embedded "
           "target, which was not available."),
@@ -598,8 +684,20 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         FIG(chart_sizes(mem.get("object_sizes")), "Figure 3. Code size per target"),
         T(["Target", "Function", "Stack frame (bytes)", "Optimized"], strows or [["-", "-", "-", "-"]],
           caption="Stack frame per function (measured from assembly; call depth not included)"),
-        KV([("Generator's static estimate", f"stack {se.get('stack_bytes', se.get('total_stack_bytes', '-'))} B, "
-                                            f"static {se.get('static_bytes', '-')} B" if se else "-"),
+        P("The two stack figures measure different things. "
+          f"The generator's estimate ({se.get('worst_case_stack_bytes_estimate', '-')} bytes) adds up the variables "
+          "and temporaries declared in the generated C, before compilation. The measured frame is what the compiled "
+          "function actually reserves: space for the variables the compiler keeps in memory (others live in "
+          "registers), plus saved registers, spill slots and the alignment each target's calling convention requires. "
+          + ("On the x86-64 Windows host the convention makes a function preserve the XMM6-XMM15 registers and "
+             "reserve a 32-byte area for the functions it calls, so the host frame is the largest. "
+             if "windows" in str(env.get("os", "")).lower() else "")
+          + "For a microcontroller budget "
+          "the measured Cortex-M or RISC-V frame is the relevant figure. No measured frame includes the "
+          "frames of the maths library functions it calls." if se else ""),
+        KV([("Generator's static estimate", f"stack {se.get('worst_case_stack_bytes_estimate', '-')} B (declared "
+                                            f"locals and temporaries), static {se.get('static_bytes', '-')} B, "
+                                            f"budget {se.get('stack_budget_bytes', '-')} B" if se else "-"),
             ("C benchmark process peak (harness + code)", fbytes(mem.get("c_benchmark_process_peak_bytes"))),
             ("Optimized C benchmark process peak", fbytes(mem.get("c_opt_benchmark_process_peak_bytes"))),
             ("MATLAB process peak (whole MATLAB runtime)", fbytes(mem.get("matlab_process_peak_bytes"))),
@@ -619,7 +717,9 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         reg = opt.get("regression") or {}
         om = opt.get("metrics") or {}
         diff = "\n".join((opt.get("diff") or {}).values())
-        ob = [P(f"Options applied: {', '.join(opt['options']) or 'none (findings only)'}. The rewrites are applied "
+        ob = [P(f"Rewrites: {opt_options_text()}. The applied rewrite{'s' if len(applied) != 1 else ''} shown below "
+                f"{'are' if len(applied) != 1 else 'is'} the only difference between the generated and optimized C. "
+                "Rewrites are applied "
                 "by the platform to a copy of the generated program; both versions are then validated against "
                 "MATLAB on the same cases and benchmarked."),
               T(["ID", "Category", "Finding", "Location", "Problem", "Rewrite"], fr or [["-"] * 6],
@@ -641,6 +741,8 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
 
     # ---------------------------------------------------------------- 12 limitations
     sa = q.get("static_analysis") or {}
+    dom = next((f for f in (opt or {}).get("findings") or [] if f.get("title") == "Domain hazard"
+                and "sqrt" in (f.get("detail") or "")), None)
     lim = [
         "Only the computational kernel was converted. main.m and procesar.m use character arrays, strcmp, "
         "growing arrays and string concatenation, which are outside the supported subset; the test-signal files "
@@ -656,6 +758,13 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         "compile-only (code size, stack frames); nothing ran on, or was simulated for, those targets.",
         "MATLAB's times come from timeit and C's from the benchmark harness's monotonic clock; each includes its "
         "own language's call overhead. The figures are for one input (one 102-sample window) on one machine.",
+        "Complex results: sqrt() of a negative value gives a complex number in MATLAB and NaN in the generated C "
+        f"(finding {dom['id']}). The validator fails any case where MATLAB returns a complex value "
+        f"(COMPLEX_RESULT); none of the {vs.get('cases')} cases did. In goertzel.m the argument is a squared "
+        "magnitude, which is never negative in exact arithmetic and could only become slightly negative through "
+        "rounding when the true value is near zero. No test case was built to force that, so the behaviour in "
+        "that situation is known from the code, not demonstrated."
+        if dom and "goertzel" in (entry or "") and not (vs.get("failures_by_class") or {}).get("COMPLEX_RESULT") else "",
         "GNU Octave and GCC were not installed and were not used.",
         f"Static analysis: {sa.get('tool', '-')}; " + ("it reported the planted test defect, so the absence of "
                                                        "findings on the generated code is meaningful." if sa.get("canary_detected")
@@ -706,7 +815,7 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     # ---------------------------------------------------------------- references
     secs.append({"title": "References and Attribution", "unnumbered": True, "blocks": [UL([
         f"{si.get('url', '-')} (commit {si.get('commit') or '-'}), {si.get('license_spdx', '-')} licence. "
-        "The original MATLAB code is quoted in sections 6 and the appendix data under that licence.",
+        "The original MATLAB code is quoted in section 7 under that licence.",
         "Goertzel, G. (1958). An Algorithm for the Evaluation of Finite Trigonometric Series. American "
         "Mathematical Monthly, 65(1), 34-35." if "goertzel" in (entry or "") else "",
         f"m2c platform {rec.get('m2c_version')}; experiment record #{exp_id}, report version {version}, "
