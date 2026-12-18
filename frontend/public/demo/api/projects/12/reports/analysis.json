@@ -6,7 +6,7 @@
     "name": "DTMF decoder (inogii/dtmf)",
     "description": "Imported from https://github.com/inogii/dtmf"
   },
-  "generated_at": "2026-12-18T20:47:11+00:00",
+  "generated_at": "2026-12-18T20:53:14+00:00",
   "environment": {
     "m2c": "0.9.0",
     "python": "3.11.9",

@@ -6,7 +6,7 @@
     "name": "Least-squares line fit (numerical solver)",
     "description": "Least-squares straight line y = coef(1)*x + coef(2). Solves the 2x2 normal equations with A\\b and reports the RMS residual."
   },
-  "generated_at": "2026-12-18T20:47:49+00:00",
+  "generated_at": "2026-12-18T20:53:57+00:00",
   "environment": {
     "m2c": "0.9.0",
     "python": "3.11.9",
