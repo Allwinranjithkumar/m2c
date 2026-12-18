@@ -43,7 +43,7 @@
       "available": true,
       "engine": "matlab",
       "version": "R2023a",
-      "seconds": 12.701481999996759,
+      "seconds": 11.480179100006353,
       "error": null,
       "stdout": "",
       "stderr": "",
@@ -70,5 +70,5 @@
       "findings": 4
     }
   ],
-  "seconds": 21.0
+  "seconds": 20.9
 }

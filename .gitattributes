@@ -1,0 +1,11 @@
+# Never convert line endings in generated documents and media
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.mp4 binary
+*.wav binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

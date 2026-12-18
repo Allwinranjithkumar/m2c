@@ -6,6 +6,7 @@ The result (`Program`) is the typed input to the C emitter. Every expression nod
 """
 from __future__ import annotations
 
+import copy
 import math
 from dataclasses import dataclass, field
 from typing import Optional
@@ -174,9 +175,12 @@ class Semantic:
         self.loop_stack: list = []
         for sf in files:
             if sf.is_script:
-                self.diag("error", "E_SCRIPT", f"{sf.name} is a script. Only function files can be converted.",
-                          file=sf.name, suggestion="Wrap the script body in a function with explicit inputs "
-                                                   "and outputs.")
+                # A function cannot call a script in the subset, so a script is never part of the converted
+                # program; repositories commonly ship driver and data scripts next to their functions.
+                self.diag("info", "I_SCRIPT", f"{sf.name} is a script; scripts are not converted and are not part "
+                          "of the program reached from the entry function.", file=sf.name,
+                          suggestion="To convert its code, wrap the script body in a function with explicit "
+                                     "inputs and outputs.")
             self.local[sf.name] = {}
             for fn in sf.functions:
                 self.all_functions[(sf.name, fn.name)] = fn
@@ -241,8 +245,10 @@ class Semantic:
         return self._program()
 
     def _program(self):
-        return Program(files=self.files, entry=self.entry, functions=self.infos,
+        prog = Program(files=self.files, entry=self.entry, functions=self.infos,
                        all_functions=self.all_functions, diags=self.diags, call_order=self.call_order)
+        prog.input_overrides = self.overrides or None  # reused when a transformed program is re-analysed
+        return prog
 
     def entry_types(self, fn: A.Function) -> list[MType] | None:
         specs = {a.name: a for a in fn.arguments}
@@ -476,7 +482,13 @@ class Semantic:
 
     # ------------------------------------------------------------ statements
     def block(self, stmts):
-        for s in stmts:
+        top = stmts is self.fi.ast.body
+        i = 0
+        while i < len(stmts):
+            s = stmts[i]
+            i += 1
+            if top and not self.loop_stack and self._prealloc_idiom(stmts, i - 1):
+                s = stmts[i - 1]  # the inserted zeros(...) statement; the original follows it
             try:
                 self.stmt(s)
             except _Poison:
@@ -485,6 +497,45 @@ class Semantic:
                 node = getattr(e, "node", None) or s
                 self.diag("error", e.code, e.message, line=node.line, col=node.col, suggestion=e.suggestion)
                 self._poison_targets(s)
+
+    def _prealloc_idiom(self, stmts, k) -> bool:
+        """MATLAB idiom `v(n) = 0` (or `v(r, c) = 0`) on a variable that does not exist yet: MATLAB creates a
+        zero-filled 1-by-n (r-by-c) double array and then assigns the element. When the indices are compile-time
+        constants this is a fixed-size allocation, so a synthetic `v = zeros(1, n)` statement is inserted before
+        the assignment. Only at the top level of a function body, outside loops and branches, and only for a
+        double scalar right-hand side, where the two forms are exactly equivalent."""
+        s = stmts[k]
+        if (not isinstance(s, A.Assign) or len(s.targets) != 1 or not isinstance(s.targets[0], A.Index)
+                or s.targets[0].brace or not isinstance(s.targets[0].base, A.Id) or getattr(s, "prealloc_done", False)):
+            return False
+        tgt = s.targets[0]
+        name = tgt.base.name
+        v = self.fi.vars.get(name)
+        if (v is not None and v.defined) or name in self.fi.vars and self.fi.vars[name].kind not in ("local", "output"):
+            return False
+        if not 1 <= len(tgt.args) <= 2 or any(isinstance(a, (A.ColonAll, A.EndKw)) for a in tgt.args):
+            return False
+        try:
+            for a in tgt.args:
+                t = self.tx(a)
+                if not t.is_scalar or a.const is None or a.const != int(a.const) or not 1 <= a.const <= 1_000_000:
+                    return False
+            rt = self.tx(s.value)
+        except (TypeErrorM, _Poison):
+            return False
+        if not rt.is_scalar or rt.cls != "double":
+            return False
+        dims = [A.Num(value=1.0, text="1", line=s.line, col=s.col)] if len(tgt.args) == 1 else []
+        dims += [copy.deepcopy(a) for a in tgt.args]
+        call = A.Index(base=A.Id(name="zeros", line=s.line, col=s.col), args=dims, line=s.line, col=s.col)
+        pre = A.Assign(targets=[A.Id(name=name, line=s.line, col=s.col)], value=call, line=s.line, col=s.col)
+        pre.prealloc_synthetic = True  # plain flags, not node references: ast.walk follows Node attributes
+        s.prealloc_done = True
+        stmts.insert(k, pre)
+        self.diag("info", "I_PREALLOC_IDIOM", f"'{name}' is created by an indexed assignment; generated as a "
+                  f"zero-filled fixed-size array (zeros) followed by the assignment, as MATLAB does",
+                  line=s.line, col=s.col)
+        return True
 
     def _poison_targets(self, s):
         if isinstance(s, A.Assign):

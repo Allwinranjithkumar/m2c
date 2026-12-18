@@ -3,7 +3,8 @@ from __future__ import annotations
 import datetime as dt
 from contextlib import contextmanager
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, create_engine, event
+from sqlalchemy import (JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, create_engine,
+                        event)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
 from .settings import DATABASE_URL
@@ -38,6 +39,11 @@ class Project(Base):
     name: Mapped[str] = mapped_column(String(120))
     description: Mapped[str] = mapped_column(Text, default="")
     entry: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # Input types of the entry function given in the project instead of an arguments block, as
+    # {name: {"class": ..., "rows": n, "cols": m}}; used for code that cannot be edited (third-party sources).
+    entry_inputs: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # Where the sources came from when imported (repository, commit, licence); see app/github_import.py
+    source_info: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     example_key: Mapped[str | None] = mapped_column(String(64), nullable=True, unique=True)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
@@ -202,8 +208,58 @@ class AIAdvice(Base):
     record: Mapped[dict] = mapped_column(JSON)
 
 
+class Experiment(Base):
+    """An engineering experiment: one conversion of a project measured end to end (original MATLAB run,
+    validation against MATLAB, benchmarks, optimization, quality checks). The record holds every measured
+    value; reports are rendered from it."""
+    __tablename__ = "experiments"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
+    status: Mapped[str] = mapped_column(String(16), default="queued")  # queued|running|completed|failed
+    params: Mapped[dict] = mapped_column(JSON)
+    record: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    job_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class ExperimentReport(Base):
+    """One rendered version of an experiment's engineering report, in every export format."""
+    __tablename__ = "experiment_reports"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    experiment_id: Mapped[int] = mapped_column(ForeignKey("experiments.id", ondelete="CASCADE"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
+    note: Mapped[str] = mapped_column(String(200), default="")
+    record_sha256: Mapped[str] = mapped_column(String(64))
+    sections: Mapped[list] = mapped_column(JSON)
+    html: Mapped[str] = mapped_column(Text)
+    pdf: Mapped[bytes] = mapped_column(LargeBinary)
+    docx: Mapped[bytes] = mapped_column(LargeBinary)
+    json_text: Mapped[str] = mapped_column(Text)
+    csv_tests: Mapped[str] = mapped_column(Text)
+    csv_benchmarks: Mapped[str] = mapped_column(Text)
+
+
 def init_db():
     Base.metadata.create_all(engine)
+    _add_missing_columns()
+
+
+def _add_missing_columns():
+    """create_all() does not add columns to existing tables; add nullable columns introduced after a database
+    was created, so older databases keep working without a migration tool."""
+    from sqlalchemy import inspect, text
+    insp = inspect(engine)
+    with engine.begin() as con:
+        for table in Base.metadata.sorted_tables:
+            if not insp.has_table(table.name):
+                continue
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            for col in table.columns:
+                if col.name not in have and col.nullable:
+                    con.execute(text(f'ALTER TABLE "{table.name}" ADD COLUMN "{col.name}" '
+                                     f'{col.type.compile(dialect=engine.dialect)}'))
 
 
 @contextmanager

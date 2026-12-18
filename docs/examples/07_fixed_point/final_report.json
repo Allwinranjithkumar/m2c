@@ -6,7 +6,7 @@
     "name": "Q15 scaling with saturation (integer arithmetic)",
     "description": "Apply a gain to int16 audio samples with saturation. MATLAB integer arithmetic rounds to nearest and saturates at the class limits; clipped counts the samples that hit a limit."
   },
-  "generated_at": "2026-12-15T08:25:57+00:00",
+  "generated_at": "2026-12-18T19:57:31+00:00",
   "environment": {
     "m2c": "0.9.0",
     "python": "3.11.9",
@@ -28,7 +28,8 @@
     "target_compiler": "clang",
     "target_arch": "host",
     "optimizations": [],
-    "entry": "scale_q15"
+    "entry": "scale_q15",
+    "entry_inputs": null
   },
   "record_ids": {
     "analysis_id": 7,
@@ -289,6 +290,10 @@
             [
               "entry",
               "scale_q15"
+            ],
+            [
+              "entry inputs",
+              "-"
             ]
           ]
         }
@@ -352,7 +357,7 @@
             ],
             [
               "Command",
-              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c scale_q15.c -o scale_q15.o"
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -ffp-contract=off -c scale_q15.c -o scale_q15.o"
             ],
             [
               "Warnings",
@@ -490,7 +495,7 @@
             ],
             [
               "Duration (s)",
-              "14.2"
+              "13.1"
             ]
           ]
         }
@@ -874,7 +879,7 @@
             ],
             [
               "Duration (s)",
-              "6.17"
+              "7.11"
             ]
           ]
         }

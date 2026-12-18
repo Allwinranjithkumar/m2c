@@ -1,0 +1,5 @@
+[    0.00 s] experiment job started on worker Sumathi:17636
+[    7.02 s] MATLAB: original driver 'main' and entry-function timing
+[    7.05 s] starting MATLAB for the original run and entry-function timing
+[   39.90 s] C benchmarks: 5 interleaved rounds on case 47 (-O2)
+[   59.64 s] quality checks: strict warnings and clang static analyzer

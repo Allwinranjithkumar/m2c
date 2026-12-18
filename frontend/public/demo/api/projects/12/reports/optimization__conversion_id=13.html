@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Optimization Report - DTMF decoder (inogii/dtmf)</title>
+<style>
+body{font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#1b2430;margin:0;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 40px 64px}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:16px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #d5dbe3;font-weight:600}
+.meta{color:#5b6675;font-size:12.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:12.5px}
+th,td{border:1px solid #d5dbe3;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7;font-weight:600}
+table.kv td:first-child{width:34%;color:#3c4654;background:#f8fafb}
+td{word-break:break-word}
+pre{background:#f6f8fa;border:1px solid #d5dbe3;padding:10px 12px;font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
+overflow-x:auto;white-space:pre}
+.note{padding:8px 12px;margin:8px 0;border:1px solid #c9d3df;background:#f4f7fa}
+.note.warning{border-color:#e0b35a;background:#fff8e8}
+.caption{color:#5b6675;font-size:12px}
+footer{margin-top:40px;color:#5b6675;font-size:12px}
+</style></head><body><main>
+<h1>Optimization Report</h1>
+<div class="meta">Project: DTMF decoder (inogii/dtmf) &middot; Generated 2026-12-18T20:47:18+00:00 (UTC)</div>
+<table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>19</td></tr><tr><td>conversion id</td><td>13</td></tr><tr><td>validation run id</td><td>12</td></tr><tr><td>optimization run id</td><td>11</td></tr></table>
+<h2>Run</h2>
+
+<table class="kv"><tr><td>Options</td><td>licm, cse</td></tr><tr><td>Status</td><td>completed</td></tr><tr><td>Duration (s)</td><td>37.3</td></tr></table>
+<h2>Findings</h2>
+
+
+<table><thead><tr><th>Id</th><th>Category</th><th>Severity</th><th>Location</th><th>Finding</th><th>Recommendation</th></tr></thead><tbody>
+<tr><td>F1</td><td>redundant computation</td><td>medium</td><td>goertzel:20</td><td>Loop-invariant expression. &#39;(2.0*cos(wo))&#39; inside the loop at line 15 does not change between iterations.</td><td>Compute it once before the loop (transform &#39;licm&#39;). Optimising C compilers often do this already at -O2; the benchmark shows whether it matters for this build.</td></tr><tr><td>F2</td><td>computational cost</td><td>info</td><td>goertzel:11</td><td>Division by a constant. Division by 102 at line 11.</td><td>Multiply by the reciprocal (transform &#39;recip_div&#39;). Not bit-identical: the reciprocal is rounded, so results can differ by about one ulp; validation measures the difference.</td></tr><tr><td>F3</td><td>memory</td><td>info</td><td></td><td>Stack usage (declared locals). Worst-case call path declares 164 bytes of local data (budget 8192 bytes).</td><td>Within budget.</td></tr><tr><td>F4</td><td>memory</td><td>info</td><td></td><td>Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).</td><td>None needed.</td></tr><tr><td>F5</td><td>deployment risk</td><td>medium</td><td></td><td>Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.</td><td>Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it.</td></tr><tr><td>F6</td><td>deployment risk</td><td>info</td><td></td><td>Math library functions. The code calls cos, sqrt from &lt;math.h&gt;. Each pulls library code into the image and their accuracy depends on the target C library (MATLAB uses its own implementations).</td><td>Check the target libm accuracy; validation on the host measures the difference against MATLAB.</td></tr><tr><td>F7</td><td>precision / robustness</td><td>medium</td><td>goertzel:10</td><td>Division hazard. division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)</td><td>Guard the divisor or document the valid input range with an arguments-block validator (mustBeNonzero, mustBePositive).</td></tr><tr><td>F8</td><td>precision / robustness</td><td>medium</td><td>goertzel:35</td><td>Domain hazard. sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN</td><td>Restrict the input range with validators or clamp the argument.</td></tr></tbody></table>
+<h2>Applied transformations</h2>
+
+
+<table><thead><tr><th>Pass</th><th>Location</th><th>Change</th></tr></thead><tbody>
+<tr><td>licm</td><td>goertzel:20</td><td>(2.0*cos(wo))</td></tr></tbody></table>
+<h2>Regression</h2>
+
+
+<table><thead><tr><th>Variant</th><th>Status</th><th>Passed</th><th>Failed</th><th>Not compared</th><th>Max abs err</th></tr></thead><tbody>
+<tr><td>original</td><td>validated</td><td>386</td><td>0</td><td>0</td><td>0</td></tr><tr><td>optimized</td><td>validated</td><td>386</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+
+<table class="kv"><tr><td>Cases with bit-identical outputs</td><td>386 of 386</td></tr><tr><td>Cases that newly fail after optimization</td><td>none</td></tr><tr><td>Regression passed</td><td>yes</td></tr></table>
+<h2>Execution time</h2>
+
+<table class="kv"><tr><td>Host</td><td>this server (x86-64)</td></tr><tr><td>Original, best of runs (ns/call)</td><td>1.03e+04</td></tr><tr><td>Optimized, best of runs (ns/call)</td><td>2.69e+03</td></tr><tr><td>Change of the median per-round ratio (%)</td><td>-74.8</td></tr><tr><td>Round-to-round spread of one variant (%)</td><td>13.1</td></tr><tr><td>Interleaved rounds</td><td>5</td></tr><tr><td>Verdict</td><td>faster</td></tr></table>
+
+<p>A change is reported only when every round points the same way and the change is larger than both the spread between rounds of the same code and 3 %.</p>
+
+<p>Times are per call of the entry point on the build server, not on the embedded target.</p>
+<h2>Code size (bytes, -Os object files)</h2>
+
+
+<table><thead><tr><th>Target</th><th>.text before</th><th>.text after</th><th>.rodata before</th><th>.rodata after</th><th>.data before</th><th>.data after</th><th>.bss before</th><th>.bss after</th></tr></thead><tbody>
+<tr><td>host</td><td>436</td><td>356</td><td>32</td><td>32</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>cortex-m4</td><td>336</td><td>336</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>cortex-m0</td><td>308</td><td>308</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>riscv32</td><td>700</td><td>700</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<h2>Stack frames (bytes, from compiler assembly)</h2>
+
+
+<table><thead><tr><th>Target</th><th>Function</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>host</td><td>goertzel</td><td>336</td><td>256</td></tr><tr><td>cortex-m4</td><td>goertzel</td><td>184</td><td>184</td></tr><tr><td>cortex-m0</td><td>goertzel</td><td>184</td><td>184</td></tr><tr><td>riscv32</td><td>goertzel</td><td>192</td><td>192</td></tr></tbody></table>
+
+<footer>Generated by m2c 0.9.0. Figures in this report come from stored analysis, build,
+validation and measurement records; anything that was not run is marked as not run.</footer>
+</main></body></html>

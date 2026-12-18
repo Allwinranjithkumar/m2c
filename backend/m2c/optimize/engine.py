@@ -40,7 +40,7 @@ def build_variant(report: dict, sources: dict, base_cfg: CodegenConfig, options:
     ast_passes = [p for p in options if p in AST_PASSES]
     if ast_passes:
         files, log = T.apply(prog.files, ast_passes)
-        prog2 = semantic.analyze(files, prog.entry, None)
+        prog2 = semantic.analyze(files, prog.entry, getattr(prog, "input_overrides", None))
         if not prog2.ok:
             errs = "; ".join(d.message for d in prog2.diags if d.severity == "error")
             raise RuntimeError(f"transformed program failed analysis: {errs}")
@@ -96,7 +96,9 @@ def interleaved_benchmark(base_gen, opt_gen, case, opt: str, rounds: int = 5) ->
         return {"ok": True, "opt_level": ok[0]["opt_level"], "iterations_per_rep": ok[0]["iterations_per_rep"],
                 "reps_ns": reps, "round_best_ns": [r["best_ns"] for r in ok], "best_ns": min(reps),
                 "median_ns": statistics.median(reps), "stdev_ns": statistics.pstdev(reps),
-                "case_id": ok[0]["case_id"], "rounds": len(ok)}
+                "case_id": ok[0]["case_id"], "rounds": len(ok),
+                "peak_memory_bytes": max((r.get("peak_memory_bytes") or 0) for r in ok) or None,
+                "harness_exe_bytes": ok[0].get("harness_exe_bytes")}
 
     return merge(runs_a), merge(runs_b)
 
@@ -149,8 +151,12 @@ def run(report: dict, sources: dict, base_cfg: CodegenConfig, base_gen, options:
     rec["regression"] = {"original": v_orig["summary"], "optimized": v_opt["summary"],
                          "original_cases": [{k: c[k] for k in ("id", "status", "classification", "max_abs_err",
                                                                "max_rel_err") if k in c} for c in v_orig["cases"]],
-                         "optimized_cases": [{k: c[k] for k in ("id", "status", "classification", "max_abs_err",
-                                                                "max_rel_err") if k in c} for c in v_opt["cases"]]}
+                         "optimized_cases": [{**{k: c[k] for k in ("id", "status", "classification", "max_abs_err",
+                                                                  "max_rel_err") if k in c},
+                                              # the optimized variant's outputs, kept for error metrics (MAE, RMSE)
+                                              "outputs": [{"name": o.get("name"), "c": o.get("c")}
+                                                          for o in c.get("outputs", [])]}
+                                             for c in v_opt["cases"]]}
     rec["reference_cache"] = cache
     # bit-identity between variants (independent of the reference)
     from ..validation.engine import build_harness  # noqa: F401  (documented dependency)

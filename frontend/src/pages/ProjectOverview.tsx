@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { api } from '../api'
+import { api, type InputType, type ProjectBrief } from '../api'
 import { useProject } from '../hooks'
 import { Button, cx, Empty, ErrorText, fmtBytes, fmtTime, inputCls, Loading, Notice, PageHeader, Section, StatusBadge } from '../ui'
 
@@ -102,6 +102,22 @@ export default function ProjectOverview() {
         </div>
       </Section>
 
+      {p.source_info && (
+        <Section title="Origin">
+          <table className="data">
+            <tbody>
+              <tr><td className="w-48 text-ink-2">Repository</td><td><a className="text-accent hover:underline" href={p.source_info.url} target="_blank" rel="noreferrer">{p.source_info.url}</a></td></tr>
+              <tr><td className="text-ink-2">Commit</td><td className="mono text-[12.5px]">{p.source_info.commit ?? `${p.source_info.ref} (commit not recorded)`}</td></tr>
+              <tr><td className="text-ink-2">Licence</td><td>{p.source_info.license_spdx}{p.source_info.license_file ? ` (${p.source_info.license_file})` : ''}</td></tr>
+              <tr><td className="text-ink-2">Imported</td><td>{fmtTime(p.source_info.imported_at)}: {p.source_info.files.length} .m file(s){p.source_info.skipped.length ? `, ${p.source_info.skipped.length} skipped` : ''}</td></tr>
+              {p.source_info.skipped.map((x) => <tr key={x.path}><td className="text-ink-2">Skipped</td><td><span className="mono">{x.path}</span>: {x.reason}</td></tr>)}
+            </tbody>
+          </table>
+        </Section>
+      )}
+
+      <EntryInputs p={p} onSaved={refresh} />
+
       <Section
         title="Sources"
         actions={
@@ -152,5 +168,83 @@ export default function ProjectOverview() {
         )}
       </Section>
     </div>
+  )
+}
+
+const CLASSES = ['double', 'single', 'int8', 'int16', 'int32', 'uint8', 'uint16', 'uint32', 'logical']
+
+/** Entry function and its input types when the source has no arguments block (third-party code that should
+ *  not be edited). Saved on the project and used by analysis, conversion, test generation and validation. */
+function EntryInputs({ p, onSaved }: { p: ProjectBrief; onSaved: () => void }) {
+  const qc = useQueryClient()
+  const aq = useQuery({ queryKey: ['analysis', p.id], queryFn: () => api.analysis(p.id), enabled: !!p.analysis })
+  const rep = aq.data?.report
+  const fns = (rep?.files ?? []).flatMap((f) => f.functions.filter((fn) => fn.primary && !f.is_script))
+  const [entry, setEntry] = useState<string>('')
+  const [types, setTypes] = useState<Record<string, InputType> | null>(null)
+  const en = entry || p.entry || rep?.entry || ''
+  const fn = fns.find((f) => f.name === en)
+  const hasArgs = !!fn?.arguments?.length
+  const cur: Record<string, InputType> = types ?? p.entry_inputs ?? {}
+  const save = useMutation({
+    mutationFn: (body: { entry: string; entry_inputs: Record<string, InputType> }) => api.patchProject(p.id, body),
+    onSuccess: () => {
+      setTypes(null)
+      onSaved()
+      qc.invalidateQueries({ queryKey: ['analysis', p.id] })
+    },
+  })
+  if (!rep || !fns.length) return null
+  const set = (name: string, k: keyof InputType, v: string) => {
+    const base: InputType = cur[name] ?? { class: 'double', rows: 1, cols: 1 }
+    setTypes({ ...cur, [name]: { ...base, [k]: k === 'class' ? v : Math.max(1, Number(v) || 1) } })
+  }
+  return (
+    <Section
+      title="Entry function and input types"
+      description="C needs a fixed class and size for every input. They come from the entry function's arguments block; for code that has none and should not be edited, set them here instead. They are stored with the project and used by analysis, conversion, test generation and validation."
+    >
+      <div className="mb-3 flex flex-wrap items-end gap-3">
+        <label className="text-[13px]">
+          <span className="mb-1 block font-medium text-ink-2">Entry function</span>
+          <select className={cx(inputCls, 'w-64')} value={en} onChange={(e) => { setEntry(e.target.value); setTypes({}) }}>
+            {fns.map((f) => <option key={f.name}>{f.name}</option>)}
+          </select>
+        </label>
+        {hasArgs && <span className="pb-1.5 text-[13px] text-ink-2">This function has an arguments block; inputs set here override it.</span>}
+      </div>
+      {fn && fn.params.length > 0 && (
+        <table className="data max-w-3xl">
+          <thead><tr><th>Input</th><th>Class</th><th>Rows</th><th>Columns</th></tr></thead>
+          <tbody>
+            {fn.params.map((name) => {
+              const t = cur[name]
+              return (
+                <tr key={name}>
+                  <td className="mono">{name}</td>
+                  <td><select className={cx(inputCls, 'w-32')} value={t?.class ?? ''} onChange={(e) => set(name, 'class', e.target.value)}><option value="">from source</option>{CLASSES.map((c) => <option key={c}>{c}</option>)}</select></td>
+                  <td><input className={cx(inputCls, 'num w-24')} type="number" min={1} value={t?.rows ?? ''} onChange={(e) => set(name, 'rows', e.target.value)} /></td>
+                  <td><input className={cx(inputCls, 'num w-24')} type="number" min={1} value={t?.cols ?? ''} onChange={(e) => set(name, 'cols', e.target.value)} /></td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      )}
+      <div className="mt-3 flex items-center gap-2">
+        <Button
+          variant="primary"
+          disabled={save.isPending || (!types && en === p.entry)}
+          onClick={() => {
+            const keep = Object.fromEntries(Object.entries(cur).filter(([k, v]) => fn?.params.includes(k) && v.class))
+            save.mutate({ entry: en, entry_inputs: keep })
+          }}
+        >
+          Save and re-analyse
+        </Button>
+        {p.entry_inputs && <Button onClick={() => save.mutate({ entry: en, entry_inputs: {} })}>Use the arguments block only</Button>}
+      </div>
+      <ErrorText error={save.error} />
+    </Section>
   )
 }

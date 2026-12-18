@@ -1,0 +1,15 @@
+{
+ "available": true,
+ "ran": true,
+ "tool": "clang version 22.1.8 --analyze",
+ "canary_detected": true,
+ "findings": [],
+ "files": [
+  {
+   "file": "goertzel.c",
+   "returncode": 1,
+   "errors": []
+  }
+ ],
+ "note": ""
+}

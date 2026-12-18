@@ -15,6 +15,7 @@ import TestsPage from './pages/Tests'
 import OptimizationPage from './pages/Optimization'
 import ReportsPage from './pages/Reports'
 import SettingsPage from './pages/Settings'
+import ExperimentsPage from './pages/Experiments'
 
 // Monaco is large; load the editor pages on demand.
 const CodeGenPage = lazy(() => import('./pages/CodeGen'))
@@ -69,6 +70,7 @@ function Shell() {
         <nav className="flex-1 space-y-0.5 overflow-auto px-2 py-3">
           <NavItem to="/app" end>Dashboard</NavItem>
           <NavItem to="/app/new">New conversion</NavItem>
+          <NavItem to="/app/experiments">Engineering reports</NavItem>
           <ProjectNav pid={pid} />
           <div className="pt-3" />
           <NavItem to="/app/settings">Settings</NavItem>
@@ -84,6 +86,8 @@ function Shell() {
               <Route path="projects" element={<Navigate to="/app" replace />} />
               <Route path="new" element={<NewConversion />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="experiments" element={<ExperimentsPage />} />
+              <Route path="experiments/:id" element={<ExperimentsPage />} />
               <Route path="p/:id" element={<ProjectOverview />} />
               <Route path="p/:id/analysis" element={<AnalysisPage />} />
               <Route path="p/:id/code" element={<CodeGenPage />} />

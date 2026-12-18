@@ -38,6 +38,67 @@ export interface ProjectBrief {
   validation: StageRef | null
   optimization: StageRef | null
   files?: SourceFileBrief[]
+  entry_inputs?: Record<string, InputType> | null
+  source_info?: SourceInfo | null
+}
+
+export interface InputType {
+  class: string
+  rows: number
+  cols: number
+}
+
+export interface SourceInfo {
+  provider: string
+  url: string
+  owner: string
+  repo: string
+  ref: string
+  commit: string | null
+  license_file: string | null
+  license_spdx: string
+  imported_at: string
+  files: { path: string; name: string; bytes: number; sha256: string }[]
+  skipped: { path: string; reason: string }[]
+}
+
+export interface ExperimentReportRef {
+  id: number
+  version: number
+  created_at: string
+  note: string
+  record_sha256: string
+}
+
+export interface Experiment {
+  id: number
+  project_id: number
+  project: string | null
+  title: string
+  created_at: string
+  status: string
+  params: Record<string, unknown>
+  job_id: number | null
+  brief: {
+    conversion_status: boolean | null
+    validation_status: string | null
+    passed: number | null
+    cases: number | null
+    speedup_median: number | null
+    optimization_verdict: string | null
+  } | null
+  reports: ExperimentReportRef[]
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  record?: any
+}
+
+export interface ExperimentStart {
+  title: string
+  conversion_id: number
+  validation_id: number
+  optimization_id?: number | null
+  driver_script?: string | null
+  bench_case_id: number
 }
 
 export interface SourceFileBrief {
@@ -432,7 +493,10 @@ export function demoUrl(url: string): string {
   const q = new URLSearchParams(query)
   q.delete('download')
   let ext = 'json'
-  if (path.includes('/reports/') && q.get('format')) {
+  const xr = path.match(/\/experiment-reports\/\d+\/(pdf|docx|json|html|csv-tests|csv-benchmarks)$/)
+  if (xr) {
+    ext = xr[1].startsWith('csv') ? 'csv' : xr[1]
+  } else if (path.includes('/reports/') && q.get('format')) {
     ext = q.get('format')!
     q.delete('format')
   } else if (path.endsWith('/download')) {
@@ -483,7 +547,17 @@ export const api = {
   projects: () => request<ProjectBrief[]>('GET', '/api/projects'),
   project: (id: number) => request<ProjectBrief>('GET', `/api/projects/${id}`),
   createProject: (name: string, description: string) => request<ProjectBrief>('POST', '/api/projects', { name, description }),
-  patchProject: (id: number, body: Partial<{ name: string; description: string; entry: string }>) =>
+  importGithub: (url: string, ref: string, name?: string) =>
+    request<ProjectBrief>('POST', '/api/projects/import/github', { url, ref: ref || 'HEAD', name: name || undefined }),
+  experiments: (projectId?: number) => request<Experiment[]>('GET', `/api/experiments${projectId ? `?project_id=${projectId}` : ''}`),
+  experiment: (id: number) => request<Experiment>('GET', `/api/experiments/${id}`),
+  startExperiment: (pid: number, body: ExperimentStart) =>
+    request<{ experiment: Experiment; job: Job }>('POST', `/api/projects/${pid}/experiments`, body),
+  createExperimentReport: (eid: number, note: string) =>
+    request<{ id: number; version: number; created_at: string; sections: { anchor: string; title: string }[] }>('POST', `/api/experiments/${eid}/reports`, { note }),
+  experimentReport: (rid: number) =>
+    request<{ id: number; experiment_id: number; version: number; created_at: string; note: string; record_sha256: string; sections: { anchor: string; title: string }[]; bytes: Record<string, number> }>('GET', `/api/experiment-reports/${rid}`),
+  patchProject: (id: number, body: Partial<{ name: string; description: string; entry: string; entry_inputs: Record<string, InputType> }>) =>
     request<ProjectBrief>('PATCH', `/api/projects/${id}`, body),
   deleteProject: (id: number) => request<void>('DELETE', `/api/projects/${id}`),
   upload: (id: number, files: File[]) => {
@@ -529,4 +603,10 @@ export function reportUrl(projectId: number, kind: string, format: 'json' | 'htm
   if (download) q.set('download', 'true')
   if (conversionId) q.set('conversion_id', String(conversionId))
   return apiHref(`/api/projects/${projectId}/reports/${kind}?${q}`)
+}
+
+export type ReportFormat = 'pdf' | 'docx' | 'json' | 'html' | 'csv-tests' | 'csv-benchmarks'
+
+export function experimentReportUrl(rid: number, fmt: ReportFormat, download = false) {
+  return apiHref(`/api/experiment-reports/${rid}/${fmt}${download ? '?download=true' : ''}`)
 }

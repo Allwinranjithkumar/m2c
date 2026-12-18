@@ -6,7 +6,7 @@
     "name": "Quadratic roots (basic math)",
     "description": "Real roots of a*x^2 + b*x + c = 0. Roots that do not exist are returned as NaN; nroots is 0, 1 or 2. Uses the cancellation-free form of the quadratic formula."
   },
-  "generated_at": "2026-12-15T12:33:07+00:00",
+  "generated_at": "2026-12-18T20:47:40+00:00",
   "environment": {
     "m2c": "0.9.0",
     "python": "3.11.9",

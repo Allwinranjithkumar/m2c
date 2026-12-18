@@ -1,0 +1,5 @@
+[    0.00 s] convert job started on worker Sumathi:1100
+[    0.03 s] analysing MATLAB sources
+[    6.97 s] generating C
+[    6.97 s] compiling for host (c99, -Wall -Wextra -pedantic)
+[    7.97 s] conversion generated: 3 files, 0 warning(s)

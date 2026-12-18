@@ -1,0 +1,99 @@
+{
+  "kind": "unsupported",
+  "title": "Unsupported Constructs Report",
+  "project": {
+    "id": 12,
+    "name": "DTMF decoder (inogii/dtmf)",
+    "description": "Imported from https://github.com/inogii/dtmf"
+  },
+  "generated_at": "2026-12-18T20:47:14+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "goertzel",
+    "entry_inputs": {
+      "frecuencias": {
+        "class": "double",
+        "rows": 1,
+        "cols": 12
+      },
+      "fs": {
+        "class": "double",
+        "rows": 1,
+        "cols": 1
+      },
+      "x": {
+        "class": "double",
+        "rows": 102,
+        "cols": 1
+      }
+    }
+  },
+  "record_ids": {
+    "analysis_id": 19,
+    "conversion_id": 13,
+    "validation_run_id": 12,
+    "optimization_run_id": 11
+  },
+  "sections": [
+    {
+      "title": "Blocking constructs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No construct blocks conversion."
+        }
+      ]
+    },
+    {
+      "title": "Dynamic memory and variable-size data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "None found."
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions outside the subset",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Status",
+            "Note"
+          ],
+          "rows": [
+            [
+              "strcmp",
+              "6",
+              "unsupported",
+              "Text processing is not supported for embedded generation."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

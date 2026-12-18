@@ -1,0 +1,493 @@
+{
+  "kind": "analysis",
+  "title": "MATLAB Analysis Report",
+  "project": {
+    "id": 10,
+    "name": "DTMF decoder (inogii/dtmf)",
+    "description": "Imported from https://github.com/inogii/dtmf"
+  },
+  "generated_at": "2026-12-18T20:47:35+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "goertzel",
+    "entry_inputs": {
+      "frecuencias": {
+        "class": "double",
+        "rows": 1,
+        "cols": 12
+      },
+      "fs": {
+        "class": "double",
+        "rows": 1,
+        "cols": 1
+      },
+      "x": {
+        "class": "double",
+        "rows": 102,
+        "cols": 1
+      }
+    }
+  },
+  "record_ids": {
+    "analysis_id": 15,
+    "conversion_id": 11,
+    "validation_run_id": 10,
+    "optimization_run_id": 9
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Entry function",
+              "goertzel"
+            ],
+            [
+              "Feasibility",
+              "convertible with warnings"
+            ],
+            [
+              "Errors",
+              "0"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Numerical hazards",
+              "2"
+            ],
+            [
+              "MATLAB execution allowed for reference runs",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The code is inside the supported subset. 0 warning(s) and 2 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases."
+        },
+        {
+          "type": "p",
+          "text": "goertzel takes frecuencias (double 1x12), fs (double 1x1), x (double 102x1) and returns magnitud (double 1x12). It contains 3 loops, nested up to 2 deep; all loop trip counts are fixed at generation time. MATLAB functions used: cos, length, pi, round, sqrt, zeros. Points needing attention: 1 division, 1 domain."
+        }
+      ]
+    },
+    {
+      "title": "Source files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Functions",
+            "Calls"
+          ],
+          "rows": [
+            [
+              "TEST_01.m",
+              "44320",
+              "",
+              ""
+            ],
+            [
+              "TEST_02.m",
+              "33760",
+              "",
+              ""
+            ],
+            [
+              "TEST_X1.m",
+              "33761",
+              "",
+              ""
+            ],
+            [
+              "TEST_X2.m",
+              "33760",
+              "",
+              ""
+            ],
+            [
+              "TEST_X3.m",
+              "33760",
+              "",
+              ""
+            ],
+            [
+              "TEST_X4.m",
+              "33760",
+              "",
+              ""
+            ],
+            [
+              "goertzel.m",
+              "38",
+              "goertzel",
+              ""
+            ],
+            [
+              "main.m",
+              "132",
+              "",
+              ""
+            ],
+            [
+              "procesar.m",
+              "25",
+              "procesar",
+              ""
+            ],
+            [
+              "testArmonico.m",
+              "27",
+              "testArmonico",
+              "goertzel"
+            ],
+            [
+              "testEnergiaTotal.m",
+              "24",
+              "testEnergiaTotal",
+              ""
+            ],
+            [
+              "testGiro.m",
+              "17",
+              "testGiro",
+              ""
+            ],
+            [
+              "testMagnitud.m",
+              "28",
+              "testMagnitud",
+              ""
+            ],
+            [
+              "testOffset.m",
+              "18",
+              "testOffset",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Functions, inputs and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "File",
+            "Inputs",
+            "Outputs",
+            "Loops",
+            "Complexity"
+          ],
+          "rows": [
+            [
+              "goertzel",
+              "goertzel.m",
+              "frecuencias: double 1x12; fs: double 1x1; x: double 102x1",
+              "magnitud: double 1x12",
+              "3",
+              "1248 loop iterations"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Dependency graph",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Caller",
+            "Callee",
+            "Kind"
+          ],
+          "rows": [
+            [
+              "testArmonico",
+              "goertzel",
+              "call"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "MATLAB functions used",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Function",
+            "Uses",
+            "Support",
+            "C equivalent",
+            "Note"
+          ],
+          "rows": [
+            [
+              "abs",
+              "2",
+              "supported",
+              "fabs / integer abs with saturation",
+              ""
+            ],
+            [
+              "cos",
+              "4",
+              "supported",
+              "cos / cosf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "false",
+              "5",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "length",
+              "16",
+              "supported",
+              "compile-time constant",
+              ""
+            ],
+            [
+              "log10",
+              "2",
+              "supported",
+              "log10 / log10f from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "max",
+              "2",
+              "supported",
+              "loop with NaN-skipping comparison",
+              "Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB."
+            ],
+            [
+              "pi",
+              "1",
+              "supported",
+              "literal constant",
+              ""
+            ],
+            [
+              "round",
+              "2",
+              "supported",
+              "floor/ceil/round/trunc",
+              "round() rounds half away from zero in both MATLAB and C99."
+            ],
+            [
+              "sqrt",
+              "2",
+              "supported",
+              "sqrt / sqrtf from <math.h>",
+              "Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards."
+            ],
+            [
+              "strcmp",
+              "6",
+              "unsupported",
+              "",
+              "Text processing is not supported for embedded generation."
+            ],
+            [
+              "true",
+              "5",
+              "supported",
+              "literal constant",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Diagnostics",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Severity",
+            "Code",
+            "Location",
+            "Message",
+            "Suggested change"
+          ],
+          "rows": [
+            [
+              "info",
+              "I_SCRIPT",
+              "TEST_01.m:0",
+              "TEST_01.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_SCRIPT",
+              "TEST_02.m:0",
+              "TEST_02.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_SCRIPT",
+              "TEST_X1.m:0",
+              "TEST_X1.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_SCRIPT",
+              "TEST_X2.m:0",
+              "TEST_X2.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_SCRIPT",
+              "TEST_X3.m:0",
+              "TEST_X3.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_SCRIPT",
+              "TEST_X4.m:0",
+              "TEST_X4.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_SCRIPT",
+              "main.m:0",
+              "main.m is a script; scripts are not converted and are not part of the program reached from the entry function.",
+              "To convert its code, wrap the script body in a function with explicit inputs and outputs."
+            ],
+            [
+              "info",
+              "I_PREALLOC_IDIOM",
+              "goertzel.m:6",
+              "'ycuadrado' is created by an indexed assignment; generated as a zero-filled fixed-size array (zeros) followed by the assignment, as MATLAB does",
+              ""
+            ],
+            [
+              "info",
+              "I_PREALLOC_IDIOM",
+              "goertzel.m:32",
+              "'magnitud' is created by an indexed assignment; generated as a zero-filled fixed-size array (zeros) followed by the assignment, as MATLAB does",
+              ""
+            ],
+            [
+              "info",
+              "I_UNREACHABLE",
+              "procesar.m:1",
+              "function 'procesar' is not called from the entry point and is not converted",
+              ""
+            ],
+            [
+              "info",
+              "I_UNREACHABLE",
+              "testArmonico.m:1",
+              "function 'testArmonico' is not called from the entry point and is not converted",
+              ""
+            ],
+            [
+              "info",
+              "I_UNREACHABLE",
+              "testEnergiaTotal.m:1",
+              "function 'testEnergiaTotal' is not called from the entry point and is not converted",
+              ""
+            ],
+            [
+              "info",
+              "I_UNREACHABLE",
+              "testGiro.m:1",
+              "function 'testGiro' is not called from the entry point and is not converted",
+              ""
+            ],
+            [
+              "info",
+              "I_UNREACHABLE",
+              "testMagnitud.m:1",
+              "function 'testMagnitud' is not called from the entry point and is not converted",
+              ""
+            ],
+            [
+              "info",
+              "I_UNREACHABLE",
+              "testOffset.m:1",
+              "function 'testOffset' is not called from the entry point and is not converted",
+              ""
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Numerical hazards",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Kind",
+            "Location",
+            "Description"
+          ],
+          "rows": [
+            [
+              "division",
+              "goertzel.m:10",
+              "division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)"
+            ],
+            [
+              "domain",
+              "goertzel.m:35",
+              "sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

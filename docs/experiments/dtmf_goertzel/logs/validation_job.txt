@@ -1,0 +1,6 @@
+[    0.00 s] validate job started on worker Sumathi:36660
+[    5.93 s] reference runs use 1 of 14 file(s): those reached from the entry function
+[    5.96 s] compiling generated C with the validation harness (bounds checks on)
+[    7.35 s] running 386 case(s) in the sandbox
+[    7.55 s] using cached matlab reference results
+[    7.56 s] validation finished: validated (386/386 passed)

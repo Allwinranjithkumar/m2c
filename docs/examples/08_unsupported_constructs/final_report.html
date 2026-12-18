@@ -20,7 +20,7 @@ overflow-x:auto;white-space:pre}
 footer{margin-top:40px;color:#5b6675;font-size:12px}
 </style></head><body><main>
 <h1>Final Engineering Report</h1>
-<div class="meta">Project: Peak collector (unsupported constructs) &middot; Generated 2026-12-15T08:25:57+00:00 (UTC)</div>
+<div class="meta">Project: Peak collector (unsupported constructs) &middot; Generated 2026-12-18T19:57:31+00:00 (UTC)</div>
 <table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>8</td></tr><tr><td>conversion id</td><td>-</td></tr><tr><td>validation run id</td><td>-</td></tr><tr><td>optimization run id</td><td>-</td></tr></table>
 <h2>Overview</h2>
 
@@ -50,7 +50,7 @@ footer{margin-top:40px;color:#5b6675;font-size:12px}
   end</td></tr><tr><td>error</td><td>E_ENTRY_TYPES</td><td>collect_peaks.m:1</td><td>input &#39;threshold&#39; of entry point &#39;collect_peaks&#39; has no size or class</td><td>Add an arguments block, e.g.
   arguments
     threshold (1,1) double
-  end</td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>collect_peaks.m:1</td><td>function &#39;collect_peaks&#39; is not called from the entry point and is not converted</td><td></td></tr><tr><td>error</td><td>E_FORBIDDEN</td><td>collect_peaks.m:13</td><td>&#39;eval&#39; reaches outside the process (Accesses the operating system, files, network, or evaluates code. Files using it are never executed by the reference runner.)</td><td>Remove it. Files using it are not converted and are never executed by the reference runner.</td></tr></tbody></table>
+  end</td></tr><tr><td>error</td><td>E_FORBIDDEN</td><td>collect_peaks.m:13</td><td>&#39;eval&#39; reaches outside the process (Accesses the operating system, files, network, or evaluates code. Files using it are never executed by the reference runner.)</td><td>Remove it. Files using it are not converted and are never executed by the reference runner.</td></tr></tbody></table>
 <h2>Analysis: Numerical hazards</h2>
 
 <p>No numerical hazards were detected by the static checks.</p>

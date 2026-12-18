@@ -25,7 +25,9 @@ from m2c.validation import reference as R
 from m2c.validation.engine import validate
 
 from . import services as SV
-from .db import Conversion, Job, OptimizationRun, Project, SessionLocal, TestSuite, ValidationRun, init_db, utcnow
+from . import experiments as EXP
+from .db import (Conversion, Experiment, Job, OptimizationRun, Project, SessionLocal, TestSuite, ValidationRun,
+                 init_db, utcnow)
 
 log = logging.getLogger("m2c.worker")
 WORKER_ID = f"{socket.gethostname()}:{os.getpid()}"
@@ -85,22 +87,23 @@ def h_validate(s, job: Job, L):
         raise RuntimeError("the conversion has no generated code")
     cases = SV.suite_cases(suite)
     engine = run.reference_engine
-    if engine != "none":
-        allowed, why = SV.reference_allowed(conv)
-        if not allowed:
-            L(f"reference run refused: {why}")
-            engine = "none"
+    allowed, why, ref_srcs = SV.reference_sources(conv)
+    if engine != "none" and not allowed:
+        L(f"reference run refused: {why}")
+        engine = "none"
+    if len(ref_srcs) < len(conv.sources):
+        L(f"reference runs use {len(ref_srcs)} of {len(conv.sources)} file(s): those reached from the entry function")
     cache = None
     if engine != "none":
-        key = R.cache_key(conv.sources, conv.harness_info["entry"], cases, engine)
+        key = R.cache_key(ref_srcs, conv.harness_info["entry"], cases, engine)
         cache = SV.reference_cache_get(s, key)
     gen = SV.gen_from_conversion(conv)
     std = conv.config.get("c_standard", "c99")
     if engine != "none" and cache is None:
         with SV.MATLAB_LOCK:
-            rec = validate(gen, conv.sources, cases, engine, run.tolerance, None, log=L, std=std)
+            rec = validate(gen, ref_srcs, cases, engine, run.tolerance, None, log=L, std=std)
     else:
-        rec = validate(gen, conv.sources, cases, engine, run.tolerance, cache, log=L, std=std)
+        rec = validate(gen, ref_srcs, cases, engine, run.tolerance, cache, log=L, std=std)
     SV.reference_cache_put(s, rec.get("reference", {}), rec.get("reference_results", {}))
     rec.pop("reference_results", None)
     rec["suite"] = {"id": suite.id, "name": suite.name, "seed": suite.seed}
@@ -120,23 +123,22 @@ def h_optimize(s, job: Job, L):
     run.status = "running"
     s.commit()
     p = run.params or {}
-    rep = analyze_project(conv.sources, conv.config.get("entry"))
+    rep = analyze_project(conv.sources, conv.config.get("entry"), conv.config.get("entry_inputs"))
     cfg = CodegenConfig.from_dict(conv.config)
     base_gen = generate(rep["_program"], cfg, conv.sources)
     suite = s.get(TestSuite, p["suite_id"]) if p.get("suite_id") else None
     cases = SV.suite_cases(suite) if suite else []
     engine = p.get("reference_engine", "none")
-    if engine != "none":
-        allowed, why = SV.reference_allowed(conv)
-        if not allowed:
-            L(f"reference run refused: {why}")
-            engine = "none"
+    allowed, why, ref_srcs = SV.reference_sources(conv)
+    if engine != "none" and not allowed:
+        L(f"reference run refused: {why}")
+        engine = "none"
     cache = None
     if engine != "none" and cases:
-        cache = SV.reference_cache_get(s, R.cache_key(conv.sources, conv.harness_info["entry"], cases, engine))
+        cache = SV.reference_cache_get(s, R.cache_key(ref_srcs, conv.harness_info["entry"], cases, engine))
     lock = SV.MATLAB_LOCK if (engine != "none" and cache is None) else _NullLock()
     with lock:
-        rec = OPT.run(rep, conv.sources, cfg, base_gen, run.options, cases, engine, p.get("tolerance"), cache,
+        rec = OPT.run(rep, ref_srcs, cfg, base_gen, run.options, cases, engine, p.get("tolerance"), cache,
                       p.get("targets") or ["host"], bench_opt=p.get("bench_opt", "-O2"), log=L)
     rc = rec.pop("reference_cache", None)
     if rc and rc.get("data") and not (cache and cache.get("key") == rc.get("key")):
@@ -156,8 +158,19 @@ class _NullLock:
         return False
 
 
-HANDLERS = {"convert": h_convert, "validate": h_validate, "optimize": h_optimize}
-TARGET = {"convert": Conversion, "validate": ValidationRun, "optimize": OptimizationRun}
+def h_experiment(s, job: Job, L):
+    exp = s.get(Experiment, job.target_id)
+    exp.status = "running"
+    s.commit()
+    rec = EXP.run_experiment(s, exp, L)
+    exp.record = SV._jsonable(rec)
+    exp.status = "completed"
+    SV.log_activity(s, exp.project_id, "experiment", f"Experiment #{exp.id} completed in {rec['seconds']:.0f} s")
+    s.commit()
+
+
+HANDLERS = {"convert": h_convert, "validate": h_validate, "optimize": h_optimize, "experiment": h_experiment}
+TARGET = {"convert": Conversion, "validate": ValidationRun, "optimize": OptimizationRun, "experiment": Experiment}
 
 
 def run_job(jid: int):

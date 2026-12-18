@@ -47,7 +47,7 @@
       "available": true,
       "engine": "matlab",
       "version": "R2023a",
-      "seconds": 11.267370499997924,
+      "seconds": 12.705035699997097,
       "error": null,
       "stdout": "",
       "stderr": "",
@@ -68,11 +68,11 @@
       "speed": "not measured (code unchanged)",
       "speed_change_percent": null,
       "cortex_m4_text": [
-        366,
-        366
+        356,
+        356
       ],
       "findings": 10
     }
   ],
-  "seconds": 20.5
+  "seconds": 23.5
 }

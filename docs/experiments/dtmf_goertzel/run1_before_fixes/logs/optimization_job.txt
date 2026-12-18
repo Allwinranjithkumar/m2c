@@ -1,0 +1,3 @@
+[    0.00 s] optimize job started on worker Sumathi:1100
+[   12.83 s] static analysis of the converted program
+[   23.19 s] building optimized variant: licm, cse

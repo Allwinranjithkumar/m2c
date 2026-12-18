@@ -209,14 +209,28 @@ def analyze_project(sources: dict[str, str], entry: str | None = None, input_ove
         diags += prog.diags
     elif entry is None:
         diags.append(Diag("error", "E_NO_ENTRY", "no function file found to use as the entry point"))
+    # Files that make up the program reached from the entry function. Only these are converted, and only
+    # these are copied into the MATLAB reference run, so a forbidden call elsewhere (a driver script calling
+    # `clear`, say) neither blocks conversion nor reaches MATLAB. Without a program, every file counts.
+    all_files = [sf.name for sf in parsed]
+    program_files = sorted({fi.file for fi in prog.functions.values()}) if prog is not None and prog.functions \
+        else all_files
+    sec_in = [x for x in sec if x["file"] in program_files]
     already = {(d.file, d.line) for d in diags if d.code == "E_FORBIDDEN"}
     for s in sec:
         if (s["file"], s["line"]) in already:
             continue
-        diags.append(Diag("error", "E_FORBIDDEN", f"'{s['name']}' reaches outside the process ({s['reason']})",
-                          s["file"], s["function"], s["line"], 0,
-                          "Remove it. Files using it are not converted and are never executed by the reference "
-                          "runner."))
+        if s["file"] in program_files:
+            diags.append(Diag("error", "E_FORBIDDEN", f"'{s['name']}' reaches outside the process ({s['reason']})",
+                              s["file"], s["function"], s["line"], 0,
+                              "Remove it. Files using it are not converted and are never executed by the reference "
+                              "runner."))
+        else:
+            diags.append(Diag("warning", "W_FORBIDDEN_OUTSIDE",
+                              f"'{s['name']}' reaches outside the process ({s['reason']}); {s['file']} is not part "
+                              "of the program reached from the entry function, so it is not converted and is "
+                              "never copied into a MATLAB reference run", s["file"], s["function"], s["line"], 0,
+                              "No change needed for conversion."))
     # dedupe identical diagnostics
     seen, uniq = set(), []
     for d in diags:
@@ -280,8 +294,8 @@ def analyze_project(sources: dict[str, str], entry: str | None = None, input_ove
         "diagnostics": [d.to_json() for d in diags],
         "hazards": hazards,
         "dynamic_memory": dynamic,
-        "security": {"forbidden_calls": sec, "matlab_execution_allowed": not sec and not any(
-            d.code == "E_PARSE" for d in diags)},
+        "security": {"forbidden_calls": sec, "forbidden_in_program": sec_in, "program_files": program_files,
+                     "matlab_execution_allowed": not sec_in and not any(d.code == "E_PARSE" for d in diags)},
         "feasibility": {"status": status, "errors": len(errors), "warnings": len(warnings),
                         "hazards": len(hazards),
                         "summary": feasibility_text(status, errors, warnings, hazards)},

@@ -1,0 +1,773 @@
+variant,case,category,description,status,classification,dims_match,values_compared,nonfinite,mae,rmse,max_abs_error,max_rel_error,matlab_output_first,c_output_first
+generated_c,1,nominal,random values inside the valid range (draw 1),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55.370424462774665,55.370424462774665
+generated_c,2,nominal,random values inside the valid range (draw 2),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,80.63264920839707,80.63264920839707
+generated_c,3,nominal,random values inside the valid range (draw 3),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,68.13395350279373,68.13395350279373
+generated_c,4,nominal,random values inside the valid range (draw 4),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,67.84759470092116,67.84759470092116
+generated_c,5,nominal,random values inside the valid range (draw 5),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,33.028852835120134,33.028852835120134
+generated_c,6,nominal,random values inside the valid range (draw 6),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,16.75086819663113,16.75086819663113
+generated_c,7,boundary_min,frecuencias = -1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,53.22071894686265,53.22071894686265
+generated_c,8,boundary_max,frecuencias = 1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,54.5550977190114,54.5550977190114
+generated_c,9,zero,frecuencias all zeros,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,26.1166169893288,26.1166169893288
+generated_c,10,negative,frecuencias negative values,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,28.372986465926896,28.372986465926896
+generated_c,11,large,frecuencias large magnitude,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,49.576054520658396,49.576054520658396
+generated_c,12,tiny,frecuencias very small magnitude (1e-12),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,75.00893009951126,75.00893009951126
+generated_c,13,large,frecuencias = 1e150 (overflow check),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,47.312148700233436,47.312148700233436
+generated_c,14,tiny,frecuencias subnormal (5e-324),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,73.22203568129194,73.22203568129194
+generated_c,15,pattern_impulse,frecuencias unit impulse,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,68.18100280167808,68.18100280167808
+generated_c,16,pattern_step,frecuencias unit step,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,131.85008469408092,131.85008469408092
+generated_c,17,pattern_alternating,frecuencias alternating between its limits,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,46.18832455487578,46.18832455487578
+generated_c,18,pattern_ramp,frecuencias ramp from minimum to maximum,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,45.87151379605368,45.87151379605368
+generated_c,19,boundary_min,fs = -1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,70.16314015856348,70.16314015856348
+generated_c,20,boundary_max,fs = 1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4.860036353451828,4.860036353451828
+generated_c,21,zero,fs all zeros,pass,MATCH,True,0,12,,,,,nan,nan
+generated_c,22,negative,fs negative values,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,53.27248987247729,53.27248987247729
+generated_c,23,large,fs large magnitude,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,45.67615558141704,45.67615558141704
+generated_c,24,tiny,fs very small magnitude (1e-12),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,57.84960455568089,57.84960455568089
+generated_c,25,large,fs = 1e150 (overflow check),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20.0142555437777,20.0142555437777
+generated_c,26,tiny,fs subnormal (5e-324),pass,MATCH,True,0,12,,,,,nan,nan
+generated_c,27,boundary_min,x = -1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5.068412697673068e-07,5.068412697673068e-07
+generated_c,28,boundary_max,x = 1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.7117678169878054e-08,1.7117678169878054e-08
+generated_c,29,zero,x all zeros,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,0.0,0.0
+generated_c,30,negative,x negative values,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30.227276107820003,30.227276107820003
+generated_c,31,large,x large magnitude,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8.526759561485553e-09,8.526759561485553e-09
+generated_c,32,tiny,x very small magnitude (1e-12),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6.531810948978989e-26,6.531810948978989e-26
+generated_c,33,large,x = 1e150 (overflow check),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.8301320562636168e+136,1.8301320562636168e+136
+generated_c,34,tiny,x subnormal (5e-324),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,0.0,0.0
+generated_c,35,pattern_impulse,x unit impulse,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.0000000000000022,1.0000000000000022
+generated_c,36,pattern_step,x unit step,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.5897595899446135e-14,1.5897595899446135e-14
+generated_c,37,pattern_alternating,x alternating between its limits,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3.8835607330193106e-13,3.8835607330193106e-13
+generated_c,38,pattern_ramp,x ramp from minimum to maximum,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,11.661332169770663,11.661332169770663
+generated_c,39,hazard,division hazard at line 10: fs = zero,pass,MATCH,True,0,12,,,,,nan,nan
+generated_c,40,hazard,division hazard at line 10: fs = minus one,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,44.001994285198506,44.001994285198506
+generated_c,41,robustness,frecuencias(1) = NaN (propagation must match MATLAB),pass,MATCH,True,11,1,0.0,0.0,0.0,0.0,nan,nan
+generated_c,42,robustness,frecuencias(end) = Inf (propagation must match MATLAB),pass,MATCH,True,11,1,0.0,0.0,0.0,0.0,52.3979121129645,52.3979121129645
+generated_c,43,robustness,fs(1) = NaN (propagation must match MATLAB),pass,MATCH,True,0,12,,,,,nan,nan
+generated_c,44,robustness,fs(end) = Inf (propagation must match MATLAB),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,154.10178295182584,154.10178295182584
+generated_c,45,robustness,x(1) = NaN (propagation must match MATLAB),pass,MATCH,True,0,12,,,,,nan,nan
+generated_c,46,robustness,x(end) = Inf (propagation must match MATLAB),pass,MATCH,True,0,12,,,,,nan,nan
+generated_c,47,real_signal,"real window: TEST_01.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,500.86235656450134,500.86235656450134
+generated_c,48,real_signal,"real window: TEST_01.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,471.0680603124149,471.0680603124149
+generated_c,49,real_signal,"real window: TEST_01.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,198.9356766286292,198.9356766286292
+generated_c,50,real_signal,"real window: TEST_01.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,693.9669861204246,693.9669861204246
+generated_c,51,real_signal,"real window: TEST_01.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,420858.1980613261,420858.1980613261
+generated_c,52,real_signal,"real window: TEST_01.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,316968.02864194446,316968.02864194446
+generated_c,53,real_signal,"real window: TEST_01.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,543.520380841033,543.520380841033
+generated_c,54,real_signal,"real window: TEST_01.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,268.3830343199989,268.3830343199989
+generated_c,55,real_signal,"real window: TEST_01.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1069.2567222719217,1069.2567222719217
+generated_c,56,real_signal,"real window: TEST_01.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,217.04529215003566,217.04529215003566
+generated_c,57,real_signal,"real window: TEST_01.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,410503.2566123531,410503.2566123531
+generated_c,58,real_signal,"real window: TEST_01.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6229.781989866999,6229.781989866999
+generated_c,59,real_signal,"real window: TEST_01.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,394.3584991388776,394.3584991388776
+generated_c,60,real_signal,"real window: TEST_01.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,463.326786903728,463.326786903728
+generated_c,61,real_signal,"real window: TEST_01.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,220.59239276205096,220.59239276205096
+generated_c,62,real_signal,"real window: TEST_01.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,413.65689572471206,413.65689572471206
+generated_c,63,real_signal,"real window: TEST_01.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,126849.5570784759,126849.5570784759
+generated_c,64,real_signal,"real window: TEST_01.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5107.592693502758,5107.592693502758
+generated_c,65,real_signal,"real window: TEST_01.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,410.77482218895983,410.77482218895983
+generated_c,66,real_signal,"real window: TEST_01.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,344.5080894586521,344.5080894586521
+generated_c,67,real_signal,"real window: TEST_01.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1050.4605199251732,1050.4605199251732
+generated_c,68,real_signal,"real window: TEST_01.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,226.54076390314322,226.54076390314322
+generated_c,69,real_signal,"real window: TEST_01.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,386.38955507392114,386.38955507392114
+generated_c,70,real_signal,"real window: TEST_01.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,48.94267092979087,48.94267092979087
+generated_c,71,real_signal,"real window: TEST_01.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,176.83905481311595,176.83905481311595
+generated_c,72,real_signal,"real window: TEST_01.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,362.663561737566,362.663561737566
+generated_c,73,real_signal,"real window: TEST_01.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,83872.38699061911,83872.38699061911
+generated_c,74,real_signal,"real window: TEST_01.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20436.584418609953,20436.584418609953
+generated_c,75,real_signal,"real window: TEST_01.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,326.1441845988934,326.1441845988934
+generated_c,76,real_signal,"real window: TEST_01.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,453.01957046682054,453.01957046682054
+generated_c,77,real_signal,"real window: TEST_01.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,73.81173897552938,73.81173897552938
+generated_c,78,real_signal,"real window: TEST_01.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,801.6706613709925,801.6706613709925
+generated_c,79,real_signal,"real window: TEST_01.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,84108.4809517104,84108.4809517104
+generated_c,80,real_signal,"real window: TEST_01.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,26012.23244840722,26012.23244840722
+generated_c,81,real_signal,"real window: TEST_01.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,602.3476462831177,602.3476462831177
+generated_c,82,real_signal,"real window: TEST_01.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,276.02491459707403,276.02491459707403
+generated_c,83,real_signal,"real window: TEST_01.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,124.24265374004044,124.24265374004044
+generated_c,84,real_signal,"real window: TEST_01.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,863.4099087735837,863.4099087735837
+generated_c,85,real_signal,"real window: TEST_01.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,54635.96195327204,54635.96195327204
+generated_c,86,real_signal,"real window: TEST_01.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,294351.6001610549,294351.6001610549
+generated_c,87,real_signal,"real window: TEST_01.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,541.8646263222421,541.8646263222421
+generated_c,88,real_signal,"real window: TEST_01.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,140.63739486415798,140.63739486415798
+generated_c,89,real_signal,"real window: TEST_01.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,140.9457955874629,140.9457955874629
+generated_c,90,real_signal,"real window: TEST_01.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,362.31487141496126,362.31487141496126
+generated_c,91,real_signal,"real window: TEST_01.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,342.6811823286452,342.6811823286452
+generated_c,92,real_signal,"real window: TEST_01.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,679.3972594289694,679.3972594289694
+generated_c,93,real_signal,"real window: TEST_01.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,525.57028445871,525.57028445871
+generated_c,94,real_signal,"real window: TEST_01.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,559.7724122247552,559.7724122247552
+generated_c,95,real_signal,"real window: TEST_01.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,39075.814102123506,39075.814102123506
+generated_c,96,real_signal,"real window: TEST_01.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,13040.691896977993,13040.691896977993
+generated_c,97,real_signal,"real window: TEST_01.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,400.83778091120246,400.83778091120246
+generated_c,98,real_signal,"real window: TEST_01.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,289.5928837087492,289.5928837087492
+generated_c,99,real_signal,"real window: TEST_01.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,708.4479030588105,708.4479030588105
+generated_c,100,real_signal,"real window: TEST_01.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,755.3303266513777,755.3303266513777
+generated_c,101,real_signal,"real window: TEST_01.m samples 34426-34527, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1003.6466910307915,1003.6466910307915
+generated_c,102,real_signal,"real window: TEST_01.m samples 34426-34527, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6631.252552818748,6631.252552818748
+generated_c,103,real_signal,"real window: TEST_01.m samples 35701-35802, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,474.13574268831235,474.13574268831235
+generated_c,104,real_signal,"real window: TEST_01.m samples 35701-35802, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,554.7470207101671,554.7470207101671
+generated_c,105,real_signal,"real window: TEST_01.m samples 36976-37077, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,511.9194844498678,511.9194844498678
+generated_c,106,real_signal,"real window: TEST_01.m samples 36976-37077, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,476.8871942000867,476.8871942000867
+generated_c,107,real_signal,"real window: TEST_01.m samples 38251-38352, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8479.093262222093,8479.093262222093
+generated_c,108,real_signal,"real window: TEST_01.m samples 38251-38352, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,19130.96294872089,19130.96294872089
+generated_c,109,real_signal,"real window: TEST_01.m samples 39526-39627, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,649.2456994002558,649.2456994002558
+generated_c,110,real_signal,"real window: TEST_01.m samples 39526-39627, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,608.3381526304428,608.3381526304428
+generated_c,111,real_signal,"real window: TEST_01.m samples 40801-40902, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,125.30241804228339,125.30241804228339
+generated_c,112,real_signal,"real window: TEST_01.m samples 40801-40902, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,270.0776567789773,270.0776567789773
+generated_c,113,real_signal,"real window: TEST_01.m samples 42076-42177, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,497.6201435402027,497.6201435402027
+generated_c,114,real_signal,"real window: TEST_01.m samples 42076-42177, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,416.8660385961126,416.8660385961126
+generated_c,115,real_signal,"real window: TEST_01.m samples 43351-43452, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,812.3470040937849,812.3470040937849
+generated_c,116,real_signal,"real window: TEST_01.m samples 43351-43452, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,615.927901487194,615.927901487194
+generated_c,117,real_signal,"real window: TEST_02.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1608.7346367599084,1608.7346367599084
+generated_c,118,real_signal,"real window: TEST_02.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,925.5519730905993,925.5519730905993
+generated_c,119,real_signal,"real window: TEST_02.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,521.3761235557731,521.3761235557731
+generated_c,120,real_signal,"real window: TEST_02.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,566.1260886712537,566.1260886712537
+generated_c,121,real_signal,"real window: TEST_02.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,31501.71745151797,31501.71745151797
+generated_c,122,real_signal,"real window: TEST_02.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,24012.528675294834,24012.528675294834
+generated_c,123,real_signal,"real window: TEST_02.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1891.1169088816052,1891.1169088816052
+generated_c,124,real_signal,"real window: TEST_02.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,520.9504341561878,520.9504341561878
+generated_c,125,real_signal,"real window: TEST_02.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,780.2182004824886,780.2182004824886
+generated_c,126,real_signal,"real window: TEST_02.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3467.9570743564886,3467.9570743564886
+generated_c,127,real_signal,"real window: TEST_02.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,410302.6386786347,410302.6386786347
+generated_c,128,real_signal,"real window: TEST_02.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6137.978234071496,6137.978234071496
+generated_c,129,real_signal,"real window: TEST_02.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2205.3241545596516,2205.3241545596516
+generated_c,130,real_signal,"real window: TEST_02.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1131.7960290981887,1131.7960290981887
+generated_c,131,real_signal,"real window: TEST_02.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,815.7137479186615,815.7137479186615
+generated_c,132,real_signal,"real window: TEST_02.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,27.004281194435258,27.004281194435258
+generated_c,133,real_signal,"real window: TEST_02.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,70724.45501469071,70724.45501469071
+generated_c,134,real_signal,"real window: TEST_02.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,39192.92868595211,39192.92868595211
+generated_c,135,real_signal,"real window: TEST_02.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,507.33267859682275,507.33267859682275
+generated_c,136,real_signal,"real window: TEST_02.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,501.0674894587013,501.0674894587013
+generated_c,137,real_signal,"real window: TEST_02.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1182.190528906281,1182.190528906281
+generated_c,138,real_signal,"real window: TEST_02.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,545.1918827944106,545.1918827944106
+generated_c,139,real_signal,"real window: TEST_02.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2583.8758048498244,2583.8758048498244
+generated_c,140,real_signal,"real window: TEST_02.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,522.3223060252312,522.3223060252312
+generated_c,141,real_signal,"real window: TEST_02.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1221.1846595482018,1221.1846595482018
+generated_c,142,real_signal,"real window: TEST_02.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,411.956955127642,411.956955127642
+generated_c,143,real_signal,"real window: TEST_02.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,39895.62891724126,39895.62891724126
+generated_c,144,real_signal,"real window: TEST_02.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,288490.0345306358,288490.0345306358
+generated_c,145,real_signal,"real window: TEST_02.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,281.75155859969897,281.75155859969897
+generated_c,146,real_signal,"real window: TEST_02.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,310.78598769201164,310.78598769201164
+generated_c,147,real_signal,"real window: TEST_02.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,302.93595437573015,302.93595437573015
+generated_c,148,real_signal,"real window: TEST_02.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,244.98588579313656,244.98588579313656
+generated_c,149,real_signal,"real window: TEST_02.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,397428.96393831447,397428.96393831447
+generated_c,150,real_signal,"real window: TEST_02.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,14020.955371933398,14020.955371933398
+generated_c,151,real_signal,"real window: TEST_02.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,887.7239243550149,887.7239243550149
+generated_c,152,real_signal,"real window: TEST_02.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,406.2259031920885,406.2259031920885
+generated_c,153,real_signal,"real window: TEST_02.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,182.16047691550304,182.16047691550304
+generated_c,154,real_signal,"real window: TEST_02.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,843.0707985510401,843.0707985510401
+generated_c,155,real_signal,"real window: TEST_02.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,127450.14096772553,127450.14096772553
+generated_c,156,real_signal,"real window: TEST_02.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30640.60151036068,30640.60151036068
+generated_c,157,real_signal,"real window: TEST_02.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2083.6771295470944,2083.6771295470944
+generated_c,158,real_signal,"real window: TEST_02.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,475.3477771037426,475.3477771037426
+generated_c,159,real_signal,"real window: TEST_02.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,529.3525286960213,529.3525286960213
+generated_c,160,real_signal,"real window: TEST_02.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,797.0487741677567,797.0487741677567
+generated_c,161,real_signal,"real window: TEST_02.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1457.542823476804,1457.542823476804
+generated_c,162,real_signal,"real window: TEST_02.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,529.0826630029952,529.0826630029952
+generated_c,163,real_signal,"real window: TEST_02.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,476.45653647338196,476.45653647338196
+generated_c,164,real_signal,"real window: TEST_02.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,540.2312570682267,540.2312570682267
+generated_c,165,real_signal,"real window: TEST_02.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,420671.016089751,420671.016089751
+generated_c,166,real_signal,"real window: TEST_02.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,312257.6579404639,312257.6579404639
+generated_c,167,real_signal,"real window: TEST_02.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,388.63640337362654,388.63640337362654
+generated_c,168,real_signal,"real window: TEST_02.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,159.28212553280744,159.28212553280744
+generated_c,169,real_signal,"real window: TEST_02.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,539.759316260037,539.759316260037
+generated_c,170,real_signal,"real window: TEST_02.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,544.3883440925072,544.3883440925072
+generated_c,171,real_signal,"real window: TEST_X1.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,639.642887390926,639.642887390926
+generated_c,172,real_signal,"real window: TEST_X1.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,672.5309220331053,672.5309220331053
+generated_c,173,real_signal,"real window: TEST_X1.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,982.1821539339334,982.1821539339334
+generated_c,174,real_signal,"real window: TEST_X1.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,524.9212097560214,524.9212097560214
+generated_c,175,real_signal,"real window: TEST_X1.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,29909.66117988943,29909.66117988943
+generated_c,176,real_signal,"real window: TEST_X1.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,24843.446213754545,24843.446213754545
+generated_c,177,real_signal,"real window: TEST_X1.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,521.6574210124506,521.6574210124506
+generated_c,178,real_signal,"real window: TEST_X1.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,281.46539140923517,281.46539140923517
+generated_c,179,real_signal,"real window: TEST_X1.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,696.0457062861974,696.0457062861974
+generated_c,180,real_signal,"real window: TEST_X1.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,393.33043590549914,393.33043590549914
+generated_c,181,real_signal,"real window: TEST_X1.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,404732.4545308777,404732.4545308777
+generated_c,182,real_signal,"real window: TEST_X1.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,301809.5759295774,301809.5759295774
+generated_c,183,real_signal,"real window: TEST_X1.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,175.96801716046477,175.96801716046477
+generated_c,184,real_signal,"real window: TEST_X1.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,150.19554203884869,150.19554203884869
+generated_c,185,real_signal,"real window: TEST_X1.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,853.2996229787669,853.2996229787669
+generated_c,186,real_signal,"real window: TEST_X1.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1028.472655239566,1028.472655239566
+generated_c,187,real_signal,"real window: TEST_X1.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,119629.0510636313,119629.0510636313
+generated_c,188,real_signal,"real window: TEST_X1.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55605.53677002078,55605.53677002078
+generated_c,189,real_signal,"real window: TEST_X1.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,487.6845688820304,487.6845688820304
+generated_c,190,real_signal,"real window: TEST_X1.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,306.5464501766656,306.5464501766656
+generated_c,191,real_signal,"real window: TEST_X1.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,128.89949743889903,128.89949743889903
+generated_c,192,real_signal,"real window: TEST_X1.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,763.6586455833515,763.6586455833515
+generated_c,193,real_signal,"real window: TEST_X1.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,213.52603920921396,213.52603920921396
+generated_c,194,real_signal,"real window: TEST_X1.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,315.91643430721587,315.91643430721587
+generated_c,195,real_signal,"real window: TEST_X1.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,828.9782439188258,828.9782439188258
+generated_c,196,real_signal,"real window: TEST_X1.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,119.29025319078636,119.29025319078636
+generated_c,197,real_signal,"real window: TEST_X1.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,25188.64021363443,25188.64021363443
+generated_c,198,real_signal,"real window: TEST_X1.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30170.738688428515,30170.738688428515
+generated_c,199,real_signal,"real window: TEST_X1.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,728.5904664822071,728.5904664822071
+generated_c,200,real_signal,"real window: TEST_X1.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,423.71001050018725,423.71001050018725
+generated_c,201,real_signal,"real window: TEST_X1.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,693.9708602575176,693.9708602575176
+generated_c,202,real_signal,"real window: TEST_X1.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,82.12512701073584,82.12512701073584
+generated_c,203,real_signal,"real window: TEST_X1.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,90760.49364746301,90760.49364746301
+generated_c,204,real_signal,"real window: TEST_X1.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,12122.93028638019,12122.93028638019
+generated_c,205,real_signal,"real window: TEST_X1.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,540.0257721229431,540.0257721229431
+generated_c,206,real_signal,"real window: TEST_X1.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,325.0011194445565,325.0011194445565
+generated_c,207,real_signal,"real window: TEST_X1.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,380.8036558602409,380.8036558602409
+generated_c,208,real_signal,"real window: TEST_X1.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,634.7259462988021,634.7259462988021
+generated_c,209,real_signal,"real window: TEST_X1.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,54725.038585322065,54725.038585322065
+generated_c,210,real_signal,"real window: TEST_X1.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,294666.6428673765,294666.6428673765
+generated_c,211,real_signal,"real window: TEST_X1.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,221.15660771734463,221.15660771734463
+generated_c,212,real_signal,"real window: TEST_X1.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,537.973175352005,537.973175352005
+generated_c,213,real_signal,"real window: TEST_X1.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,323.9802369711239,323.9802369711239
+generated_c,214,real_signal,"real window: TEST_X1.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,326.4715729297769,326.4715729297769
+generated_c,215,real_signal,"real window: TEST_X1.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,845.3860598984373,845.3860598984373
+generated_c,216,real_signal,"real window: TEST_X1.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,540.7176898756852,540.7176898756852
+generated_c,217,real_signal,"real window: TEST_X1.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,256.79247562688994,256.79247562688994
+generated_c,218,real_signal,"real window: TEST_X1.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,912.1531976110078,912.1531976110078
+generated_c,219,real_signal,"real window: TEST_X1.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1376.7352561989615,1376.7352561989615
+generated_c,220,real_signal,"real window: TEST_X1.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7266.726548120743,7266.726548120743
+generated_c,221,real_signal,"real window: TEST_X1.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,634.4891861367547,634.4891861367547
+generated_c,222,real_signal,"real window: TEST_X1.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,452.24045096561923,452.24045096561923
+generated_c,223,real_signal,"real window: TEST_X1.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,147.25565851226858,147.25565851226858
+generated_c,224,real_signal,"real window: TEST_X1.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,159.84553307911483,159.84553307911483
+generated_c,225,real_signal,"real window: TEST_X2.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1566.6766712369856,1566.6766712369856
+generated_c,226,real_signal,"real window: TEST_X2.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2050.870533375487,2050.870533375487
+generated_c,227,real_signal,"real window: TEST_X2.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3127.299102264955,3127.299102264955
+generated_c,228,real_signal,"real window: TEST_X2.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2354.9143873757403,2354.9143873757403
+generated_c,229,real_signal,"real window: TEST_X2.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,29851.97881377926,29851.97881377926
+generated_c,230,real_signal,"real window: TEST_X2.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,27789.22684238768,27789.22684238768
+generated_c,231,real_signal,"real window: TEST_X2.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,9687.6221430636,9687.6221430636
+generated_c,232,real_signal,"real window: TEST_X2.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5972.395953670178,5972.395953670178
+generated_c,233,real_signal,"real window: TEST_X2.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,12902.271725466573,12902.271725466573
+generated_c,234,real_signal,"real window: TEST_X2.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7372.197521174556,7372.197521174556
+generated_c,235,real_signal,"real window: TEST_X2.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,409345.2493646606,409345.2493646606
+generated_c,236,real_signal,"real window: TEST_X2.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,26714.15650409275,26714.15650409275
+generated_c,237,real_signal,"real window: TEST_X2.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8677.565739909624,8677.565739909624
+generated_c,238,real_signal,"real window: TEST_X2.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5448.314338484245,5448.314338484245
+generated_c,239,real_signal,"real window: TEST_X2.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,14343.796843311238,14343.796843311238
+generated_c,240,real_signal,"real window: TEST_X2.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4214.433331964821,4214.433331964821
+generated_c,241,real_signal,"real window: TEST_X2.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,140878.25610589923,140878.25610589923
+generated_c,242,real_signal,"real window: TEST_X2.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,9156.170830089697,9156.170830089697
+generated_c,243,real_signal,"real window: TEST_X2.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3486.41941793409,3486.41941793409
+generated_c,244,real_signal,"real window: TEST_X2.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3446.211838698371,3446.211838698371
+generated_c,245,real_signal,"real window: TEST_X2.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7063.485241631879,7063.485241631879
+generated_c,246,real_signal,"real window: TEST_X2.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5383.730858487888,5383.730858487888
+generated_c,247,real_signal,"real window: TEST_X2.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3910.205647700264,3910.205647700264
+generated_c,248,real_signal,"real window: TEST_X2.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5926.379436726392,5926.379436726392
+generated_c,249,real_signal,"real window: TEST_X2.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4779.844455943481,4779.844455943481
+generated_c,250,real_signal,"real window: TEST_X2.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3589.57485490043,3589.57485490043
+generated_c,251,real_signal,"real window: TEST_X2.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,88494.21356094354,88494.21356094354
+generated_c,252,real_signal,"real window: TEST_X2.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,34253.41905884157,34253.41905884157
+generated_c,253,real_signal,"real window: TEST_X2.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,25214.023501667543,25214.023501667543
+generated_c,254,real_signal,"real window: TEST_X2.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,11900.7159202528,11900.7159202528
+generated_c,255,real_signal,"real window: TEST_X2.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1959.38212413777,1959.38212413777
+generated_c,256,real_signal,"real window: TEST_X2.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1030.5127046292919,1030.5127046292919
+generated_c,257,real_signal,"real window: TEST_X2.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,404749.90615584276,404749.90615584276
+generated_c,258,real_signal,"real window: TEST_X2.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,313665.73625021224,313665.73625021224
+generated_c,259,real_signal,"real window: TEST_X2.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7808.512580154702,7808.512580154702
+generated_c,260,real_signal,"real window: TEST_X2.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4425.486854025355,4425.486854025355
+generated_c,261,real_signal,"real window: TEST_X2.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,18333.74532359241,18333.74532359241
+generated_c,262,real_signal,"real window: TEST_X2.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7725.925754670434,7725.925754670434
+generated_c,263,real_signal,"real window: TEST_X2.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,53938.19949231672,53938.19949231672
+generated_c,264,real_signal,"real window: TEST_X2.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,293143.22083380795,293143.22083380795
+generated_c,265,real_signal,"real window: TEST_X2.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4866.97464589936,4866.97464589936
+generated_c,266,real_signal,"real window: TEST_X2.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5917.047091234981,5917.047091234981
+generated_c,267,real_signal,"real window: TEST_X2.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,10155.344245734103,10155.344245734103
+generated_c,268,real_signal,"real window: TEST_X2.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2975.2234214719883,2975.2234214719883
+generated_c,269,real_signal,"real window: TEST_X2.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2572.973470831889,2572.973470831889
+generated_c,270,real_signal,"real window: TEST_X2.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2781.579906770135,2781.579906770135
+generated_c,271,real_signal,"real window: TEST_X2.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3620.116329014272,3620.116329014272
+generated_c,272,real_signal,"real window: TEST_X2.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,591.0842596528772,591.0842596528772
+generated_c,273,real_signal,"real window: TEST_X2.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,112282.47489569343,112282.47489569343
+generated_c,274,real_signal,"real window: TEST_X2.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,301116.4856624689,301116.4856624689
+generated_c,275,real_signal,"real window: TEST_X2.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3940.1833288023354,3940.1833288023354
+generated_c,276,real_signal,"real window: TEST_X2.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3683.5813431326364,3683.5813431326364
+generated_c,277,real_signal,"real window: TEST_X2.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4231.765514309608,4231.765514309608
+generated_c,278,real_signal,"real window: TEST_X2.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1560.5367184235488,1560.5367184235488
+generated_c,279,real_signal,"real window: TEST_X3.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2265.515099305946,2265.515099305946
+generated_c,280,real_signal,"real window: TEST_X3.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,595.6437351325151,595.6437351325151
+generated_c,281,real_signal,"real window: TEST_X3.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,771.9560278471973,771.9560278471973
+generated_c,282,real_signal,"real window: TEST_X3.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,982.7690822734445,982.7690822734445
+generated_c,283,real_signal,"real window: TEST_X3.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,34627.33200148336,34627.33200148336
+generated_c,284,real_signal,"real window: TEST_X3.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,22958.076335125294,22958.076335125294
+generated_c,285,real_signal,"real window: TEST_X3.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2128.5338712982825,2128.5338712982825
+generated_c,286,real_signal,"real window: TEST_X3.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,736.673418103732,736.673418103732
+generated_c,287,real_signal,"real window: TEST_X3.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1899.6921625743237,1899.6921625743237
+generated_c,288,real_signal,"real window: TEST_X3.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5917.867501685311,5917.867501685311
+generated_c,289,real_signal,"real window: TEST_X3.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,403449.2896985659,403449.2896985659
+generated_c,290,real_signal,"real window: TEST_X3.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,302582.6257756291,302582.6257756291
+generated_c,291,real_signal,"real window: TEST_X3.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4260.182171320641,4260.182171320641
+generated_c,292,real_signal,"real window: TEST_X3.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1064.7914152643682,1064.7914152643682
+generated_c,293,real_signal,"real window: TEST_X3.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1183.8253480181972,1183.8253480181972
+generated_c,294,real_signal,"real window: TEST_X3.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,123.28170587691093,123.28170587691093
+generated_c,295,real_signal,"real window: TEST_X3.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,119384.70302213964,119384.70302213964
+generated_c,296,real_signal,"real window: TEST_X3.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55898.88843864653,55898.88843864653
+generated_c,297,real_signal,"real window: TEST_X3.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,17.761006310764195,17.761006310764195
+generated_c,298,real_signal,"real window: TEST_X3.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,622.5176296078563,622.5176296078563
+generated_c,299,real_signal,"real window: TEST_X3.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2438.118560091072,2438.118560091072
+generated_c,300,real_signal,"real window: TEST_X3.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,889.5134502185136,889.5134502185136
+generated_c,301,real_signal,"real window: TEST_X3.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4461.4035290963775,4461.4035290963775
+generated_c,302,real_signal,"real window: TEST_X3.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1206.5530255894535,1206.5530255894535
+generated_c,303,real_signal,"real window: TEST_X3.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1817.950555054985,1817.950555054985
+generated_c,304,real_signal,"real window: TEST_X3.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2013.1772333024337,2013.1772333024337
+generated_c,305,real_signal,"real window: TEST_X3.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,401357.5764064954,401357.5764064954
+generated_c,306,real_signal,"real window: TEST_X3.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,17842.654556559864,17842.654556559864
+generated_c,307,real_signal,"real window: TEST_X3.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,131.2962575849775,131.2962575849775
+generated_c,308,real_signal,"real window: TEST_X3.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,369.2956458398582,369.2956458398582
+generated_c,309,real_signal,"real window: TEST_X3.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,954.5315031806456,954.5315031806456
+generated_c,310,real_signal,"real window: TEST_X3.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1151.5426622990528,1151.5426622990528
+generated_c,311,real_signal,"real window: TEST_X3.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,28978.412768830105,28978.412768830105
+generated_c,312,real_signal,"real window: TEST_X3.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,21181.473601198864,21181.473601198864
+generated_c,313,real_signal,"real window: TEST_X3.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2555.224145613902,2555.224145613902
+generated_c,314,real_signal,"real window: TEST_X3.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,296.66897664277445,296.66897664277445
+generated_c,315,real_signal,"real window: TEST_X3.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,95.2654462559005,95.2654462559005
+generated_c,316,real_signal,"real window: TEST_X3.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,323.72367117190856,323.72367117190856
+generated_c,317,real_signal,"real window: TEST_X3.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,137170.77597599308,137170.77597599308
+generated_c,318,real_signal,"real window: TEST_X3.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,21915.111633682747,21915.111633682747
+generated_c,319,real_signal,"real window: TEST_X3.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3524.3521508472813,3524.3521508472813
+generated_c,320,real_signal,"real window: TEST_X3.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,192.33862150724147,192.33862150724147
+generated_c,321,real_signal,"real window: TEST_X3.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1287.4078440092665,1287.4078440092665
+generated_c,322,real_signal,"real window: TEST_X3.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1070.6962731980755,1070.6962731980755
+generated_c,323,real_signal,"real window: TEST_X3.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2406.4358063798913,2406.4358063798913
+generated_c,324,real_signal,"real window: TEST_X3.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,431.10872517945296,431.10872517945296
+generated_c,325,real_signal,"real window: TEST_X3.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1258.3422159089016,1258.3422159089016
+generated_c,326,real_signal,"real window: TEST_X3.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,150.5251804501762,150.5251804501762
+generated_c,327,real_signal,"real window: TEST_X3.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,408338.1704361135,408338.1704361135
+generated_c,328,real_signal,"real window: TEST_X3.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,12066.483871694858,12066.483871694858
+generated_c,329,real_signal,"real window: TEST_X3.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1592.1635975243646,1592.1635975243646
+generated_c,330,real_signal,"real window: TEST_X3.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,238.33747871851688,238.33747871851688
+generated_c,331,real_signal,"real window: TEST_X3.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,98.17422423202514,98.17422423202514
+generated_c,332,real_signal,"real window: TEST_X3.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1761.4193146945793,1761.4193146945793
+generated_c,333,real_signal,"real window: TEST_X4.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7026.248366355585,7026.248366355585
+generated_c,334,real_signal,"real window: TEST_X4.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3965.4417570653973,3965.4417570653973
+generated_c,335,real_signal,"real window: TEST_X4.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2718.19482426676,2718.19482426676
+generated_c,336,real_signal,"real window: TEST_X4.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1273.6892253134413,1273.6892253134413
+generated_c,337,real_signal,"real window: TEST_X4.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,45054.10805360704,45054.10805360704
+generated_c,338,real_signal,"real window: TEST_X4.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,18328.56229973658,18328.56229973658
+generated_c,339,real_signal,"real window: TEST_X4.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8602.640235504141,8602.640235504141
+generated_c,340,real_signal,"real window: TEST_X4.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2475.1756158737458,2475.1756158737458
+generated_c,341,real_signal,"real window: TEST_X4.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4153.669790585768,4153.669790585768
+generated_c,342,real_signal,"real window: TEST_X4.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,18231.290193214027,18231.290193214027
+generated_c,343,real_signal,"real window: TEST_X4.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55162.07995072326,55162.07995072326
+generated_c,344,real_signal,"real window: TEST_X4.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,297806.13836754404,297806.13836754404
+generated_c,345,real_signal,"real window: TEST_X4.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,14236.681227956506,14236.681227956506
+generated_c,346,real_signal,"real window: TEST_X4.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2723.2774747121375,2723.2774747121375
+generated_c,347,real_signal,"real window: TEST_X4.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2180.049645304601,2180.049645304601
+generated_c,348,real_signal,"real window: TEST_X4.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1354.1074912884671,1354.1074912884671
+generated_c,349,real_signal,"real window: TEST_X4.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,124087.25465111135,124087.25465111135
+generated_c,350,real_signal,"real window: TEST_X4.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5950.812931791352,5950.812931791352
+generated_c,351,real_signal,"real window: TEST_X4.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,340.43572754320064,340.43572754320064
+generated_c,352,real_signal,"real window: TEST_X4.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,647.6881131607091,647.6881131607091
+generated_c,353,real_signal,"real window: TEST_X4.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7680.202271736112,7680.202271736112
+generated_c,354,real_signal,"real window: TEST_X4.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1088.6911708591088,1088.6911708591088
+generated_c,355,real_signal,"real window: TEST_X4.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,13181.047647584875,13181.047647584875
+generated_c,356,real_signal,"real window: TEST_X4.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4724.509138948523,4724.509138948523
+generated_c,357,real_signal,"real window: TEST_X4.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6921.987395611434,6921.987395611434
+generated_c,358,real_signal,"real window: TEST_X4.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3640.5042515311097,3640.5042515311097
+generated_c,359,real_signal,"real window: TEST_X4.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,23641.65990981634,23641.65990981634
+generated_c,360,real_signal,"real window: TEST_X4.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20358.859025378762,20358.859025378762
+generated_c,361,real_signal,"real window: TEST_X4.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,669.9150652435208,669.9150652435208
+generated_c,362,real_signal,"real window: TEST_X4.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,366.66921741529325,366.66921741529325
+generated_c,363,real_signal,"real window: TEST_X4.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3312.8076520986174,3312.8076520986174
+generated_c,364,real_signal,"real window: TEST_X4.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2606.073640290196,2606.073640290196
+generated_c,365,real_signal,"real window: TEST_X4.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,29075.687289216556,29075.687289216556
+generated_c,366,real_signal,"real window: TEST_X4.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20494.982528176828,20494.982528176828
+generated_c,367,real_signal,"real window: TEST_X4.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4686.7695905702585,4686.7695905702585
+generated_c,368,real_signal,"real window: TEST_X4.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,739.8863657747077,739.8863657747077
+generated_c,369,real_signal,"real window: TEST_X4.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,541.6789036607447,541.6789036607447
+generated_c,370,real_signal,"real window: TEST_X4.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,374.50446851337034,374.50446851337034
+generated_c,371,real_signal,"real window: TEST_X4.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,126801.8175122449,126801.8175122449
+generated_c,372,real_signal,"real window: TEST_X4.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30384.84693876476,30384.84693876476
+generated_c,373,real_signal,"real window: TEST_X4.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,9075.237569730707,9075.237569730707
+generated_c,374,real_signal,"real window: TEST_X4.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1605.0681076719159,1605.0681076719159
+generated_c,375,real_signal,"real window: TEST_X4.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2034.409404808246,2034.409404808246
+generated_c,376,real_signal,"real window: TEST_X4.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2592.863218979839,2592.863218979839
+generated_c,377,real_signal,"real window: TEST_X4.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8517.016959091216,8517.016959091216
+generated_c,378,real_signal,"real window: TEST_X4.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2439.3206222282543,2439.3206222282543
+generated_c,379,real_signal,"real window: TEST_X4.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1086.6484491244917,1086.6484491244917
+generated_c,380,real_signal,"real window: TEST_X4.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,198.59904536247208,198.59904536247208
+generated_c,381,real_signal,"real window: TEST_X4.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,406483.6373110329,406483.6373110329
+generated_c,382,real_signal,"real window: TEST_X4.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,11169.30788999241,11169.30788999241
+generated_c,383,real_signal,"real window: TEST_X4.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1913.6791861862262,1913.6791861862262
+generated_c,384,real_signal,"real window: TEST_X4.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1708.6346354161076,1708.6346354161076
+generated_c,385,real_signal,"real window: TEST_X4.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2132.0802537850323,2132.0802537850323
+generated_c,386,real_signal,"real window: TEST_X4.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3112.7309170779695,3112.7309170779695
+optimized_c,1,nominal,random values inside the valid range (draw 1),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55.370424462774665,55.370424462774665
+optimized_c,2,nominal,random values inside the valid range (draw 2),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,80.63264920839707,80.63264920839707
+optimized_c,3,nominal,random values inside the valid range (draw 3),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,68.13395350279373,68.13395350279373
+optimized_c,4,nominal,random values inside the valid range (draw 4),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,67.84759470092116,67.84759470092116
+optimized_c,5,nominal,random values inside the valid range (draw 5),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,33.028852835120134,33.028852835120134
+optimized_c,6,nominal,random values inside the valid range (draw 6),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,16.75086819663113,16.75086819663113
+optimized_c,7,boundary_min,frecuencias = -1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,53.22071894686265,53.22071894686265
+optimized_c,8,boundary_max,frecuencias = 1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,54.5550977190114,54.5550977190114
+optimized_c,9,zero,frecuencias all zeros,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,26.1166169893288,26.1166169893288
+optimized_c,10,negative,frecuencias negative values,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,28.372986465926896,28.372986465926896
+optimized_c,11,large,frecuencias large magnitude,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,49.576054520658396,49.576054520658396
+optimized_c,12,tiny,frecuencias very small magnitude (1e-12),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,75.00893009951126,75.00893009951126
+optimized_c,13,large,frecuencias = 1e150 (overflow check),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,47.312148700233436,47.312148700233436
+optimized_c,14,tiny,frecuencias subnormal (5e-324),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,73.22203568129194,73.22203568129194
+optimized_c,15,pattern_impulse,frecuencias unit impulse,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,68.18100280167808,68.18100280167808
+optimized_c,16,pattern_step,frecuencias unit step,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,131.85008469408092,131.85008469408092
+optimized_c,17,pattern_alternating,frecuencias alternating between its limits,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,46.18832455487578,46.18832455487578
+optimized_c,18,pattern_ramp,frecuencias ramp from minimum to maximum,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,45.87151379605368,45.87151379605368
+optimized_c,19,boundary_min,fs = -1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,70.16314015856348,70.16314015856348
+optimized_c,20,boundary_max,fs = 1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4.860036353451828,4.860036353451828
+optimized_c,21,zero,fs all zeros,pass,MATCH,True,0,12,,,,,nan,nan
+optimized_c,22,negative,fs negative values,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,53.27248987247729,53.27248987247729
+optimized_c,23,large,fs large magnitude,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,45.67615558141704,45.67615558141704
+optimized_c,24,tiny,fs very small magnitude (1e-12),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,57.84960455568089,57.84960455568089
+optimized_c,25,large,fs = 1e150 (overflow check),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20.0142555437777,20.0142555437777
+optimized_c,26,tiny,fs subnormal (5e-324),pass,MATCH,True,0,12,,,,,nan,nan
+optimized_c,27,boundary_min,x = -1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5.068412697673068e-07,5.068412697673068e-07
+optimized_c,28,boundary_max,x = 1e6 (no declared range),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.7117678169878054e-08,1.7117678169878054e-08
+optimized_c,29,zero,x all zeros,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,0.0,0.0
+optimized_c,30,negative,x negative values,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30.227276107820003,30.227276107820003
+optimized_c,31,large,x large magnitude,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8.526759561485553e-09,8.526759561485553e-09
+optimized_c,32,tiny,x very small magnitude (1e-12),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6.531810948978989e-26,6.531810948978989e-26
+optimized_c,33,large,x = 1e150 (overflow check),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.8301320562636168e+136,1.8301320562636168e+136
+optimized_c,34,tiny,x subnormal (5e-324),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,0.0,0.0
+optimized_c,35,pattern_impulse,x unit impulse,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.0000000000000022,1.0000000000000022
+optimized_c,36,pattern_step,x unit step,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1.5897595899446135e-14,1.5897595899446135e-14
+optimized_c,37,pattern_alternating,x alternating between its limits,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3.8835607330193106e-13,3.8835607330193106e-13
+optimized_c,38,pattern_ramp,x ramp from minimum to maximum,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,11.661332169770663,11.661332169770663
+optimized_c,39,hazard,division hazard at line 10: fs = zero,pass,MATCH,True,0,12,,,,,nan,nan
+optimized_c,40,hazard,division hazard at line 10: fs = minus one,pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,44.001994285198506,44.001994285198506
+optimized_c,41,robustness,frecuencias(1) = NaN (propagation must match MATLAB),pass,MATCH,True,11,1,0.0,0.0,0.0,0.0,nan,nan
+optimized_c,42,robustness,frecuencias(end) = Inf (propagation must match MATLAB),pass,MATCH,True,11,1,0.0,0.0,0.0,0.0,52.3979121129645,52.3979121129645
+optimized_c,43,robustness,fs(1) = NaN (propagation must match MATLAB),pass,MATCH,True,0,12,,,,,nan,nan
+optimized_c,44,robustness,fs(end) = Inf (propagation must match MATLAB),pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,154.10178295182584,154.10178295182584
+optimized_c,45,robustness,x(1) = NaN (propagation must match MATLAB),pass,MATCH,True,0,12,,,,,nan,nan
+optimized_c,46,robustness,x(end) = Inf (propagation must match MATLAB),pass,MATCH,True,0,12,,,,,nan,nan
+optimized_c,47,real_signal,"real window: TEST_01.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,500.86235656450134,500.86235656450134
+optimized_c,48,real_signal,"real window: TEST_01.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,471.0680603124149,471.0680603124149
+optimized_c,49,real_signal,"real window: TEST_01.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,198.9356766286292,198.9356766286292
+optimized_c,50,real_signal,"real window: TEST_01.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,693.9669861204246,693.9669861204246
+optimized_c,51,real_signal,"real window: TEST_01.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,420858.1980613261,420858.1980613261
+optimized_c,52,real_signal,"real window: TEST_01.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,316968.02864194446,316968.02864194446
+optimized_c,53,real_signal,"real window: TEST_01.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,543.520380841033,543.520380841033
+optimized_c,54,real_signal,"real window: TEST_01.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,268.3830343199989,268.3830343199989
+optimized_c,55,real_signal,"real window: TEST_01.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1069.2567222719217,1069.2567222719217
+optimized_c,56,real_signal,"real window: TEST_01.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,217.04529215003566,217.04529215003566
+optimized_c,57,real_signal,"real window: TEST_01.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,410503.2566123531,410503.2566123531
+optimized_c,58,real_signal,"real window: TEST_01.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6229.781989866999,6229.781989866999
+optimized_c,59,real_signal,"real window: TEST_01.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,394.3584991388776,394.3584991388776
+optimized_c,60,real_signal,"real window: TEST_01.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,463.326786903728,463.326786903728
+optimized_c,61,real_signal,"real window: TEST_01.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,220.59239276205096,220.59239276205096
+optimized_c,62,real_signal,"real window: TEST_01.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,413.65689572471206,413.65689572471206
+optimized_c,63,real_signal,"real window: TEST_01.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,126849.5570784759,126849.5570784759
+optimized_c,64,real_signal,"real window: TEST_01.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5107.592693502758,5107.592693502758
+optimized_c,65,real_signal,"real window: TEST_01.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,410.77482218895983,410.77482218895983
+optimized_c,66,real_signal,"real window: TEST_01.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,344.5080894586521,344.5080894586521
+optimized_c,67,real_signal,"real window: TEST_01.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1050.4605199251732,1050.4605199251732
+optimized_c,68,real_signal,"real window: TEST_01.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,226.54076390314322,226.54076390314322
+optimized_c,69,real_signal,"real window: TEST_01.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,386.38955507392114,386.38955507392114
+optimized_c,70,real_signal,"real window: TEST_01.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,48.94267092979087,48.94267092979087
+optimized_c,71,real_signal,"real window: TEST_01.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,176.83905481311595,176.83905481311595
+optimized_c,72,real_signal,"real window: TEST_01.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,362.663561737566,362.663561737566
+optimized_c,73,real_signal,"real window: TEST_01.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,83872.38699061911,83872.38699061911
+optimized_c,74,real_signal,"real window: TEST_01.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20436.584418609953,20436.584418609953
+optimized_c,75,real_signal,"real window: TEST_01.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,326.1441845988934,326.1441845988934
+optimized_c,76,real_signal,"real window: TEST_01.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,453.01957046682054,453.01957046682054
+optimized_c,77,real_signal,"real window: TEST_01.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,73.81173897552938,73.81173897552938
+optimized_c,78,real_signal,"real window: TEST_01.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,801.6706613709925,801.6706613709925
+optimized_c,79,real_signal,"real window: TEST_01.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,84108.4809517104,84108.4809517104
+optimized_c,80,real_signal,"real window: TEST_01.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,26012.23244840722,26012.23244840722
+optimized_c,81,real_signal,"real window: TEST_01.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,602.3476462831177,602.3476462831177
+optimized_c,82,real_signal,"real window: TEST_01.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,276.02491459707403,276.02491459707403
+optimized_c,83,real_signal,"real window: TEST_01.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,124.24265374004044,124.24265374004044
+optimized_c,84,real_signal,"real window: TEST_01.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,863.4099087735837,863.4099087735837
+optimized_c,85,real_signal,"real window: TEST_01.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,54635.96195327204,54635.96195327204
+optimized_c,86,real_signal,"real window: TEST_01.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,294351.6001610549,294351.6001610549
+optimized_c,87,real_signal,"real window: TEST_01.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,541.8646263222421,541.8646263222421
+optimized_c,88,real_signal,"real window: TEST_01.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,140.63739486415798,140.63739486415798
+optimized_c,89,real_signal,"real window: TEST_01.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,140.9457955874629,140.9457955874629
+optimized_c,90,real_signal,"real window: TEST_01.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,362.31487141496126,362.31487141496126
+optimized_c,91,real_signal,"real window: TEST_01.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,342.6811823286452,342.6811823286452
+optimized_c,92,real_signal,"real window: TEST_01.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,679.3972594289694,679.3972594289694
+optimized_c,93,real_signal,"real window: TEST_01.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,525.57028445871,525.57028445871
+optimized_c,94,real_signal,"real window: TEST_01.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,559.7724122247552,559.7724122247552
+optimized_c,95,real_signal,"real window: TEST_01.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,39075.814102123506,39075.814102123506
+optimized_c,96,real_signal,"real window: TEST_01.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,13040.691896977993,13040.691896977993
+optimized_c,97,real_signal,"real window: TEST_01.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,400.83778091120246,400.83778091120246
+optimized_c,98,real_signal,"real window: TEST_01.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,289.5928837087492,289.5928837087492
+optimized_c,99,real_signal,"real window: TEST_01.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,708.4479030588105,708.4479030588105
+optimized_c,100,real_signal,"real window: TEST_01.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,755.3303266513777,755.3303266513777
+optimized_c,101,real_signal,"real window: TEST_01.m samples 34426-34527, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1003.6466910307915,1003.6466910307915
+optimized_c,102,real_signal,"real window: TEST_01.m samples 34426-34527, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6631.252552818748,6631.252552818748
+optimized_c,103,real_signal,"real window: TEST_01.m samples 35701-35802, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,474.13574268831235,474.13574268831235
+optimized_c,104,real_signal,"real window: TEST_01.m samples 35701-35802, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,554.7470207101671,554.7470207101671
+optimized_c,105,real_signal,"real window: TEST_01.m samples 36976-37077, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,511.9194844498678,511.9194844498678
+optimized_c,106,real_signal,"real window: TEST_01.m samples 36976-37077, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,476.8871942000867,476.8871942000867
+optimized_c,107,real_signal,"real window: TEST_01.m samples 38251-38352, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8479.093262222093,8479.093262222093
+optimized_c,108,real_signal,"real window: TEST_01.m samples 38251-38352, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,19130.96294872089,19130.96294872089
+optimized_c,109,real_signal,"real window: TEST_01.m samples 39526-39627, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,649.2456994002558,649.2456994002558
+optimized_c,110,real_signal,"real window: TEST_01.m samples 39526-39627, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,608.3381526304428,608.3381526304428
+optimized_c,111,real_signal,"real window: TEST_01.m samples 40801-40902, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,125.30241804228339,125.30241804228339
+optimized_c,112,real_signal,"real window: TEST_01.m samples 40801-40902, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,270.0776567789773,270.0776567789773
+optimized_c,113,real_signal,"real window: TEST_01.m samples 42076-42177, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,497.6201435402027,497.6201435402027
+optimized_c,114,real_signal,"real window: TEST_01.m samples 42076-42177, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,416.8660385961126,416.8660385961126
+optimized_c,115,real_signal,"real window: TEST_01.m samples 43351-43452, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,812.3470040937849,812.3470040937849
+optimized_c,116,real_signal,"real window: TEST_01.m samples 43351-43452, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,615.927901487194,615.927901487194
+optimized_c,117,real_signal,"real window: TEST_02.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1608.7346367599084,1608.7346367599084
+optimized_c,118,real_signal,"real window: TEST_02.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,925.5519730905993,925.5519730905993
+optimized_c,119,real_signal,"real window: TEST_02.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,521.3761235557731,521.3761235557731
+optimized_c,120,real_signal,"real window: TEST_02.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,566.1260886712537,566.1260886712537
+optimized_c,121,real_signal,"real window: TEST_02.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,31501.71745151797,31501.71745151797
+optimized_c,122,real_signal,"real window: TEST_02.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,24012.528675294834,24012.528675294834
+optimized_c,123,real_signal,"real window: TEST_02.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1891.1169088816052,1891.1169088816052
+optimized_c,124,real_signal,"real window: TEST_02.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,520.9504341561878,520.9504341561878
+optimized_c,125,real_signal,"real window: TEST_02.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,780.2182004824886,780.2182004824886
+optimized_c,126,real_signal,"real window: TEST_02.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3467.9570743564886,3467.9570743564886
+optimized_c,127,real_signal,"real window: TEST_02.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,410302.6386786347,410302.6386786347
+optimized_c,128,real_signal,"real window: TEST_02.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6137.978234071496,6137.978234071496
+optimized_c,129,real_signal,"real window: TEST_02.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2205.3241545596516,2205.3241545596516
+optimized_c,130,real_signal,"real window: TEST_02.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1131.7960290981887,1131.7960290981887
+optimized_c,131,real_signal,"real window: TEST_02.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,815.7137479186615,815.7137479186615
+optimized_c,132,real_signal,"real window: TEST_02.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,27.004281194435258,27.004281194435258
+optimized_c,133,real_signal,"real window: TEST_02.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,70724.45501469071,70724.45501469071
+optimized_c,134,real_signal,"real window: TEST_02.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,39192.92868595211,39192.92868595211
+optimized_c,135,real_signal,"real window: TEST_02.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,507.33267859682275,507.33267859682275
+optimized_c,136,real_signal,"real window: TEST_02.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,501.0674894587013,501.0674894587013
+optimized_c,137,real_signal,"real window: TEST_02.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1182.190528906281,1182.190528906281
+optimized_c,138,real_signal,"real window: TEST_02.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,545.1918827944106,545.1918827944106
+optimized_c,139,real_signal,"real window: TEST_02.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2583.8758048498244,2583.8758048498244
+optimized_c,140,real_signal,"real window: TEST_02.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,522.3223060252312,522.3223060252312
+optimized_c,141,real_signal,"real window: TEST_02.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1221.1846595482018,1221.1846595482018
+optimized_c,142,real_signal,"real window: TEST_02.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,411.956955127642,411.956955127642
+optimized_c,143,real_signal,"real window: TEST_02.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,39895.62891724126,39895.62891724126
+optimized_c,144,real_signal,"real window: TEST_02.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,288490.0345306358,288490.0345306358
+optimized_c,145,real_signal,"real window: TEST_02.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,281.75155859969897,281.75155859969897
+optimized_c,146,real_signal,"real window: TEST_02.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,310.78598769201164,310.78598769201164
+optimized_c,147,real_signal,"real window: TEST_02.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,302.93595437573015,302.93595437573015
+optimized_c,148,real_signal,"real window: TEST_02.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,244.98588579313656,244.98588579313656
+optimized_c,149,real_signal,"real window: TEST_02.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,397428.96393831447,397428.96393831447
+optimized_c,150,real_signal,"real window: TEST_02.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,14020.955371933398,14020.955371933398
+optimized_c,151,real_signal,"real window: TEST_02.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,887.7239243550149,887.7239243550149
+optimized_c,152,real_signal,"real window: TEST_02.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,406.2259031920885,406.2259031920885
+optimized_c,153,real_signal,"real window: TEST_02.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,182.16047691550304,182.16047691550304
+optimized_c,154,real_signal,"real window: TEST_02.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,843.0707985510401,843.0707985510401
+optimized_c,155,real_signal,"real window: TEST_02.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,127450.14096772553,127450.14096772553
+optimized_c,156,real_signal,"real window: TEST_02.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30640.60151036068,30640.60151036068
+optimized_c,157,real_signal,"real window: TEST_02.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2083.6771295470944,2083.6771295470944
+optimized_c,158,real_signal,"real window: TEST_02.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,475.3477771037426,475.3477771037426
+optimized_c,159,real_signal,"real window: TEST_02.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,529.3525286960213,529.3525286960213
+optimized_c,160,real_signal,"real window: TEST_02.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,797.0487741677567,797.0487741677567
+optimized_c,161,real_signal,"real window: TEST_02.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1457.542823476804,1457.542823476804
+optimized_c,162,real_signal,"real window: TEST_02.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,529.0826630029952,529.0826630029952
+optimized_c,163,real_signal,"real window: TEST_02.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,476.45653647338196,476.45653647338196
+optimized_c,164,real_signal,"real window: TEST_02.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,540.2312570682267,540.2312570682267
+optimized_c,165,real_signal,"real window: TEST_02.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,420671.016089751,420671.016089751
+optimized_c,166,real_signal,"real window: TEST_02.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,312257.6579404639,312257.6579404639
+optimized_c,167,real_signal,"real window: TEST_02.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,388.63640337362654,388.63640337362654
+optimized_c,168,real_signal,"real window: TEST_02.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,159.28212553280744,159.28212553280744
+optimized_c,169,real_signal,"real window: TEST_02.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,539.759316260037,539.759316260037
+optimized_c,170,real_signal,"real window: TEST_02.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,544.3883440925072,544.3883440925072
+optimized_c,171,real_signal,"real window: TEST_X1.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,639.642887390926,639.642887390926
+optimized_c,172,real_signal,"real window: TEST_X1.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,672.5309220331053,672.5309220331053
+optimized_c,173,real_signal,"real window: TEST_X1.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,982.1821539339334,982.1821539339334
+optimized_c,174,real_signal,"real window: TEST_X1.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,524.9212097560214,524.9212097560214
+optimized_c,175,real_signal,"real window: TEST_X1.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,29909.66117988943,29909.66117988943
+optimized_c,176,real_signal,"real window: TEST_X1.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,24843.446213754545,24843.446213754545
+optimized_c,177,real_signal,"real window: TEST_X1.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,521.6574210124506,521.6574210124506
+optimized_c,178,real_signal,"real window: TEST_X1.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,281.46539140923517,281.46539140923517
+optimized_c,179,real_signal,"real window: TEST_X1.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,696.0457062861974,696.0457062861974
+optimized_c,180,real_signal,"real window: TEST_X1.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,393.33043590549914,393.33043590549914
+optimized_c,181,real_signal,"real window: TEST_X1.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,404732.4545308777,404732.4545308777
+optimized_c,182,real_signal,"real window: TEST_X1.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,301809.5759295774,301809.5759295774
+optimized_c,183,real_signal,"real window: TEST_X1.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,175.96801716046477,175.96801716046477
+optimized_c,184,real_signal,"real window: TEST_X1.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,150.19554203884869,150.19554203884869
+optimized_c,185,real_signal,"real window: TEST_X1.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,853.2996229787669,853.2996229787669
+optimized_c,186,real_signal,"real window: TEST_X1.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1028.472655239566,1028.472655239566
+optimized_c,187,real_signal,"real window: TEST_X1.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,119629.0510636313,119629.0510636313
+optimized_c,188,real_signal,"real window: TEST_X1.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55605.53677002078,55605.53677002078
+optimized_c,189,real_signal,"real window: TEST_X1.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,487.6845688820304,487.6845688820304
+optimized_c,190,real_signal,"real window: TEST_X1.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,306.5464501766656,306.5464501766656
+optimized_c,191,real_signal,"real window: TEST_X1.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,128.89949743889903,128.89949743889903
+optimized_c,192,real_signal,"real window: TEST_X1.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,763.6586455833515,763.6586455833515
+optimized_c,193,real_signal,"real window: TEST_X1.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,213.52603920921396,213.52603920921396
+optimized_c,194,real_signal,"real window: TEST_X1.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,315.91643430721587,315.91643430721587
+optimized_c,195,real_signal,"real window: TEST_X1.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,828.9782439188258,828.9782439188258
+optimized_c,196,real_signal,"real window: TEST_X1.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,119.29025319078636,119.29025319078636
+optimized_c,197,real_signal,"real window: TEST_X1.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,25188.64021363443,25188.64021363443
+optimized_c,198,real_signal,"real window: TEST_X1.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30170.738688428515,30170.738688428515
+optimized_c,199,real_signal,"real window: TEST_X1.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,728.5904664822071,728.5904664822071
+optimized_c,200,real_signal,"real window: TEST_X1.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,423.71001050018725,423.71001050018725
+optimized_c,201,real_signal,"real window: TEST_X1.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,693.9708602575176,693.9708602575176
+optimized_c,202,real_signal,"real window: TEST_X1.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,82.12512701073584,82.12512701073584
+optimized_c,203,real_signal,"real window: TEST_X1.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,90760.49364746301,90760.49364746301
+optimized_c,204,real_signal,"real window: TEST_X1.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,12122.93028638019,12122.93028638019
+optimized_c,205,real_signal,"real window: TEST_X1.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,540.0257721229431,540.0257721229431
+optimized_c,206,real_signal,"real window: TEST_X1.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,325.0011194445565,325.0011194445565
+optimized_c,207,real_signal,"real window: TEST_X1.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,380.8036558602409,380.8036558602409
+optimized_c,208,real_signal,"real window: TEST_X1.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,634.7259462988021,634.7259462988021
+optimized_c,209,real_signal,"real window: TEST_X1.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,54725.038585322065,54725.038585322065
+optimized_c,210,real_signal,"real window: TEST_X1.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,294666.6428673765,294666.6428673765
+optimized_c,211,real_signal,"real window: TEST_X1.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,221.15660771734463,221.15660771734463
+optimized_c,212,real_signal,"real window: TEST_X1.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,537.973175352005,537.973175352005
+optimized_c,213,real_signal,"real window: TEST_X1.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,323.9802369711239,323.9802369711239
+optimized_c,214,real_signal,"real window: TEST_X1.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,326.4715729297769,326.4715729297769
+optimized_c,215,real_signal,"real window: TEST_X1.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,845.3860598984373,845.3860598984373
+optimized_c,216,real_signal,"real window: TEST_X1.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,540.7176898756852,540.7176898756852
+optimized_c,217,real_signal,"real window: TEST_X1.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,256.79247562688994,256.79247562688994
+optimized_c,218,real_signal,"real window: TEST_X1.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,912.1531976110078,912.1531976110078
+optimized_c,219,real_signal,"real window: TEST_X1.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1376.7352561989615,1376.7352561989615
+optimized_c,220,real_signal,"real window: TEST_X1.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7266.726548120743,7266.726548120743
+optimized_c,221,real_signal,"real window: TEST_X1.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,634.4891861367547,634.4891861367547
+optimized_c,222,real_signal,"real window: TEST_X1.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,452.24045096561923,452.24045096561923
+optimized_c,223,real_signal,"real window: TEST_X1.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,147.25565851226858,147.25565851226858
+optimized_c,224,real_signal,"real window: TEST_X1.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,159.84553307911483,159.84553307911483
+optimized_c,225,real_signal,"real window: TEST_X2.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1566.6766712369856,1566.6766712369856
+optimized_c,226,real_signal,"real window: TEST_X2.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2050.870533375487,2050.870533375487
+optimized_c,227,real_signal,"real window: TEST_X2.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3127.299102264955,3127.299102264955
+optimized_c,228,real_signal,"real window: TEST_X2.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2354.9143873757403,2354.9143873757403
+optimized_c,229,real_signal,"real window: TEST_X2.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,29851.97881377926,29851.97881377926
+optimized_c,230,real_signal,"real window: TEST_X2.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,27789.22684238768,27789.22684238768
+optimized_c,231,real_signal,"real window: TEST_X2.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,9687.6221430636,9687.6221430636
+optimized_c,232,real_signal,"real window: TEST_X2.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5972.395953670178,5972.395953670178
+optimized_c,233,real_signal,"real window: TEST_X2.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,12902.271725466573,12902.271725466573
+optimized_c,234,real_signal,"real window: TEST_X2.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7372.197521174556,7372.197521174556
+optimized_c,235,real_signal,"real window: TEST_X2.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,409345.2493646606,409345.2493646606
+optimized_c,236,real_signal,"real window: TEST_X2.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,26714.15650409275,26714.15650409275
+optimized_c,237,real_signal,"real window: TEST_X2.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8677.565739909624,8677.565739909624
+optimized_c,238,real_signal,"real window: TEST_X2.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5448.314338484245,5448.314338484245
+optimized_c,239,real_signal,"real window: TEST_X2.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,14343.796843311238,14343.796843311238
+optimized_c,240,real_signal,"real window: TEST_X2.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4214.433331964821,4214.433331964821
+optimized_c,241,real_signal,"real window: TEST_X2.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,140878.25610589923,140878.25610589923
+optimized_c,242,real_signal,"real window: TEST_X2.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,9156.170830089697,9156.170830089697
+optimized_c,243,real_signal,"real window: TEST_X2.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3486.41941793409,3486.41941793409
+optimized_c,244,real_signal,"real window: TEST_X2.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3446.211838698371,3446.211838698371
+optimized_c,245,real_signal,"real window: TEST_X2.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7063.485241631879,7063.485241631879
+optimized_c,246,real_signal,"real window: TEST_X2.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5383.730858487888,5383.730858487888
+optimized_c,247,real_signal,"real window: TEST_X2.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3910.205647700264,3910.205647700264
+optimized_c,248,real_signal,"real window: TEST_X2.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5926.379436726392,5926.379436726392
+optimized_c,249,real_signal,"real window: TEST_X2.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4779.844455943481,4779.844455943481
+optimized_c,250,real_signal,"real window: TEST_X2.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3589.57485490043,3589.57485490043
+optimized_c,251,real_signal,"real window: TEST_X2.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,88494.21356094354,88494.21356094354
+optimized_c,252,real_signal,"real window: TEST_X2.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,34253.41905884157,34253.41905884157
+optimized_c,253,real_signal,"real window: TEST_X2.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,25214.023501667543,25214.023501667543
+optimized_c,254,real_signal,"real window: TEST_X2.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,11900.7159202528,11900.7159202528
+optimized_c,255,real_signal,"real window: TEST_X2.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1959.38212413777,1959.38212413777
+optimized_c,256,real_signal,"real window: TEST_X2.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1030.5127046292919,1030.5127046292919
+optimized_c,257,real_signal,"real window: TEST_X2.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,404749.90615584276,404749.90615584276
+optimized_c,258,real_signal,"real window: TEST_X2.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,313665.73625021224,313665.73625021224
+optimized_c,259,real_signal,"real window: TEST_X2.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7808.512580154702,7808.512580154702
+optimized_c,260,real_signal,"real window: TEST_X2.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4425.486854025355,4425.486854025355
+optimized_c,261,real_signal,"real window: TEST_X2.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,18333.74532359241,18333.74532359241
+optimized_c,262,real_signal,"real window: TEST_X2.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7725.925754670434,7725.925754670434
+optimized_c,263,real_signal,"real window: TEST_X2.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,53938.19949231672,53938.19949231672
+optimized_c,264,real_signal,"real window: TEST_X2.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,293143.22083380795,293143.22083380795
+optimized_c,265,real_signal,"real window: TEST_X2.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4866.97464589936,4866.97464589936
+optimized_c,266,real_signal,"real window: TEST_X2.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5917.047091234981,5917.047091234981
+optimized_c,267,real_signal,"real window: TEST_X2.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,10155.344245734103,10155.344245734103
+optimized_c,268,real_signal,"real window: TEST_X2.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2975.2234214719883,2975.2234214719883
+optimized_c,269,real_signal,"real window: TEST_X2.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2572.973470831889,2572.973470831889
+optimized_c,270,real_signal,"real window: TEST_X2.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2781.579906770135,2781.579906770135
+optimized_c,271,real_signal,"real window: TEST_X2.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3620.116329014272,3620.116329014272
+optimized_c,272,real_signal,"real window: TEST_X2.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,591.0842596528772,591.0842596528772
+optimized_c,273,real_signal,"real window: TEST_X2.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,112282.47489569343,112282.47489569343
+optimized_c,274,real_signal,"real window: TEST_X2.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,301116.4856624689,301116.4856624689
+optimized_c,275,real_signal,"real window: TEST_X2.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3940.1833288023354,3940.1833288023354
+optimized_c,276,real_signal,"real window: TEST_X2.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3683.5813431326364,3683.5813431326364
+optimized_c,277,real_signal,"real window: TEST_X2.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4231.765514309608,4231.765514309608
+optimized_c,278,real_signal,"real window: TEST_X2.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1560.5367184235488,1560.5367184235488
+optimized_c,279,real_signal,"real window: TEST_X3.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2265.515099305946,2265.515099305946
+optimized_c,280,real_signal,"real window: TEST_X3.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,595.6437351325151,595.6437351325151
+optimized_c,281,real_signal,"real window: TEST_X3.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,771.9560278471973,771.9560278471973
+optimized_c,282,real_signal,"real window: TEST_X3.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,982.7690822734445,982.7690822734445
+optimized_c,283,real_signal,"real window: TEST_X3.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,34627.33200148336,34627.33200148336
+optimized_c,284,real_signal,"real window: TEST_X3.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,22958.076335125294,22958.076335125294
+optimized_c,285,real_signal,"real window: TEST_X3.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2128.5338712982825,2128.5338712982825
+optimized_c,286,real_signal,"real window: TEST_X3.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,736.673418103732,736.673418103732
+optimized_c,287,real_signal,"real window: TEST_X3.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1899.6921625743237,1899.6921625743237
+optimized_c,288,real_signal,"real window: TEST_X3.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5917.867501685311,5917.867501685311
+optimized_c,289,real_signal,"real window: TEST_X3.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,403449.2896985659,403449.2896985659
+optimized_c,290,real_signal,"real window: TEST_X3.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,302582.6257756291,302582.6257756291
+optimized_c,291,real_signal,"real window: TEST_X3.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4260.182171320641,4260.182171320641
+optimized_c,292,real_signal,"real window: TEST_X3.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1064.7914152643682,1064.7914152643682
+optimized_c,293,real_signal,"real window: TEST_X3.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1183.8253480181972,1183.8253480181972
+optimized_c,294,real_signal,"real window: TEST_X3.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,123.28170587691093,123.28170587691093
+optimized_c,295,real_signal,"real window: TEST_X3.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,119384.70302213964,119384.70302213964
+optimized_c,296,real_signal,"real window: TEST_X3.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55898.88843864653,55898.88843864653
+optimized_c,297,real_signal,"real window: TEST_X3.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,17.761006310764195,17.761006310764195
+optimized_c,298,real_signal,"real window: TEST_X3.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,622.5176296078563,622.5176296078563
+optimized_c,299,real_signal,"real window: TEST_X3.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2438.118560091072,2438.118560091072
+optimized_c,300,real_signal,"real window: TEST_X3.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,889.5134502185136,889.5134502185136
+optimized_c,301,real_signal,"real window: TEST_X3.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4461.4035290963775,4461.4035290963775
+optimized_c,302,real_signal,"real window: TEST_X3.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1206.5530255894535,1206.5530255894535
+optimized_c,303,real_signal,"real window: TEST_X3.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1817.950555054985,1817.950555054985
+optimized_c,304,real_signal,"real window: TEST_X3.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2013.1772333024337,2013.1772333024337
+optimized_c,305,real_signal,"real window: TEST_X3.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,401357.5764064954,401357.5764064954
+optimized_c,306,real_signal,"real window: TEST_X3.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,17842.654556559864,17842.654556559864
+optimized_c,307,real_signal,"real window: TEST_X3.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,131.2962575849775,131.2962575849775
+optimized_c,308,real_signal,"real window: TEST_X3.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,369.2956458398582,369.2956458398582
+optimized_c,309,real_signal,"real window: TEST_X3.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,954.5315031806456,954.5315031806456
+optimized_c,310,real_signal,"real window: TEST_X3.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1151.5426622990528,1151.5426622990528
+optimized_c,311,real_signal,"real window: TEST_X3.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,28978.412768830105,28978.412768830105
+optimized_c,312,real_signal,"real window: TEST_X3.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,21181.473601198864,21181.473601198864
+optimized_c,313,real_signal,"real window: TEST_X3.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2555.224145613902,2555.224145613902
+optimized_c,314,real_signal,"real window: TEST_X3.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,296.66897664277445,296.66897664277445
+optimized_c,315,real_signal,"real window: TEST_X3.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,95.2654462559005,95.2654462559005
+optimized_c,316,real_signal,"real window: TEST_X3.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,323.72367117190856,323.72367117190856
+optimized_c,317,real_signal,"real window: TEST_X3.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,137170.77597599308,137170.77597599308
+optimized_c,318,real_signal,"real window: TEST_X3.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,21915.111633682747,21915.111633682747
+optimized_c,319,real_signal,"real window: TEST_X3.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3524.3521508472813,3524.3521508472813
+optimized_c,320,real_signal,"real window: TEST_X3.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,192.33862150724147,192.33862150724147
+optimized_c,321,real_signal,"real window: TEST_X3.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1287.4078440092665,1287.4078440092665
+optimized_c,322,real_signal,"real window: TEST_X3.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1070.6962731980755,1070.6962731980755
+optimized_c,323,real_signal,"real window: TEST_X3.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2406.4358063798913,2406.4358063798913
+optimized_c,324,real_signal,"real window: TEST_X3.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,431.10872517945296,431.10872517945296
+optimized_c,325,real_signal,"real window: TEST_X3.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1258.3422159089016,1258.3422159089016
+optimized_c,326,real_signal,"real window: TEST_X3.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,150.5251804501762,150.5251804501762
+optimized_c,327,real_signal,"real window: TEST_X3.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,408338.1704361135,408338.1704361135
+optimized_c,328,real_signal,"real window: TEST_X3.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,12066.483871694858,12066.483871694858
+optimized_c,329,real_signal,"real window: TEST_X3.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1592.1635975243646,1592.1635975243646
+optimized_c,330,real_signal,"real window: TEST_X3.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,238.33747871851688,238.33747871851688
+optimized_c,331,real_signal,"real window: TEST_X3.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,98.17422423202514,98.17422423202514
+optimized_c,332,real_signal,"real window: TEST_X3.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1761.4193146945793,1761.4193146945793
+optimized_c,333,real_signal,"real window: TEST_X4.m samples 1-102, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7026.248366355585,7026.248366355585
+optimized_c,334,real_signal,"real window: TEST_X4.m samples 1-102, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3965.4417570653973,3965.4417570653973
+optimized_c,335,real_signal,"real window: TEST_X4.m samples 1276-1377, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2718.19482426676,2718.19482426676
+optimized_c,336,real_signal,"real window: TEST_X4.m samples 1276-1377, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1273.6892253134413,1273.6892253134413
+optimized_c,337,real_signal,"real window: TEST_X4.m samples 2551-2652, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,45054.10805360704,45054.10805360704
+optimized_c,338,real_signal,"real window: TEST_X4.m samples 2551-2652, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,18328.56229973658,18328.56229973658
+optimized_c,339,real_signal,"real window: TEST_X4.m samples 3826-3927, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8602.640235504141,8602.640235504141
+optimized_c,340,real_signal,"real window: TEST_X4.m samples 3826-3927, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2475.1756158737458,2475.1756158737458
+optimized_c,341,real_signal,"real window: TEST_X4.m samples 5101-5202, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4153.669790585768,4153.669790585768
+optimized_c,342,real_signal,"real window: TEST_X4.m samples 5101-5202, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,18231.290193214027,18231.290193214027
+optimized_c,343,real_signal,"real window: TEST_X4.m samples 6376-6477, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,55162.07995072326,55162.07995072326
+optimized_c,344,real_signal,"real window: TEST_X4.m samples 6376-6477, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,297806.13836754404,297806.13836754404
+optimized_c,345,real_signal,"real window: TEST_X4.m samples 7651-7752, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,14236.681227956506,14236.681227956506
+optimized_c,346,real_signal,"real window: TEST_X4.m samples 7651-7752, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2723.2774747121375,2723.2774747121375
+optimized_c,347,real_signal,"real window: TEST_X4.m samples 8926-9027, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2180.049645304601,2180.049645304601
+optimized_c,348,real_signal,"real window: TEST_X4.m samples 8926-9027, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1354.1074912884671,1354.1074912884671
+optimized_c,349,real_signal,"real window: TEST_X4.m samples 10201-10302, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,124087.25465111135,124087.25465111135
+optimized_c,350,real_signal,"real window: TEST_X4.m samples 10201-10302, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,5950.812931791352,5950.812931791352
+optimized_c,351,real_signal,"real window: TEST_X4.m samples 11476-11577, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,340.43572754320064,340.43572754320064
+optimized_c,352,real_signal,"real window: TEST_X4.m samples 11476-11577, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,647.6881131607091,647.6881131607091
+optimized_c,353,real_signal,"real window: TEST_X4.m samples 12751-12852, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,7680.202271736112,7680.202271736112
+optimized_c,354,real_signal,"real window: TEST_X4.m samples 12751-12852, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1088.6911708591088,1088.6911708591088
+optimized_c,355,real_signal,"real window: TEST_X4.m samples 14026-14127, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,13181.047647584875,13181.047647584875
+optimized_c,356,real_signal,"real window: TEST_X4.m samples 14026-14127, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4724.509138948523,4724.509138948523
+optimized_c,357,real_signal,"real window: TEST_X4.m samples 15301-15402, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,6921.987395611434,6921.987395611434
+optimized_c,358,real_signal,"real window: TEST_X4.m samples 15301-15402, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3640.5042515311097,3640.5042515311097
+optimized_c,359,real_signal,"real window: TEST_X4.m samples 16576-16677, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,23641.65990981634,23641.65990981634
+optimized_c,360,real_signal,"real window: TEST_X4.m samples 16576-16677, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20358.859025378762,20358.859025378762
+optimized_c,361,real_signal,"real window: TEST_X4.m samples 17851-17952, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,669.9150652435208,669.9150652435208
+optimized_c,362,real_signal,"real window: TEST_X4.m samples 17851-17952, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,366.66921741529325,366.66921741529325
+optimized_c,363,real_signal,"real window: TEST_X4.m samples 19126-19227, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3312.8076520986174,3312.8076520986174
+optimized_c,364,real_signal,"real window: TEST_X4.m samples 19126-19227, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2606.073640290196,2606.073640290196
+optimized_c,365,real_signal,"real window: TEST_X4.m samples 20401-20502, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,29075.687289216556,29075.687289216556
+optimized_c,366,real_signal,"real window: TEST_X4.m samples 20401-20502, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,20494.982528176828,20494.982528176828
+optimized_c,367,real_signal,"real window: TEST_X4.m samples 21676-21777, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,4686.7695905702585,4686.7695905702585
+optimized_c,368,real_signal,"real window: TEST_X4.m samples 21676-21777, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,739.8863657747077,739.8863657747077
+optimized_c,369,real_signal,"real window: TEST_X4.m samples 22951-23052, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,541.6789036607447,541.6789036607447
+optimized_c,370,real_signal,"real window: TEST_X4.m samples 22951-23052, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,374.50446851337034,374.50446851337034
+optimized_c,371,real_signal,"real window: TEST_X4.m samples 24226-24327, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,126801.8175122449,126801.8175122449
+optimized_c,372,real_signal,"real window: TEST_X4.m samples 24226-24327, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,30384.84693876476,30384.84693876476
+optimized_c,373,real_signal,"real window: TEST_X4.m samples 25501-25602, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,9075.237569730707,9075.237569730707
+optimized_c,374,real_signal,"real window: TEST_X4.m samples 25501-25602, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1605.0681076719159,1605.0681076719159
+optimized_c,375,real_signal,"real window: TEST_X4.m samples 26776-26877, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2034.409404808246,2034.409404808246
+optimized_c,376,real_signal,"real window: TEST_X4.m samples 26776-26877, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2592.863218979839,2592.863218979839
+optimized_c,377,real_signal,"real window: TEST_X4.m samples 28051-28152, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,8517.016959091216,8517.016959091216
+optimized_c,378,real_signal,"real window: TEST_X4.m samples 28051-28152, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2439.3206222282543,2439.3206222282543
+optimized_c,379,real_signal,"real window: TEST_X4.m samples 29326-29427, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1086.6484491244917,1086.6484491244917
+optimized_c,380,real_signal,"real window: TEST_X4.m samples 29326-29427, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,198.59904536247208,198.59904536247208
+optimized_c,381,real_signal,"real window: TEST_X4.m samples 30601-30702, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,406483.6373110329,406483.6373110329
+optimized_c,382,real_signal,"real window: TEST_X4.m samples 30601-30702, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,11169.30788999241,11169.30788999241
+optimized_c,383,real_signal,"real window: TEST_X4.m samples 31876-31977, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1913.6791861862262,1913.6791861862262
+optimized_c,384,real_signal,"real window: TEST_X4.m samples 31876-31977, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,1708.6346354161076,1708.6346354161076
+optimized_c,385,real_signal,"real window: TEST_X4.m samples 33151-33252, low-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,2132.0802537850323,2132.0802537850323
+optimized_c,386,real_signal,"real window: TEST_X4.m samples 33151-33252, high-band frequencies",pass,MATCH,True,12,0,0.0,0.0,0.0,0.0,3112.7309170779695,3112.7309170779695

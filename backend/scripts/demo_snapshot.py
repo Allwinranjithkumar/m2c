@@ -23,7 +23,10 @@ def demo_path(url: str) -> str:
     path, _, query = url.partition("?")
     q = [(k, v) for k, v in parse_qsl(query) if k != "download"]
     ext = "json"
-    if "/reports/" in path and any(k == "format" for k, _ in q):
+    xr = re.search(r"/experiment-reports/\d+/(pdf|docx|json|html|csv-tests|csv-benchmarks)$", path)
+    if xr:
+        ext = "csv" if xr.group(1).startswith("csv") else xr.group(1)
+    elif "/reports/" in path and any(k == "format" for k, _ in q):
         ext = dict(q)["format"]
         q = [(k, v) for k, v in q if k != "format"]
     elif path.endswith("/download"):
@@ -86,6 +89,13 @@ for p in grab("/api/projects"):
             for fmt in ("html", "pdf", "json"):
                 q = f"format={fmt}" + (f"&conversion_id={conv}" if conv else "")
                 grab(f"/api/projects/{pid}/reports/{k}?{q}", required=False)
+for e in grab("/api/experiments"):
+    grab(f"/api/experiments?project_id={e['project_id']}")
+    full = grab(f"/api/experiments/{e['id']}")
+    for r in full["reports"][:1]:  # latest version only, to keep the recording small
+        grab(f"/api/experiment-reports/{r['id']}")
+        for fmt in ("pdf", "docx", "json", "html", "csv-tests", "csv-benchmarks"):
+            grab(f"/api/experiment-reports/{r['id']}/{fmt}")
 for jid in sorted(jobs):
     grab(f"/api/jobs/{jid}")
 

@@ -33,7 +33,7 @@
     "passed": 19,
     "failed": 1,
     "not_validated": 0,
-    "max_abs_err": 2.377841529678011e+133,
+    "max_abs_err": 9.46034899634022e+132,
     "max_abs_err_case": 13,
     "max_rel_err": 4.0,
     "max_rel_err_case": 17,
@@ -45,7 +45,7 @@
       "available": true,
       "engine": "matlab",
       "version": "R2023a",
-      "seconds": 10.830285899995943,
+      "seconds": 11.70040649996372,
       "error": null,
       "stdout": "",
       "stderr": "",
@@ -64,10 +64,10 @@
       "bit_identical": "20/20",
       "optimized_validation": "partially_validated",
       "speed": "no measurable difference",
-      "speed_change_percent": -1.39,
+      "speed_change_percent": 4.52,
       "cortex_m4_text": [
-        656,
-        656
+        640,
+        640
       ],
       "findings": 17
     },
@@ -81,13 +81,13 @@
       "bit_identical": "5/20",
       "optimized_validation": "partially_validated",
       "speed": "no measurable difference",
-      "speed_change_percent": -9.49,
+      "speed_change_percent": -15.21,
       "cortex_m4_text": [
-        656,
-        486
+        640,
+        482
       ],
       "findings": 17
     }
   ],
-  "seconds": 59.4
+  "seconds": 67.6
 }

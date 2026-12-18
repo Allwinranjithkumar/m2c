@@ -1,0 +1,54 @@
+{
+ "driver": "main",
+ "available": true,
+ "error": null,
+ "matlab_version": "9.14.0.2891782 (R2023a) Update 8",
+ "release": "R2023a",
+ "first_run_seconds": 0.3792389,
+ "runs": [
+  {
+   "rep": 0,
+   "ok": true,
+   "seconds": 0.3792389
+  },
+  {
+   "rep": 1,
+   "ok": true,
+   "seconds": 0.035797
+  },
+  {
+   "rep": 2,
+   "ok": true,
+   "seconds": 0.0219947
+  },
+  {
+   "rep": 3,
+   "ok": true,
+   "seconds": 0.0214945
+  },
+  {
+   "rep": 4,
+   "ok": true,
+   "seconds": 0.0307647
+  },
+  {
+   "rep": 5,
+   "ok": true,
+   "seconds": 0.0209587
+  }
+ ],
+ "timed_runs_stats": {
+  "n": 5,
+  "min": 0.0209587,
+  "median": 0.0219947,
+  "max": 0.035797,
+  "mean": 0.02620192,
+  "stdev": 0.006003938385559932,
+  "cv_percent": 22.914116162326778
+ },
+ "output": "928673541\n",
+ "error_message": null,
+ "warning": null,
+ "matlab_process_peak_memory_bytes": 925876224,
+ "matlab_wall_seconds": 17.719420099980198
+}

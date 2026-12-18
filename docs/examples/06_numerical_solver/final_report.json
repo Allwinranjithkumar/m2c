@@ -6,7 +6,7 @@
     "name": "Least-squares line fit (numerical solver)",
     "description": "Least-squares straight line y = coef(1)*x + coef(2). Solves the 2x2 normal equations with A\\b and reports the RMS residual."
   },
-  "generated_at": "2026-12-15T08:25:36+00:00",
+  "generated_at": "2026-12-18T19:57:10+00:00",
   "environment": {
     "m2c": "0.9.0",
     "python": "3.11.9",
@@ -28,7 +28,8 @@
     "target_compiler": "clang",
     "target_arch": "host",
     "optimizations": [],
-    "entry": "linear_fit"
+    "entry": "linear_fit",
+    "entry_inputs": null
   },
   "record_ids": {
     "analysis_id": 6,
@@ -294,6 +295,10 @@
             [
               "entry",
               "linear_fit"
+            ],
+            [
+              "entry inputs",
+              "-"
             ]
           ]
         }
@@ -357,7 +362,7 @@
             ],
             [
               "Command",
-              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c linear_fit.c -o linear_fit.o"
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -ffp-contract=off -c linear_fit.c -o linear_fit.o"
             ],
             [
               "Warnings",
@@ -430,11 +435,11 @@
             ],
             [
               "Passed",
-              "24"
+              "27"
             ],
             [
               "Failed",
-              "10"
+              "7"
             ],
             [
               "Not compared",
@@ -442,15 +447,15 @@
             ],
             [
               "Max absolute error (case)",
-              "4.805004898113036e+132 (case 25)"
+              "4.783226458811016e+132 (case 25)"
             ],
             [
               "Max relative error (case)",
-              "22.04681368140133 (case 13)"
+              "3.999999999999999 (case 19)"
             ],
             [
               "Max relative error among passing cases",
-              "1.36"
+              "1"
             ],
             [
               "Reference engine",
@@ -474,7 +479,7 @@
             ],
             [
               "Duration (s)",
-              "12.3"
+              "14"
             ]
           ]
         }
@@ -492,19 +497,15 @@
           "rows": [
             [
               "INF_MISMATCH",
-              "4"
+              "3"
             ],
             [
               "NAN_MISMATCH",
               "1"
             ],
             [
-              "TOLERANCE_EXCEEDED",
-              "1"
-            ],
-            [
               "TOLERANCE_EXCEEDED_NOISE_FLOOR",
-              "4"
+              "3"
             ]
           ],
           "caption": ""
@@ -536,8 +537,8 @@
               "x=[-5.45328, -3.66483, 5.94731, 3.52509, -2.17781, -3.34372, ... (16 values)]; y=[3.94907, -3.47054, 4.67856, -5.5973, -8.36811, -6.80209, ... (16 values)]",
               "coef=[0.0456114, -1.80409]; residual_rms=[5.21716]",
               "coef=[0.0456114, -1.80409]; residual_rms=[5.21716]",
-              "0",
-              "0",
+              "6.94e-18",
+              "1.52e-16",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -550,7 +551,7 @@
               "coef=[-0.170184, -3.56435]; residual_rms=[3.34239]",
               "coef=[-0.170184, -3.56435]; residual_rms=[3.34239]",
               "4.44e-16",
-              "1.14e-15",
+              "9.79e-16",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -562,8 +563,8 @@
               "x=[-0.344768, -5.76042, -0.0873881, -5.07477, 6.76965, -6.39739, ... (16 values)]; y=[2.69053, -6.51252, -5.03671, 3.69646, -8.38257, 7.50147, ... (16 values)]",
               "coef=[-0.604523, -1.61654]; residual_rms=[4.91709]",
               "coef=[-0.604523, -1.61654]; residual_rms=[4.91709]",
-              "3.33e-16",
-              "5.51e-16",
+              "2.22e-16",
+              "3.67e-16",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -575,8 +576,8 @@
               "x=[-4.48106, 9.32208, -8.83595, -1.82532, -6.62742, -5.19712, ... (16 values)]; y=[7.66686, 8.94456, -9.45233, 8.35504, -7.56951, 4.95696, ... (16 values)]",
               "coef=[0.571175, 1.03164]; residual_rms=[6.22705]",
               "coef=[0.571175, 1.03164]; residual_rms=[6.22705]",
-              "8.88e-16",
-              "8.61e-16",
+              "4.44e-16",
+              "4.3e-16",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -588,8 +589,8 @@
               "x=[-0.318304, -0.375445, 5.65143, 9.29119, 4.14193, -4.52527, ... (16 values)]; y=[-3.11484, -8.88795, 5.25745, -9.96962, -8.14313, 9.87008, ... (16 values)]",
               "coef=[-0.125745, -0.928711]; residual_rms=[6.48316]",
               "coef=[-0.125745, -0.928711]; residual_rms=[6.48316]",
-              "1.11e-16",
-              "1.2e-16",
+              "0",
+              "0",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -601,7 +602,7 @@
               "x=[9.73614, 4.07333, 4.46315, 4.64996, 0.34791, -6.45147, ... (16 values)]; y=[-8.64532, 7.73742, -9.55859, 0.745734, -6.44776, -7.0601, ... (16 values)]",
               "coef=[0.174474, -2.11186]; residual_rms=[5.98439]",
               "coef=[0.174474, -2.11186]; residual_rms=[5.98439]",
-              "4.44e-16",
+              "5.55e-17",
               "3.18e-16",
               "abs 1e-12, rel 1e-09",
               "pass",
@@ -613,26 +614,26 @@
               "boundary_min",
               "x=[-1e+06, -1e+06, -1e+06, -1e+06, -1e+06, -1e+06, ... (16 values)]; y=[8.10762, 9.3782, 6.19191, 7.33393, -0.0842055, -2.52436, ... (16 values)]",
               "coef=[-inf, -inf]; residual_rms=[nan]",
-              "coef=[-1.63137e-05, -13.9261]; residual_rms=[5.1569]",
+              "coef=[-inf, -inf]; residual_rms=[nan]",
               "0",
               "0",
               "abs 1e-12, rel 1e-09",
-              "fail",
-              "INF_MISMATCH",
-              "coef(1): MATLAB -inf, C -1.6313694533692722e-05 (INF_MISMATCH; 2 element(s) differ); residual_rms(1): MATLAB nan, C 5.15689947887052 (NAN_MISMATCH; 1 element(s) differ)"
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
             ],
             [
               "8",
               "boundary_max",
               "x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (16 values)]; y=[-8.56796, 2.49254, 5.57224, 0.220825, -0.445802, 5.44214, ... (16 values)]",
               "coef=[-inf, inf]; residual_rms=[nan]",
-              "coef=[1.83132e-06, -1.05263]; residual_rms=[5.37438]",
+              "coef=[-inf, inf]; residual_rms=[nan]",
               "0",
               "0",
               "abs 1e-12, rel 1e-09",
-              "fail",
-              "INF_MISMATCH",
-              "coef(1): MATLAB -inf, C 1.831318042527703e-06 (INF_MISMATCH; 2 element(s) differ); residual_rms(1): MATLAB nan, C 5.374378014118481 (NAN_MISMATCH; 1 element(s) differ)"
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
             ],
             [
               "9",
@@ -653,8 +654,8 @@
               "x=[-5.66442, -8.17535, -0.997377, -1.75391, -7.6377, -2.04515, ... (16 values)]; y=[-0.209762, -9.30541, -0.941865, -3.66765, -5.1363, -5.05146, ... (16 values)]",
               "coef=[0.202989, -0.0788734]; residual_rms=[5.00146]",
               "coef=[0.202989, -0.0788734]; residual_rms=[5.00146]",
-              "7.63e-16",
-              "9.68e-15",
+              "1.07e-15",
+              "1.35e-14",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -665,39 +666,39 @@
               "large",
               "x=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (16 values)]; y=[-2.90822, -9.05024, -2.57471, 4.62818, -7.5626, 5.53969, ... (16 values)]",
               "coef=[inf, -inf]; residual_rms=[nan]",
-              "coef=[-5.16311e-06, 4.05721]; residual_rms=[5.79843]",
+              "coef=[-inf, inf]; residual_rms=[nan]",
               "0",
               "0",
               "abs 1e-12, rel 1e-09",
               "fail",
               "INF_MISMATCH",
-              "coef(1): MATLAB inf, C -5.163114110811621e-06 (INF_MISMATCH; 2 element(s) differ); residual_rms(1): MATLAB nan, C 5.7984331001723115 (NAN_MISMATCH; 1 element(s) differ)"
+              "coef(1): MATLAB inf, C -inf (INF_MISMATCH; 2 element(s) differ)"
             ],
             [
               "12",
               "tiny",
               "x=[1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, ... (16 values)]; y=[-6.96658, -3.32152, 9.31654, 0.673946, 3.85368, -4.24807, ... (16 values)]",
               "coef=[inf, -inf]; residual_rms=[nan]",
-              "coef=[-5.62166e+11, 0.899072]; residual_rms=[4.75517]",
+              "coef=[-6.63094e+11, 1]; residual_rms=[4.75517]",
               "0",
               "0",
               "abs 1e-12, rel 1e-09",
               "fail",
               "INF_MISMATCH",
-              "coef(1): MATLAB inf, C -562166312461.7249 (INF_MISMATCH; 2 element(s) differ); residual_rms(1): MATLAB nan, C 4.755167185034136 (NAN_MISMATCH; 1 element(s) differ)"
+              "coef(1): MATLAB inf, C -663094478987.92 (INF_MISMATCH; 2 element(s) differ); residual_rms(1): MATLAB nan, C 4.755167185034136 (NAN_MISMATCH; 1 element(s) differ)"
             ],
             [
               "13",
               "large",
               "x=[1e+150, 1e+150, 1e+150, 1e+150, 1e+150, 1e+150, ... (16 values)]; y=[-7.57811, -0.0302206, -4.94656, -6.64328, 6.26694, -5.12355, ... (16 values)]",
               "coef=[1.16669e-150, -2]; residual_rms=[5.78074]",
-              "coef=[2.68884e-149, -27.7217]; residual_rms=[5.78074]",
-              "25.7",
-              "22",
+              "coef=[inf, -inf]; residual_rms=[nan]",
+              "0",
+              "0",
               "abs 1e-12, rel 1e-09",
               "fail",
-              "TOLERANCE_EXCEEDED",
-              "coef(2): MATLAB -2.0, C -27.721699931177664 (TOLERANCE_EXCEEDED; 1 element(s) differ)"
+              "INF_MISMATCH",
+              "coef(1): MATLAB 1.1666855947023522e-150, C inf (INF_MISMATCH; 2 element(s) differ); residual_rms(1): MATLAB 5.780738062809057, C nan (NAN_MISMATCH; 1 element(s) differ)"
             ],
             [
               "14",
@@ -757,8 +758,8 @@
               "x=[-10, -8.66667, -7.33333, -6, -4.66667, -3.33333, ... (16 values)]; y=[1.32757, -9.01855, 8.35232, 4.70847, -1.60843, -6.96182, ... (16 values)]",
               "coef=[-0.23364, -1.92327]; residual_rms=[5.25338]",
               "coef=[-0.23364, -1.92327]; residual_rms=[5.25338]",
-              "2.78e-17",
-              "1.19e-16",
+              "0",
+              "0",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -769,26 +770,26 @@
               "boundary_min",
               "x=[-7.55445, 1.22232, 8.83595, 2.44901, -4.25867, -7.68515, ... (16 values)]; y=[-1e+06, -1e+06, -1e+06, -1e+06, -1e+06, -1e+06, ... (16 values)]",
               "coef=[-1.81462e-12, -1e+06]; residual_rms=[1.16415e-10]",
-              "coef=[2.19198e-12, -1e+06]; residual_rms=[1.16415e-10]",
-              "4.01e-12",
-              "2.21",
+              "coef=[5.44387e-12, -1e+06]; residual_rms=[1.16415e-10]",
+              "7.26e-12",
+              "4",
               "abs 1e-12, rel 1e-09",
               "fail",
               "TOLERANCE_EXCEEDED_NOISE_FLOOR",
-              "coef(1): MATLAB -1.814621714407658e-12, C 2.1919809326771875e-12 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
+              "coef(1): MATLAB -1.814621714407658e-12, C 5.4438651432229726e-12 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
             ],
             [
               "20",
               "boundary_max",
               "x=[1.67017, -2.18625, 7.21378, -3.76494, 0.395665, -8.35843, ... (16 values)]; y=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (16 values)]",
               "coef=[1.43159e-11, 1e+06]; residual_rms=[1.16415e-10]",
-              "coef=[3.97465e-12, 1e+06]; residual_rms=[1.16415e-10]",
-              "1.03e-11",
-              "0.722",
+              "coef=[1.43159e-11, 1e+06]; residual_rms=[1.16415e-10]",
+              "0",
+              "0",
               "abs 1e-12, rel 1e-09",
-              "fail",
-              "TOLERANCE_EXCEEDED_NOISE_FLOOR",
-              "coef(1): MATLAB 1.4315926792558956e-11, C 3.974654715385684e-12 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
+              "pass",
+              "MATCH",
+              "All outputs match the reference within tolerance."
             ],
             [
               "21",
@@ -821,22 +822,22 @@
               "large",
               "x=[-4.09813, -2.39126, 6.61173, -7.72955, 8.55617, 4.4353, ... (16 values)]; y=[1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, ... (16 values)]",
               "coef=[-5.46068e-12, 1e+06]; residual_rms=[0]",
-              "coef=[1.32284e-12, 1e+06]; residual_rms=[0]",
-              "6.78e-12",
-              "1.24",
+              "coef=[-2.73034e-12, 1e+06]; residual_rms=[0]",
+              "2.73e-12",
+              "0.5",
               "abs 1e-12, rel 1e-09",
               "fail",
               "TOLERANCE_EXCEEDED_NOISE_FLOOR",
-              "coef(1): MATLAB -5.46067693195165e-12, C 1.3228409877268125e-12 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
+              "coef(1): MATLAB -5.46067693195165e-12, C -2.730338465975825e-12 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
             ],
             [
               "24",
               "tiny",
               "x=[5.05675, -6.36015, 1.8863, 4.77453, 1.3866, 6.82215, ... (16 values)]; y=[1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, ... (16 values)]",
               "coef=[6.88959e-30, 1e-12]; residual_rms=[0]",
-              "coef=[-2.44618e-30, 1e-12]; residual_rms=[0]",
-              "9.34e-30",
-              "1.36",
+              "coef=[0, 1e-12]; residual_rms=[0]",
+              "6.89e-30",
+              "1",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -847,13 +848,13 @@
               "large",
               "x=[9.10495, 7.88809, 2.77843, -3.02574, -8.0006, -8.67451, ... (16 values)]; y=[1e+150, 1e+150, 1e+150, 1e+150, 1e+150, 1e+150, ... (16 values)]",
               "coef=[0, 1e+150]; residual_rms=[0]",
-              "coef=[-4.805e+132, 1e+150]; residual_rms=[0]",
-              "4.81e+132",
+              "coef=[-4.78323e+132, 1e+150]; residual_rms=[0]",
+              "4.78e+132",
               "0",
               "abs 1e-12, rel 1e-09",
               "fail",
               "TOLERANCE_EXCEEDED_NOISE_FLOOR",
-              "coef(1): MATLAB 0.0, C -4.805004898113036e+132 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
+              "coef(1): MATLAB 0.0, C -4.783226458811016e+132 (TOLERANCE_EXCEEDED_NOISE_FLOOR; 1 element(s) differ). The differing elements are below the rounding noise of the output's largest element; they pass with rel_mode='max' (error relative to the output scale)."
             ],
             [
               "26",
@@ -874,8 +875,8 @@
               "x=[-4.29486, -9.00453, -1.82851, 2.73105, 6.41123, -2.40313, ... (16 values)]; y=[1, 0, 0, 0, 0, 0, ... (16 values)]",
               "coef=[-0.00968025, 0.0544644]; residual_rms=[0.237692]",
               "coef=[-0.00968025, 0.0544644]; residual_rms=[0.237692]",
-              "0",
-              "0",
+              "6.94e-18",
+              "1.27e-16",
               "abs 1e-12, rel 1e-09",
               "pass",
               "MATCH",
@@ -993,7 +994,7 @@
             ],
             [
               "Duration (s)",
-              "7.71"
+              "7.82"
             ]
           ]
         }
@@ -1099,18 +1100,18 @@
             [
               "original",
               "partially_validated",
-              "24",
-              "10",
+              "27",
+              "7",
               "0",
-              "4.81e+132"
+              "4.78e+132"
             ],
             [
               "optimized",
               "partially_validated",
-              "24",
-              "10",
+              "27",
+              "7",
               "0",
-              "4.81e+132"
+              "4.78e+132"
             ]
           ],
           "caption": ""
@@ -1162,10 +1163,10 @@
           "rows": [
             [
               "host",
-              "941",
-              "941",
-              "32",
-              "32",
+              "961",
+              "961",
+              "24",
+              "24",
               "0",
               "0",
               "0",
@@ -1173,8 +1174,8 @@
             ],
             [
               "cortex-m4",
-              "768",
-              "768",
+              "784",
+              "784",
               "0",
               "0",
               "0",
@@ -1184,8 +1185,8 @@
             ],
             [
               "cortex-m0",
-              "756",
-              "756",
+              "768",
+              "768",
               "0",
               "0",
               "0",
@@ -1195,8 +1196,8 @@
             ],
             [
               "riscv32",
-              "1336",
-              "1336",
+              "1376",
+              "1376",
               "0",
               "0",
               "0",
@@ -1224,8 +1225,8 @@
             [
               "host",
               "linear_fit",
-              "336",
-              "336"
+              "416",
+              "416"
             ],
             [
               "host",
@@ -1260,8 +1261,8 @@
             [
               "riscv32",
               "linear_fit",
-              "656",
-              "656"
+              "848",
+              "848"
             ],
             [
               "riscv32",

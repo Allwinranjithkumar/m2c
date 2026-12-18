@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MATLAB Analysis Report - DTMF decoder (inogii/dtmf)</title>
+<style>
+body{font:14px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:#1b2430;margin:0;background:#fff}
+main{max-width:1100px;margin:0 auto;padding:32px 40px 64px}
+h1{font-size:22px;margin:0 0 4px;font-weight:600}
+h2{font-size:16px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #d5dbe3;font-weight:600}
+.meta{color:#5b6675;font-size:12.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:12.5px}
+th,td{border:1px solid #d5dbe3;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f7;font-weight:600}
+table.kv td:first-child{width:34%;color:#3c4654;background:#f8fafb}
+td{word-break:break-word}
+pre{background:#f6f8fa;border:1px solid #d5dbe3;padding:10px 12px;font:12px/1.45 "IBM Plex Mono",Consolas,monospace;
+overflow-x:auto;white-space:pre}
+.note{padding:8px 12px;margin:8px 0;border:1px solid #c9d3df;background:#f4f7fa}
+.note.warning{border-color:#e0b35a;background:#fff8e8}
+.caption{color:#5b6675;font-size:12px}
+footer{margin-top:40px;color:#5b6675;font-size:12px}
+</style></head><body><main>
+<h1>MATLAB Analysis Report</h1>
+<div class="meta">Project: DTMF decoder (inogii/dtmf) &middot; Generated 2026-12-18T20:47:26+00:00 (UTC)</div>
+<table class="kv"><tr><td>m2c version</td><td>0.9.0</td></tr><tr><td>C compiler</td><td>clang version 22.1.8</td></tr><tr><td>MATLAB</td><td>R2023a</td></tr><tr><td>GNU Octave</td><td>unavailable</td></tr><tr><td>Python</td><td>3.11.9</td></tr><tr><td>Platform</td><td>Windows-10-10.0.26300-SP0</td></tr><tr><td>analysis id</td><td>17</td></tr><tr><td>conversion id</td><td>12</td></tr><tr><td>validation run id</td><td>11</td></tr><tr><td>optimization run id</td><td>10</td></tr></table>
+<h2>Summary</h2>
+
+<table class="kv"><tr><td>Entry function</td><td>goertzel</td></tr><tr><td>Feasibility</td><td>convertible with warnings</td></tr><tr><td>Errors</td><td>0</td></tr><tr><td>Warnings</td><td>0</td></tr><tr><td>Numerical hazards</td><td>2</td></tr><tr><td>MATLAB execution allowed for reference runs</td><td>yes</td></tr></table>
+
+<p>The code is inside the supported subset. 0 warning(s) and 2 numerical hazard(s) should be reviewed; hazards are targeted by generated test cases.</p>
+
+<p>goertzel takes frecuencias (double 1x12), fs (double 1x1), x (double 102x1) and returns magnitud (double 1x12). It contains 3 loops, nested up to 2 deep; all loop trip counts are fixed at generation time. MATLAB functions used: cos, length, pi, round, sqrt, zeros. Points needing attention: 1 division, 1 domain.</p>
+<h2>Source files</h2>
+
+
+<table><thead><tr><th>File</th><th>Lines</th><th>Functions</th><th>Calls</th></tr></thead><tbody>
+<tr><td>TEST_01.m</td><td>44320</td><td></td><td></td></tr><tr><td>TEST_02.m</td><td>33760</td><td></td><td></td></tr><tr><td>TEST_X1.m</td><td>33761</td><td></td><td></td></tr><tr><td>TEST_X2.m</td><td>33760</td><td></td><td></td></tr><tr><td>TEST_X3.m</td><td>33760</td><td></td><td></td></tr><tr><td>TEST_X4.m</td><td>33760</td><td></td><td></td></tr><tr><td>goertzel.m</td><td>38</td><td>goertzel</td><td></td></tr><tr><td>main.m</td><td>132</td><td></td><td></td></tr><tr><td>procesar.m</td><td>25</td><td>procesar</td><td></td></tr><tr><td>testArmonico.m</td><td>27</td><td>testArmonico</td><td>goertzel</td></tr><tr><td>testEnergiaTotal.m</td><td>24</td><td>testEnergiaTotal</td><td></td></tr><tr><td>testGiro.m</td><td>17</td><td>testGiro</td><td></td></tr><tr><td>testMagnitud.m</td><td>28</td><td>testMagnitud</td><td></td></tr><tr><td>testOffset.m</td><td>18</td><td>testOffset</td><td></td></tr></tbody></table>
+<h2>Functions, inputs and outputs</h2>
+
+
+<table><thead><tr><th>Function</th><th>File</th><th>Inputs</th><th>Outputs</th><th>Loops</th><th>Complexity</th></tr></thead><tbody>
+<tr><td>goertzel</td><td>goertzel.m</td><td>frecuencias: double 1x12; fs: double 1x1; x: double 102x1</td><td>magnitud: double 1x12</td><td>3</td><td>1248 loop iterations</td></tr></tbody></table>
+<h2>Dependency graph</h2>
+
+
+<table><thead><tr><th>Caller</th><th>Callee</th><th>Kind</th></tr></thead><tbody>
+<tr><td>testArmonico</td><td>goertzel</td><td>call</td></tr></tbody></table>
+<h2>MATLAB functions used</h2>
+
+
+<table><thead><tr><th>Function</th><th>Uses</th><th>Support</th><th>C equivalent</th><th>Note</th></tr></thead><tbody>
+<tr><td>abs</td><td>2</td><td>supported</td><td>fabs / integer abs with saturation</td><td></td></tr><tr><td>cos</td><td>4</td><td>supported</td><td>cos / cosf from &lt;math.h&gt;</td><td>Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards.</td></tr><tr><td>false</td><td>5</td><td>supported</td><td>literal constant</td><td></td></tr><tr><td>length</td><td>16</td><td>supported</td><td>compile-time constant</td><td></td></tr><tr><td>log10</td><td>2</td><td>supported</td><td>log10 / log10f from &lt;math.h&gt;</td><td>Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards.</td></tr><tr><td>max</td><td>2</td><td>supported</td><td>loop with NaN-skipping comparison</td><td>Forms: min(x), [m,i]=min(x), min(a,b), min(x,[],dim). NaN values are ignored as in MATLAB.</td></tr><tr><td>pi</td><td>1</td><td>supported</td><td>literal constant</td><td></td></tr><tr><td>round</td><td>2</td><td>supported</td><td>floor/ceil/round/trunc</td><td>round() rounds half away from zero in both MATLAB and C99.</td></tr><tr><td>sqrt</td><td>2</td><td>supported</td><td>sqrt / sqrtf from &lt;math.h&gt;</td><td>Real arguments only. MATLAB returns complex results outside the real domain (e.g. sqrt(-1)); the generated C returns NaN there. Such cases are reported as domain hazards.</td></tr><tr><td>strcmp</td><td>6</td><td>unsupported</td><td></td><td>Text processing is not supported for embedded generation.</td></tr><tr><td>true</td><td>5</td><td>supported</td><td>literal constant</td><td></td></tr></tbody></table>
+<h2>Diagnostics</h2>
+
+
+<table><thead><tr><th>Severity</th><th>Code</th><th>Location</th><th>Message</th><th>Suggested change</th></tr></thead><tbody>
+<tr><td>info</td><td>I_SCRIPT</td><td>TEST_01.m:0</td><td>TEST_01.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_SCRIPT</td><td>TEST_02.m:0</td><td>TEST_02.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_SCRIPT</td><td>TEST_X1.m:0</td><td>TEST_X1.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_SCRIPT</td><td>TEST_X2.m:0</td><td>TEST_X2.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_SCRIPT</td><td>TEST_X3.m:0</td><td>TEST_X3.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_SCRIPT</td><td>TEST_X4.m:0</td><td>TEST_X4.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_SCRIPT</td><td>main.m:0</td><td>main.m is a script; scripts are not converted and are not part of the program reached from the entry function.</td><td>To convert its code, wrap the script body in a function with explicit inputs and outputs.</td></tr><tr><td>info</td><td>I_PREALLOC_IDIOM</td><td>goertzel.m:6</td><td>&#39;ycuadrado&#39; is created by an indexed assignment; generated as a zero-filled fixed-size array (zeros) followed by the assignment, as MATLAB does</td><td></td></tr><tr><td>info</td><td>I_PREALLOC_IDIOM</td><td>goertzel.m:32</td><td>&#39;magnitud&#39; is created by an indexed assignment; generated as a zero-filled fixed-size array (zeros) followed by the assignment, as MATLAB does</td><td></td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>procesar.m:1</td><td>function &#39;procesar&#39; is not called from the entry point and is not converted</td><td></td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>testArmonico.m:1</td><td>function &#39;testArmonico&#39; is not called from the entry point and is not converted</td><td></td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>testEnergiaTotal.m:1</td><td>function &#39;testEnergiaTotal&#39; is not called from the entry point and is not converted</td><td></td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>testGiro.m:1</td><td>function &#39;testGiro&#39; is not called from the entry point and is not converted</td><td></td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>testMagnitud.m:1</td><td>function &#39;testMagnitud&#39; is not called from the entry point and is not converted</td><td></td></tr><tr><td>info</td><td>I_UNREACHABLE</td><td>testOffset.m:1</td><td>function &#39;testOffset&#39; is not called from the entry point and is not converted</td><td></td></tr></tbody></table>
+<h2>Numerical hazards</h2>
+
+
+<table><thead><tr><th>Kind</th><th>Location</th><th>Description</th></tr></thead><tbody>
+<tr><td>division</td><td>goertzel.m:10</td><td>division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)</td></tr><tr><td>domain</td><td>goertzel.m:35</td><td>sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN</td></tr></tbody></table>
+
+<footer>Generated by m2c 0.9.0. Figures in this report come from stored analysis, build,
+validation and measurement records; anything that was not run is marked as not run.</footer>
+</main></body></html>

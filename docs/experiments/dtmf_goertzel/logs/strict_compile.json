@@ -1,0 +1,30 @@
+{
+ "flags": [
+  "-Wall",
+  "-Wextra",
+  "-pedantic",
+  "-Wconversion",
+  "-Wsign-conversion",
+  "-Wshadow",
+  "-Wdouble-promotion",
+  "-Wfloat-equal",
+  "-Wcast-qual",
+  "-Wundef",
+  "-Wstrict-prototypes",
+  "-Wmissing-prototypes",
+  "-Wvla",
+  "-Wnull-dereference",
+  "-Wcomma"
+ ],
+ "files": [
+  {
+   "file": "goertzel.c",
+   "ok": true,
+   "warnings": [],
+   "errors": [],
+   "gate_violations": []
+  }
+ ],
+ "warnings": 0,
+ "ok": true
+}

@@ -1,0 +1,8 @@
+[    0.00 s] optimize job started on worker Sumathi:17636
+[   17.11 s] static analysis of the converted program
+[   28.45 s] building optimized variant: licm, cse
+[   33.60 s] regression: validating the original variant
+[   35.40 s] regression: validating the optimized variant
+[   37.13 s] benchmarking both variants on case 1 (-O2), 5 interleaved rounds
+[   55.70 s] measuring code size and stack frames
+[   60.00 s] optimization run finished

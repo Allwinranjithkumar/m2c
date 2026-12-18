@@ -140,3 +140,41 @@ def test_entry_without_types_is_not_called_unreachable():
     c = codes(analyze("function y = f(x)\ny = x + 1;\nend\n"))
     assert "E_ENTRY_TYPES" in c
     assert "I_UNREACHABLE" not in c
+
+
+def test_preallocation_idiom_with_constant_size():
+    src = ("function y = f(x)\n"
+           "y(4) = 0;\n"
+           "for k = 1:4\n    y(k) = x(k) * 2;\nend\nend\n")
+    rep = analyze(src, input_overrides={"x": {"class": "double", "rows": 1, "cols": 4}})
+    assert rep["feasibility"]["status"] != "not_convertible", codes(rep)
+    assert "I_PREALLOC_IDIOM" in codes(rep)
+    out = rep["functions"]["f"]["outputs"][0]
+    assert (out["rows"], out["cols"]) == (1, 4)
+
+
+def test_preallocation_idiom_not_applied_to_data_dependent_size():
+    src = "function y = f(x, n)\ny(n) = 0;\nend\n"
+    rep = analyze(src, input_overrides={"x": {"rows": 1, "cols": 4}, "n": {"rows": 1, "cols": 1}})
+    assert "E_NOT_PREALLOCATED" in codes(rep)
+
+
+def test_scripts_and_outside_forbidden_calls_do_not_block():
+    srcs = {"f.m": "function y = f(x)\narguments\n    x (1,1) double\nend\ny = 2 * x;\nend\n",
+            "driver.m": "clear\nsystem('dir');\ndisp(f(2));\n"}
+    rep = analyze_project(srcs, "f")
+    c = codes(rep)
+    assert rep["feasibility"]["status"] != "not_convertible", c
+    assert "I_SCRIPT" in c and "W_FORBIDDEN_OUTSIDE" in c and "E_FORBIDDEN" not in c
+    assert rep["security"]["program_files"] == ["f.m"]
+    assert rep["security"]["matlab_execution_allowed"] is True
+    # 'clear' alone is not a forbidden call
+    assert all(x["name"] != "clear" for x in rep["security"]["forbidden_calls"])
+
+
+def test_forbidden_call_inside_program_still_blocks():
+    srcs = {"f.m": "function y = f(x)\narguments\n    x (1,1) double\nend\ny = g(x);\nend\n",
+            "g.m": "function y = g(x)\nsystem('dir');\ny = x;\nend\n"}
+    rep = analyze_project(srcs, "f")
+    assert "E_FORBIDDEN" in codes(rep)
+    assert rep["security"]["matlab_execution_allowed"] is False

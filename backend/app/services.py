@@ -159,6 +159,8 @@ def run_analysis(s: Session, project: Project, entry: str | None = None,
     srcs = sources_of(project)
     if not srcs:
         raise UserError("the project has no MATLAB (.m) files")
+    if input_overrides is None:
+        input_overrides = project.entry_inputs or None
     rep = analyze_project(srcs, entry or project.entry, input_overrides)
     slx = []
     for f in project.files:
@@ -168,7 +170,7 @@ def run_analysis(s: Session, project: Project, entry: str | None = None,
             except simulink.SimulinkError as e:
                 slx.append({"name": f.name, "experimental": True, "error": str(e)})
     a = Analysis(project_id=project.id, entry=rep.get("entry"), status=rep["feasibility"]["status"],
-                 source_hash=source_hash(srcs), report=_jsonable(public(rep)), simulink=slx or None)
+                 source_hash=source_hash(srcs), report=_jsonable({**public(rep), "entry_inputs": input_overrides}), simulink=slx or None)
     s.add(a)
     if rep.get("entry") and not project.entry:
         project.entry = rep["entry"]
@@ -198,9 +200,10 @@ def create_suite(s: Session, project: Project, seed: int | None = None, n_nomina
                  name: str | None = None) -> TestSuite:
     st = get_settings(s)["validation"]
     srcs = sources_of(project)
-    rep = analyze_project(srcs, project.entry)
+    rep = analyze_project(srcs, project.entry, project.entry_inputs or None)
     if rep["feasibility"]["status"] == "not_convertible" or not rep.get("entry"):
-        raise UserError("test cases need a convertible entry function with an arguments block")
+        raise UserError("test cases need a convertible entry function with input types (an arguments block "
+                        "or the project's entry input types)")
     seed = int(st["seed"] if seed is None else seed)
     n_nominal = int(st["n_nominal"] if n_nominal is None else n_nominal)
     if not (0 <= n_nominal <= 200):
@@ -219,7 +222,8 @@ def create_suite(s: Session, project: Project, seed: int | None = None, n_nomina
     return ts
 
 
-def add_user_case(s: Session, suite: TestSuite, inputs: dict, description: str, expect: str) -> TestCase:
+def add_user_case(s: Session, suite: TestSuite, inputs: dict, description: str, expect: str,
+                  category: str = "user") -> TestCase:
     if expect not in ("compare", "reject"):
         raise UserError("expect must be 'compare' or 'reject'")
     if len(suite.cases) >= 2000:
@@ -247,7 +251,7 @@ def add_user_case(s: Session, suite: TestSuite, inputs: dict, description: str, 
     if extra:
         raise UserError(f"unknown input(s): {', '.join(sorted(extra))}")
     no = max((c.case_no for c in suite.cases), default=0) + 1
-    tc = TestCase(suite_id=suite.id, case_no=no, category="user", description=description[:500] or "user case",
+    tc = TestCase(suite_id=suite.id, case_no=no, category=category or "user", description=description[:500] or "user case",
                   inputs=clean, expect=expect, origin="user")
     s.add(tc)
     suite.cases.append(tc)
@@ -291,7 +295,7 @@ def compile_check(files: dict, target: str, std: str) -> dict:
 def do_convert(s: Session, conv: Conversion, log) -> None:
     cfg = CodegenConfig.from_dict(conv.config)
     log("analysing MATLAB sources")
-    rep = analyze_project(conv.sources, conv.config.get("entry"))
+    rep = analyze_project(conv.sources, conv.config.get("entry"), conv.config.get("entry_inputs"))
     if rep["feasibility"]["status"] == "not_convertible":
         conv.status = "failed"
         conv.error = {"message": "analysis reports blocking errors", "diagnostics":
@@ -346,11 +350,21 @@ MATLAB_LOCK = threading.Lock()  # one MATLAB/Octave process per worker at a time
 
 
 def reference_allowed(conv: Conversion) -> tuple[bool, str]:
-    rep = analyze_project(conv.sources, conv.config.get("entry"))
+    ok, why, _ = reference_sources(conv)
+    return ok, why
+
+
+def reference_sources(conv: Conversion) -> tuple[bool, str, dict]:
+    """Whether MATLAB may run this conversion's sources, and the files it gets: only the files of the program
+    reached from the entry function (driver scripts and unrelated files stay out of the run directory)."""
+    rep = analyze_project(conv.sources, conv.config.get("entry"), conv.config.get("entry_inputs"))
     sec = rep.get("security", {})
+    files = sec.get("program_files") or list(conv.sources)
+    srcs = {k: v for k, v in conv.sources.items() if k in files}
     if not sec.get("matlab_execution_allowed"):
-        return False, "The MATLAB sources contain calls that are never executed (system access, eval, file I/O)."
-    return True, ""
+        return False, ("The program reached from the entry function contains calls that are never executed "
+                       "(system access, eval, file I/O)."), srcs
+    return True, "", srcs
 
 
 def project_query(s: Session):

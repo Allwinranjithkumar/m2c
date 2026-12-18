@@ -9,6 +9,7 @@ video/build/shots (run video/capture.mjs first).
 from __future__ import annotations
 
 import io
+import json
 import struct
 import zlib
 from pathlib import Path
@@ -292,7 +293,7 @@ def build():
     story.append(table([
         ["FIR result", "Measured"],
         ["Host compile", "0 warnings"],
-        ["Validation against MATLAB R2023a", "20 of 20 cases passed; largest relative error 4.99e-14"],
+        ["Validation against MATLAB R2023a", "20 of 20 cases passed; every output value identical to MATLAB's (maximum error 0)"],
         ["Test suite", "20 generated cases: random, boundary, zero, negative, very large, very small, impulse, step, "
                        "alternating, ramp, and invalid inputs"],
     ], [62 * mm, W - 62 * mm], S))
@@ -311,7 +312,7 @@ def build():
         ["Signal processing (DFT spectrum)", "convertible", "0 warnings; ok", "partially validated", "19 / 20"],
         ["Digital filter (15-tap FIR)", "convertible", "0 warnings; ok", "validated", "20 / 20"],
         ["Control system (PID step response)", "convertible", "0 warnings; ok", "validated", "30 / 30"],
-        ["Numerical solver (least-squares fit)", "convertible", "0 warnings; ok", "partially validated", "24 / 34"],
+        ["Numerical solver (least-squares fit)", "convertible", "0 warnings; ok", "partially validated", "27 / 34"],
         ["Fixed point (Q15 scaling)", "convertible", "0 warnings; ok", "validated", "26 / 26"],
         ["Unsupported constructs (peak collector)", "not convertible", "-", "-", "-"],
     ], [56 * mm, 25 * mm, 36 * mm, 30 * mm, W - 147 * mm], S))
@@ -319,18 +320,66 @@ def build():
     story.append(Paragraph("Reading the partial results", S["h2"]))
     story += bullets(S, [
         "Signal processing: one case differs from MATLAB at the floating-point noise floor.",
-        "Numerical solver: ten cases differ: four Inf mismatches, one NaN mismatch, one tolerance failure and four "
-        "at the noise floor. On singular systems the C linear solver does not reproduce MATLAB's behaviour.",
+        "Numerical solver: seven cases differ: three Inf mismatches, one NaN mismatch and three at the floating-point "
+        "noise floor. On singular systems the C linear solver does not reproduce MATLAB's behaviour.",
         "The unsupported example is refused with three errors (no declared input types, and a call to "
         "<font name='PlexMono'>eval</font>), each with the change that would make it convertible.",
     ])
     story.append(Paragraph("An optimization, measured honestly", S["h2"]))
     story.append(Paragraph(
         "On the FIR filter, switching the generated code from double to single precision reduced Cortex-M4 code "
-        "from 168 to 146 bytes and RISC-V code from 340 to 216 bytes. It also made one case fail (inputs of 1e150, "
-        "which do not fit in single precision), so the run is marked <b>new failures</b>, and the host timing "
-        "showed <b>no measurable difference</b> because the change was smaller than the run-to-run variation. m2c "
-        "reports all three facts rather than only the good one.", S["body"]))
+        "from 172 to 150 bytes. It also made cases fail validation that pass in double precision (only 4 of 20 "
+        "outputs stayed bit-identical), so the run is marked <b>new failures</b>, and the host timing showed "
+        "<b>no measurable difference</b> because the change was smaller than the run-to-run variation. m2c reports "
+        "all three facts rather than only the good one.", S["body"]))
+    story.append(PageBreak())
+
+    # real-project experiment (numbers read from the exported experiment record)
+    xj = json.loads((ROOT / "docs" / "experiments" / "dtmf_goertzel" / "report" / "engineering_report.json").read_text())
+    xr = xj["record"]
+    xs, xm, xb = xr["validation"]["summary"], xr["validation"]["metrics"], xr["benchmarks"]
+    xo = xr["optimization"]
+    xsi = xr["project"]["source_info"]
+    us = lambda ns: f"{ns / 1000:.2f} us"  # noqa: E731
+    rs = next(m for m in xr["validation"]["metrics_by_category"] if m["category"] == "real_signal")
+    ocmp = (xo.get("stored_benchmark") or {}).get("comparison") or {}
+    story.append(Paragraph("A real project from GitHub", S["h1"]))
+    story.append(Paragraph(
+        f"To test the platform on code it was not written for, it imported a public MATLAB project, a DTMF telephone-"
+        f"tone decoder ({xsi['url'].replace('https://', '')}, commit {xsi['commit'][:12]}, {xsi['license_spdx']} licence), "
+        f"and converted its Goertzel function, goertzel.m, without editing it. MATLAB R2023a ran the original project "
+        f"and every comparison. The full engineering report (PDF, Word, JSON, CSV) is in the repository under "
+        f"docs/experiments/dtmf_goertzel.", S["body"]))
+    story.append(table([
+        ["Measure", "Result"],
+        ["Original project in MATLAB", f"main.m decoded the recorded signal to the digits {xr['original_run']['output'].strip()}"],
+        ["Generated C", f"compiled with 0 warnings, also under the stricter warning set; clang static analyzer: no findings"],
+        ["Validation against MATLAB", f"{xs['passed']} of {xs['cases']} cases, including {rs['cases']} windows of the project's "
+                                      f"recorded signals; all {xm['elements_compared'] + xm['nonfinite_elements']} output values "
+                                      f"identical to MATLAB's (maximum error {xm['max_abs']:g})"],
+        ["Time per call (build host, MATLAB and C timed in alternating rounds)",
+         f"MATLAB {us(xb['matlab']['per_call_ns']['median'])}, generated C {us(xb['c']['per_call_ns']['median'])}, "
+         f"optimized C {us(xb['c_opt']['per_call_ns']['median'])} (medians of {xb['interleaved']['matlab_over_c']['rounds']} rounds). "
+         f"The generated C was not faster than MATLAB (faster in {xb['interleaved']['matlab_over_c']['rounds_favouring']} of "
+         f"{xb['interleaved']['matlab_over_c']['rounds']} rounds); the optimized C was "
+         f"{xb['interleaved']['matlab_over_c_opt']['median']:.1f}x faster than MATLAB, in every round"
+         if xb['interleaved']['matlab_over_c']['median'] < 1 else
+         f"MATLAB {us(xb['matlab']['per_call_ns']['median'])}, generated C {us(xb['c']['per_call_ns']['median'])}, "
+         f"optimized C {us(xb['c_opt']['per_call_ns']['median'])}"],
+        ["Optimization", f"hoisting cos() out of the inner loop cut the C's time per call by {xb['optimization_improvement_percent']['median']:.0f} % "
+                         f"(faster in {xb['optimization_improvement_percent']['rounds_favouring']} of "
+                         f"{xb['optimization_improvement_percent']['rounds']} rounds), with outputs bit-identical in "
+                         f"{xo['regression']['bit_identical_cases']}/{xo['regression']['compared_cases']} cases"],
+    ], [52 * mm, W - 52 * mm], S))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "Every result above was also checked without the platform: the original program, all 386 outputs and the "
+        "timings were reproduced with separate scripts (docs/experiments/dtmf_goertzel/independent_verification). "
+        "The experiment exposed platform defects, which were fixed and are listed in the report: the compiler was "
+        "fusing multiply-adds (FMA), which made the C round differently from MATLAB; an early timing method compared "
+        "MATLAB and C measured at different moments; the analyzer rejected a common preallocation idiom; and input "
+        "types could only come from an arguments block. Only the numeric kernel was converted: the project's "
+        "string-handling decoder logic is outside the supported subset.", S["body"]))
     story.append(PageBreak())
 
     # workspace
@@ -388,7 +437,7 @@ def build():
     story.append(table([
         ["Area", "Status"],
         ["Analysis, C generation, host compilation, sandboxed execution, validation against MATLAB, optimization, reports",
-         "Implemented and covered by 93 automated tests, plus 7 tests that run MATLAB"],
+         "Implemented and covered by 100 automated tests, plus 7 tests that run MATLAB"],
         ["Cross compilation for Cortex-M4, Cortex-M0, RISC-V 32", "Compile-only. Code is not run on, or simulated for, the targets"],
         ["GNU Octave as reference, GCC as compiler, PostgreSQL", "Supported in code, not tested (not installed on the development machine)"],
         ["AI notes (Anthropic API)", "Implemented; not exercised against the live API because no key was configured"],

@@ -138,7 +138,10 @@ def compile_sources(files: dict[str, str], mode: str = "exe", std: str = "c99", 
     if violations:
         return CompileResult(False, [], "", "", gate_violations=violations,
                              errors=[{"message": "source gate rejected the code"}])
-    flags = [f"-std={std}", "-Wall", "-Wextra", "-pedantic", opt, "-fno-common"]
+    # -ffp-contract=off: every operation rounds as written, as MATLAB does for scalar code. Without it clang
+    # fuses a*b + c into FMA instructions where the CPU has them, which changes results (and makes them depend
+    # on the machine) in cancellation-prone expressions.
+    flags = [f"-std={std}", "-Wall", "-Wextra", "-pedantic", opt, "-fno-common", "-ffp-contract=off"]
     flags += TARGETS.get(target, [])
     for d in defines or []:
         flags.append(f"-D{d}")

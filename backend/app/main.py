@@ -5,6 +5,7 @@ import atexit
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -25,9 +26,11 @@ from m2c.analysis.builtins import catalogue
 from m2c.codegen.config import CodegenConfig
 from m2c.optimize.engine import OPTIONS as OPT_OPTIONS
 
+from . import github_import as GH
 from . import services as SV
-from .db import (Activity, AIAdvice, Analysis, Conversion, Job, OptimizationRun, Project, SessionLocal, SourceFile,
-                 TestCase, TestSuite, ValidationRun, init_db)
+from . import experiments as EXP
+from .db import (Activity, AIAdvice, Analysis, Conversion, Experiment, ExperimentReport, Job, OptimizationRun, Project,
+                 SessionLocal, SourceFile, TestCase, TestSuite, ValidationRun, init_db)
 from .seed import seed_examples
 from .settings import BACKEND_DIR, CORS_ORIGINS, FRONTEND_DIST, SPAWN_WORKER, WORKER_THREADS
 
@@ -135,7 +138,9 @@ def ser_project(p: Project, s: Session, detail=False) -> dict:
     o = SV.latest(s, OptimizationRun, project_id=p.id)
     srcs = SV.sources_of(p)
     out = {"id": p.id, "name": p.name, "description": p.description, "entry": p.entry,
-           "example": p.example_key, "created_at": iso(p.created_at), "updated_at": iso(p.updated_at),
+           "example": p.example_key, "entry_inputs": p.entry_inputs,
+           "source_info": ({k: v for k, v in p.source_info.items() if k != "license_text"} if p.source_info else None),
+           "created_at": iso(p.created_at), "updated_at": iso(p.updated_at),
            "file_count": len(p.files), "source_hash": SV.source_hash(srcs),
            "analysis": {"id": a.id, "status": a.status, "created_at": iso(a.created_at),
                         "stale": a.source_hash != SV.source_hash(srcs)} if a else None,
@@ -265,10 +270,21 @@ class ProjectIn(BaseModel):
     description: str = Field(default="", max_length=4000)
 
 
+class InputType(BaseModel):
+    cls: str = Field(alias="class")
+    rows: int = Field(ge=1, le=65536)
+    cols: int = Field(ge=1, le=65536)
+
+
 class ProjectPatch(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
     description: str | None = Field(default=None, max_length=4000)
     entry: str | None = Field(default=None, max_length=64)
+    # {} clears them; omitted leaves them unchanged
+    entry_inputs: dict[str, InputType] | None = None
+
+
+ENTRY_CLASSES = ("double", "single", "int8", "int16", "int32", "uint8", "uint16", "uint32", "logical")
 
 
 @app.get("/api/projects")
@@ -285,6 +301,53 @@ def create_project(body: ProjectIn, s: Session = Depends(get_db)):
     return ser_project(p, s, detail=True)
 
 
+class GitHubImportIn(BaseModel):
+    url: str = Field(max_length=200)
+    ref: str = Field(default="HEAD", max_length=100)
+    name: str | None = Field(default=None, max_length=120)
+
+
+@app.post("/api/projects/import/github", status_code=201)
+def import_github(body: GitHubImportIn, s: Session = Depends(get_db)):
+    """Create a project from the .m files of a public GitHub repository at one commit (nothing is run)."""
+    try:
+        owner, repo = GH.parse_url(body.url)
+        archive = GH.read_archive(GH.fetch(owner, repo, body.ref.strip() or "HEAD"))
+    except GH.ImportError_ as e:
+        raise HTTPException(422, str(e))
+    if not archive["files"]:
+        raise HTTPException(422, "the repository has no .m files")
+    p = Project(name=(body.name or f"{owner}/{repo}").strip()[:120],
+                description=f"Imported from https://github.com/{owner}/{repo}")
+    s.add(p)
+    s.flush()
+    imported, skipped, seen = [], [], set()
+    for path in sorted(archive["files"], key=lambda x: (x.count("/"), x.lower())):
+        data, base = archive["files"][path], path.rsplit("/", 1)[-1]
+        if base.lower() in seen:
+            skipped.append((path, "a file with the same name was already imported from another folder"))
+            continue
+        try:
+            SV.put_file(s, p, base, data)
+        except SV.UserError as e:
+            skipped.append((path, str(e)))
+            continue
+        seen.add(base.lower())
+        imported.append((path, base, len(data), GH.sha256(data)))
+    if not imported:
+        raise HTTPException(422, "none of the repository's .m files could be imported: "
+                            + "; ".join(f"{a}: {b}" for a, b in skipped[:5]))
+    p.source_info = GH.provenance(owner, repo, body.ref, archive, imported, skipped)
+    commit = (p.source_info["commit"] or body.ref)[:12]
+    SV.log_activity(s, p.id, "project", f"Imported {len(imported)} file(s) from {owner}/{repo} at {commit}")
+    s.flush()
+    try:
+        SV.run_analysis(s, p)
+    except SV.UserError:
+        pass
+    return ser_project(p, s, detail=True)
+
+
 @app.get("/api/projects/{pid}")
 def get_project(pid: int, s: Session = Depends(get_db)):
     return ser_project(must(s.get(Project, pid), "project"), s, detail=True)
@@ -293,9 +356,22 @@ def get_project(pid: int, s: Session = Depends(get_db)):
 @app.patch("/api/projects/{pid}")
 def patch_project(pid: int, body: ProjectPatch, s: Session = Depends(get_db)):
     p = must(s.get(Project, pid), "project")
-    for k, v in body.model_dump(exclude_none=True).items():
+    data = body.model_dump(exclude_none=True, by_alias=True)
+    inputs = data.pop("entry_inputs", None)
+    for k, v in data.items():
         setattr(p, k, v.strip() if isinstance(v, str) else v)
+    if inputs is not None:
+        for name, t in inputs.items():
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,62}", name):
+                raise HTTPException(422, f"'{name}' is not a MATLAB identifier")
+            if t["class"] not in ENTRY_CLASSES:
+                raise HTTPException(422, f"class of '{name}' must be one of {', '.join(ENTRY_CLASSES)}")
+            if t["rows"] * t["cols"] > 1_000_000:
+                raise HTTPException(422, f"'{name}' is larger than 1,000,000 elements")
+        p.entry_inputs = inputs or None
     SV.touch(p)
+    if inputs is not None and SV.sources_of(p):
+        SV.run_analysis(s, p)  # the verdict depends on the input types
     return ser_project(p, s, detail=True)
 
 
@@ -386,11 +462,13 @@ def convert(pid: int, body: dict | None = None, s: Session = Depends(get_db)):
     except (AssertionError, TypeError, ValueError) as e:
         raise HTTPException(422, f"invalid configuration: {e}")
     a = SV.latest(s, Analysis, project_id=pid)
-    if a is None or a.source_hash != SV.source_hash(srcs):
+    if (a is None or a.source_hash != SV.source_hash(srcs)
+            or (a.report or {}).get("entry_inputs") != (p.entry_inputs or None)):
         a = SV.run_analysis(s, p)
     if a.status == "not_convertible":
         raise HTTPException(422, "analysis reports blocking errors; see the analysis report")
     cfg["entry"] = a.entry
+    cfg["entry_inputs"] = p.entry_inputs or None
     c = Conversion(project_id=pid, analysis_id=a.id, status="queued", source_hash=a.source_hash, sources=srcs,
                    config=cfg)
     s.add(c)
@@ -440,6 +518,7 @@ class CaseIn(BaseModel):
     inputs: dict
     description: str = Field(default="", max_length=500)
     expect: str = "compare"
+    category: str = Field(default="user", pattern=r"^[a-z][a-z0-9_]{0,39}$")
 
 
 @app.post("/api/projects/{pid}/suites", status_code=201)
@@ -463,7 +542,7 @@ def get_suite(sid: int, s: Session = Depends(get_db)):
 @app.post("/api/suites/{sid}/cases", status_code=201)
 def add_case(sid: int, body: CaseIn, s: Session = Depends(get_db)):
     t = must(s.get(TestSuite, sid), "suite")
-    c = SV.add_user_case(s, t, body.inputs, body.description, body.expect)
+    c = SV.add_user_case(s, t, body.inputs, body.description, body.expect, body.category)
     SV.log_activity(s, t.project_id, "tests", f"Added user test case {c.case_no} to suite #{t.id}")
     return {"id": c.id, "case_no": c.case_no}
 
@@ -637,6 +716,126 @@ def get_report(pid: int, kind: str, format: str = Query("json", pattern="^(json|
     if download:
         stem = "".join(ch if ch.isalnum() else "_" for ch in p.name)[:40]
         headers["Content-Disposition"] = f'attachment; filename="{stem}_{kind}_report.{format}"'
+    return Response(body, media_type=mime, headers=headers)
+
+
+# ------------------------------------------------------------------ engineering experiments
+class ExperimentIn(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    conversion_id: int
+    validation_id: int
+    optimization_id: int | None = None
+    driver_script: str | None = Field(default=None, max_length=80)
+    bench_case_id: int
+    script_reps: int = Field(default=5, ge=1, le=50)
+    entry_reps: int = Field(default=30, ge=5, le=200)
+    c_rounds: int = Field(default=5, ge=1, le=15)
+    interleaved_rounds: int = Field(default=21, ge=3, le=61)
+    platform_fixes: list[str] = Field(default_factory=list, max_length=30)
+    use_matlab: bool = True  # False skips the MATLAB stage (original run and MATLAB timing)
+
+
+def ser_experiment(e: Experiment, s: Session, full=False) -> dict:
+    p = s.get(Project, e.project_id)
+    rec = e.record or {}
+    va = (rec.get("validation") or {}).get("summary") or {}
+    b = rec.get("benchmarks") or {}
+    reports = s.scalars(select(ExperimentReport).where(ExperimentReport.experiment_id == e.id)
+                        .order_by(ExperimentReport.version.desc())).all()
+    out = {"id": e.id, "project_id": e.project_id, "project": p.name if p else None, "title": e.title,
+           "created_at": iso(e.created_at), "status": e.status, "params": e.params, "job_id": e.job_id,
+           "brief": {"conversion_status": (rec.get("conversion") or {}).get("compile", {}).get("host", {}).get("ok")
+                     if rec else None,
+                     "validation_status": va.get("status"), "passed": va.get("passed"), "cases": va.get("cases"),
+                     "speedup_median": (b.get("speedup_matlab_over_c") or {}).get("median"),
+                     "optimization_verdict": (b.get("c_vs_opt") or {}).get("verdict")} if rec else None,
+           "reports": [{"id": r.id, "version": r.version, "created_at": iso(r.created_at), "note": r.note,
+                        "record_sha256": r.record_sha256} for r in reports]}
+    if full:
+        out["record"] = rec
+    return out
+
+
+@app.post("/api/projects/{pid}/experiments", status_code=202)
+def start_experiment(pid: int, body: ExperimentIn, s: Session = Depends(get_db)):
+    p = must(s.get(Project, pid), "project")
+    params = body.model_dump()
+    conv, val, _ = EXP.check_params(s, params)
+    if conv.project_id != p.id:
+        raise HTTPException(422, "the conversion belongs to another project")
+    suite = s.get(TestSuite, val.suite_id)
+    if body.bench_case_id not in {c["id"] for c in SV.suite_cases(suite)}:
+        raise HTTPException(422, "the benchmark case is not in the validation run's test suite")
+    e = Experiment(project_id=p.id, title=body.title.strip(), status="queued", params=params)
+    s.add(e)
+    s.flush()
+    j = SV.enqueue(s, "experiment", p.id, e.id)
+    e.job_id = j.id
+    SV.log_activity(s, p.id, "experiment", f"Experiment #{e.id} queued")
+    return {"experiment": ser_experiment(e, s), "job": ser_job(j)}
+
+
+@app.get("/api/experiments")
+def list_experiments(project_id: int | None = None, s: Session = Depends(get_db)):
+    q = select(Experiment).order_by(Experiment.id.desc())
+    if project_id:
+        q = q.where(Experiment.project_id == project_id)
+    return [ser_experiment(e, s) for e in s.scalars(q)]
+
+
+@app.get("/api/experiments/{eid}")
+def get_experiment(eid: int, s: Session = Depends(get_db)):
+    return ser_experiment(must(s.get(Experiment, eid), "experiment"), s, full=True)
+
+
+class ReportIn(BaseModel):
+    note: str = Field(default="", max_length=200)
+
+
+@app.post("/api/experiments/{eid}/reports", status_code=201)
+def create_experiment_report(eid: int, body: ReportIn | None = None, s: Session = Depends(get_db)):
+    from m2c.experiment import report as XR
+    e = must(s.get(Experiment, eid), "experiment")
+    if e.status != "completed" or not e.record:
+        raise HTTPException(409, "the experiment has not completed")
+    version = (s.scalar(select(func.max(ExperimentReport.version)).where(ExperimentReport.experiment_id == eid)) or 0) + 1
+    out = XR.render_all(e.record, e.id, e.title, version)
+    r = ExperimentReport(experiment_id=eid, version=version, note=(body.note if body else "").strip(), **out)
+    s.add(r)
+    s.flush()
+    SV.log_activity(s, e.project_id, "report", f"Engineering report v{version} for experiment #{eid}")
+    return {"id": r.id, "version": r.version, "created_at": iso(r.created_at), "sections": r.sections}
+
+
+REPORT_FORMATS = {"pdf": ("application/pdf", "pdf"), "docx": (
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx"),
+    "json": ("application/json", "json"), "html": ("text/html; charset=utf-8", "html"),
+    "csv-tests": ("text/csv; charset=utf-8", "csv"), "csv-benchmarks": ("text/csv; charset=utf-8", "csv")}
+
+
+@app.get("/api/experiment-reports/{rid}")
+def experiment_report_meta(rid: int, s: Session = Depends(get_db)):
+    r = must(s.get(ExperimentReport, rid), "report")
+    return {"id": r.id, "experiment_id": r.experiment_id, "version": r.version, "created_at": iso(r.created_at),
+            "note": r.note, "record_sha256": r.record_sha256, "sections": r.sections,
+            "bytes": {"pdf": len(r.pdf), "docx": len(r.docx), "json": len(r.json_text)}}
+
+
+@app.get("/api/experiment-reports/{rid}/{fmt}")
+def experiment_report_file(rid: int, fmt: str, download: bool = False, s: Session = Depends(get_db)):
+    r = must(s.get(ExperimentReport, rid), "report")
+    if fmt not in REPORT_FORMATS:
+        raise HTTPException(404, f"unknown format; use one of {', '.join(REPORT_FORMATS)}")
+    mime, ext = REPORT_FORMATS[fmt]
+    body = {"pdf": r.pdf, "docx": r.docx, "json": r.json_text, "html": r.html, "csv-tests": r.csv_tests,
+            "csv-benchmarks": r.csv_benchmarks}[fmt]
+    headers = {}
+    if download:
+        suffix = {"csv-tests": "_tests", "csv-benchmarks": "_benchmarks"}.get(fmt, "")
+        headers["Content-Disposition"] = (f'attachment; filename="experiment_{r.experiment_id}_report_v{r.version}'
+                                          f'{suffix}.{ext}"')
+    if fmt == "html":
+        headers["Content-Security-Policy"] = "default-src 'none'; img-src data:; style-src 'unsafe-inline'"
     return Response(body, media_type=mime, headers=headers)
 
 

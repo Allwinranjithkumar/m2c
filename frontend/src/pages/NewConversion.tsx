@@ -27,7 +27,9 @@ export default function NewConversion() {
   const qc = useQueryClient()
   const [name, setName] = useState('')
   const [desc, setDesc] = useState('')
-  const [mode, setMode] = useState<'upload' | 'paste'>('upload')
+  const [mode, setMode] = useState<'upload' | 'paste' | 'github'>('upload')
+  const [ghUrl, setGhUrl] = useState('')
+  const [ghRef, setGhRef] = useState('')
   const [files, setFiles] = useState<File[]>([])
   const [pasteName, setPasteName] = useState('moving_average.m')
   const [paste, setPaste] = useState(TEMPLATE)
@@ -45,6 +47,14 @@ export default function NewConversion() {
   const submit = async () => {
     setError(null)
     try {
+      if (mode === 'github') {
+        setBusy('Downloading the repository and analysing')
+        const p = await api.importGithub(ghUrl.trim(), ghRef.trim(), name.trim() || undefined)
+        qc.invalidateQueries({ queryKey: ['projects'] })
+        qc.invalidateQueries({ queryKey: ['dashboard'] })
+        nav(`/app/p/${p.id}`)
+        return
+      }
       setBusy('Creating project')
       const p = await api.createProject(name.trim() || (mode === 'paste' ? pasteName.replace(/\.m$/, '') : files[0]?.name.replace(/\.(m|slx)$/i, '') ?? 'Untitled'), desc)
       setBusy('Uploading sources')
@@ -61,7 +71,7 @@ export default function NewConversion() {
     }
   }
 
-  const ready = mode === 'upload' ? files.length > 0 : /^[A-Za-z]\w*\.m$/.test(pasteName) && paste.trim().length > 0
+  const ready = mode === 'github' ? /^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(ghUrl.trim()) : mode === 'upload' ? files.length > 0 : /^[A-Za-z]\w*\.m$/.test(pasteName) && paste.trim().length > 0
 
   return (
     <div className="max-w-4xl">
@@ -83,15 +93,30 @@ export default function NewConversion() {
           description="The entry function needs an arguments block that fixes the size and class of every input; that is where the C types come from."
           actions={
             <div className="flex rounded border border-line-strong text-[12.5px]">
-              {(['upload', 'paste'] as const).map((m) => (
+              {(['upload', 'paste', 'github'] as const).map((m) => (
                 <button key={m} onClick={() => setMode(m)} className={cx('px-3 py-1', mode === m ? 'bg-accent-soft font-medium text-accent' : 'text-ink-2')}>
-                  {m === 'upload' ? 'Upload files' : 'Paste code'}
+                  {m === 'upload' ? 'Upload files' : m === 'paste' ? 'Paste code' : 'GitHub repository'}
                 </button>
               ))}
             </div>
           }
         >
-          {mode === 'upload' ? (
+          {mode === 'github' ? (
+            <div className="space-y-3">
+              <div className="grid gap-4 md:grid-cols-[1fr_220px]">
+                <Field label="Repository URL" hint="A public repository: https://github.com/owner/name">
+                  <input className={cx(inputCls, 'mono')} value={ghUrl} placeholder="https://github.com/owner/repository" onChange={(e) => setGhUrl(e.target.value)} />
+                </Field>
+                <Field label="Commit, tag or branch" hint="Defaults to the default branch.">
+                  <input className={cx(inputCls, 'mono')} value={ghRef} placeholder="HEAD" onChange={(e) => setGhRef(e.target.value)} />
+                </Field>
+              </div>
+              <p className="text-[12.5px] text-ink-2">
+                The .m files of that commit are imported with the same checks as uploads; nothing in the repository is run. The commit SHA and the licence
+                file are recorded with the project. Code without an arguments block needs its entry input types set on the project overview.
+              </p>
+            </div>
+          ) : mode === 'upload' ? (
             <>
               <div
                 onDragOver={(e) => {
@@ -144,7 +169,7 @@ export default function NewConversion() {
         <ErrorText error={error} />
         {busy && <Notice>{busy}…</Notice>}
         <div className="flex gap-2">
-          <Button variant="primary" disabled={!ready || !!busy} onClick={submit}>Create project and analyse</Button>
+          <Button variant="primary" disabled={!ready || !!busy} onClick={submit}>{mode === 'github' ? 'Import repository and analyse' : 'Create project and analyse'}</Button>
           <Button onClick={() => nav('/app')}>Cancel</Button>
         </div>
       </div>

@@ -1,0 +1,389 @@
+{
+  "kind": "optimization",
+  "title": "Optimization Report",
+  "project": {
+    "id": 11,
+    "name": "DTMF decoder (inogii/dtmf)",
+    "description": "Imported from https://github.com/inogii/dtmf"
+  },
+  "generated_at": "2026-12-18T20:47:28+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "goertzel",
+    "entry_inputs": {
+      "frecuencias": {
+        "class": "double",
+        "rows": 1,
+        "cols": 12
+      },
+      "fs": {
+        "class": "double",
+        "rows": 1,
+        "cols": 1
+      },
+      "x": {
+        "class": "double",
+        "rows": 102,
+        "cols": 1
+      }
+    }
+  },
+  "record_ids": {
+    "analysis_id": 17,
+    "conversion_id": 12,
+    "validation_run_id": 11,
+    "optimization_run_id": 10
+  },
+  "sections": [
+    {
+      "title": "Run",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Options",
+              "licm, cse"
+            ],
+            [
+              "Status",
+              "completed"
+            ],
+            [
+              "Duration (s)",
+              "42.9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Findings",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Id",
+            "Category",
+            "Severity",
+            "Location",
+            "Finding",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "F1",
+              "redundant computation",
+              "medium",
+              "goertzel:20",
+              "Loop-invariant expression. '(2.0*cos(wo))' inside the loop at line 15 does not change between iterations.",
+              "Compute it once before the loop (transform 'licm'). Optimising C compilers often do this already at -O2; the benchmark shows whether it matters for this build."
+            ],
+            [
+              "F2",
+              "computational cost",
+              "info",
+              "goertzel:11",
+              "Division by a constant. Division by 102 at line 11.",
+              "Multiply by the reciprocal (transform 'recip_div'). Not bit-identical: the reciprocal is rounded, so results can differ by about one ulp; validation measures the difference."
+            ],
+            [
+              "F3",
+              "memory",
+              "info",
+              "",
+              "Stack usage (declared locals). Worst-case call path declares 164 bytes of local data (budget 8192 bytes).",
+              "Within budget."
+            ],
+            [
+              "F4",
+              "memory",
+              "info",
+              "",
+              "Dynamic memory. The generated code contains no heap allocation (malloc/free are rejected by the source gate).",
+              "None needed."
+            ],
+            [
+              "F5",
+              "deployment risk",
+              "medium",
+              "",
+              "Double precision arithmetic. MATLAB double maps to C double. MCUs with a single-precision FPU (Cortex-M4F, M33) or no FPU (Cortex-M0) emulate double arithmetic in software, which is typically several times slower and larger.",
+              "Generate a single-precision variant (real_type = float) and check its error against the MATLAB reference with the validation suite before adopting it."
+            ],
+            [
+              "F6",
+              "deployment risk",
+              "info",
+              "",
+              "Math library functions. The code calls cos, sqrt from <math.h>. Each pulls library code into the image and their accuracy depends on the target C library (MATLAB uses its own implementations).",
+              "Check the target libm accuracy; validation on the host measures the difference against MATLAB."
+            ],
+            [
+              "F7",
+              "precision / robustness",
+              "medium",
+              "goertzel:10",
+              "Division hazard. division by a value that may be zero (MATLAB and C both give Inf/NaN for floating point; integer classes saturate)",
+              "Guard the divisor or document the valid input range with an arguments-block validator (mustBeNonzero, mustBePositive)."
+            ],
+            [
+              "F8",
+              "precision / robustness",
+              "medium",
+              "goertzel:35",
+              "Domain hazard. sqrt() of a value that may be negative: MATLAB returns a complex result, the generated C returns NaN",
+              "Restrict the input range with validators or clamp the argument."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Applied transformations",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Pass",
+            "Location",
+            "Change"
+          ],
+          "rows": [
+            [
+              "licm",
+              "goertzel:20",
+              "(2.0*cos(wo))"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Regression",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Variant",
+            "Status",
+            "Passed",
+            "Failed",
+            "Not compared",
+            "Max abs err"
+          ],
+          "rows": [
+            [
+              "original",
+              "validated",
+              "386",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "optimized",
+              "validated",
+              "386",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Cases with bit-identical outputs",
+              "386 of 386"
+            ],
+            [
+              "Cases that newly fail after optimization",
+              "none"
+            ],
+            [
+              "Regression passed",
+              "yes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Execution time",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host",
+              "this server (x86-64)"
+            ],
+            [
+              "Original, best of runs (ns/call)",
+              "1.12e+04"
+            ],
+            [
+              "Optimized, best of runs (ns/call)",
+              "2.95e+03"
+            ],
+            [
+              "Change of the median per-round ratio (%)",
+              "-75.1"
+            ],
+            [
+              "Round-to-round spread of one variant (%)",
+              "26.3"
+            ],
+            [
+              "Interleaved rounds",
+              "5"
+            ],
+            [
+              "Verdict",
+              "faster"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A change is reported only when every round points the same way and the change is larger than both the spread between rounds of the same code and 3 %."
+        },
+        {
+          "type": "p",
+          "text": "Times are per call of the entry point on the build server, not on the embedded target."
+        }
+      ]
+    },
+    {
+      "title": "Code size (bytes, -Os object files)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            ".text before",
+            ".text after",
+            ".rodata before",
+            ".rodata after",
+            ".data before",
+            ".data after",
+            ".bss before",
+            ".bss after"
+          ],
+          "rows": [
+            [
+              "host",
+              "436",
+              "356",
+              "32",
+              "32",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m4",
+              "336",
+              "336",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "cortex-m0",
+              "308",
+              "308",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "riscv32",
+              "700",
+              "700",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Stack frames (bytes, from compiler assembly)",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Target",
+            "Function",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "host",
+              "goertzel",
+              "336",
+              "256"
+            ],
+            [
+              "cortex-m4",
+              "goertzel",
+              "184",
+              "184"
+            ],
+            [
+              "cortex-m0",
+              "goertzel",
+              "184",
+              "184"
+            ],
+            [
+              "riscv32",
+              "goertzel",
+              "192",
+              "192"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

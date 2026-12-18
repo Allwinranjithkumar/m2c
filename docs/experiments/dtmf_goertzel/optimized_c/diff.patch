@@ -1,0 +1,18 @@
+--- original/goertzel.c
++++ optimized/goertzel.c
+@@ -23,4 +23,5 @@
+     double M2 = 0.0;
+     double M1 = 0.0;
++    double inv1 = 0.0;
+     int32_t n;  /* loop counter */
+     double S = 0.0;
+@@ -46,7 +47,8 @@
+         M1 = 0.0;
+         /* goertzel.m:15  for n = 1:N */
++        inv1 = 2.0 * cos(wo);
+         for (n = 1; n <= 102; n++) {
+             /* goertzel.m:20  S = x(n) + 2*cos(wo)*M1 - M2; */
+-            S = (x[n - 1] + ((2.0 * cos(wo)) * M1)) - M2;
++            S = (x[n - 1] + (inv1 * M1)) - M2;
+             /* goertzel.m:21  M2 = M1; */
+             M2 = M1;

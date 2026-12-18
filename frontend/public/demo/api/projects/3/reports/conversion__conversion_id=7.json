@@ -6,7 +6,7 @@
     "name": "DFT magnitude spectrum (signal processing)",
     "description": "Single-sided magnitude spectrum of a real 64-sample frame. A Hann window is applied before a direct DFT. mag(k) is the amplitude of bin k-1; peak_bin is the 1-based index of the largest bin."
   },
-  "generated_at": "2026-12-15T12:33:13+00:00",
+  "generated_at": "2026-12-18T20:47:45+00:00",
   "environment": {
     "m2c": "0.9.0",
     "python": "3.11.9",

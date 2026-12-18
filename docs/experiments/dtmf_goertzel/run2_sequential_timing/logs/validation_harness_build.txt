@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "command": [
+  "zig.exe",
+  "cc",
+  "-std=c99",
+  "-Wall",
+  "-Wextra",
+  "-pedantic",
+  "-O2",
+  "-fno-common",
+  "-ffp-contract=off",
+  "-DM2C_BOUNDS_CHECK",
+  "-o",
+  "harness.exe",
+  "goertzel.c",
+  "m2c_harness.c"
+ ],
+ "stdout": "",
+ "stderr": "m2c_harness.c:27:15: warning: unused function 'h_sat' [-Wunused-function]\r\n   27 | static double h_sat(double v, double lo, double hi) {\r\n      |               ^~~~~\r\n1 warning generated.\r\n",
+ "warnings": [
+  {
+   "file": "m2c_harness.c",
+   "line": 27,
+   "col": 15,
+   "message": "unused function 'h_sat' [-Wunused-function]\r"
+  }
+ ],
+ "errors": [],
+ "gate_violations": [],
+ "output_name": "harness.exe",
+ "seconds": 2.0750763000105508,
+ "compiler": "clang version 22.1.8"
+}

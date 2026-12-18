@@ -1,0 +1,3 @@
+$ zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -ffp-contract=off -c goertzel.c -o goertzel.o
+(no compiler output)
+ok=True warnings=0 errors=0 compiler=clang version 22.1.8

@@ -25,7 +25,9 @@ def benchmark(gen, case: dict, budget_ms: int = 200, opt: str = "-O2", std: str 
             return {"ok": False, "error": "harness compilation failed", "compile": cr.to_json()}
         with open(os.path.join(d, "cases.txt"), "w") as f:
             f.write(harness.cases_file([case], [p for p, _ in gen.harness_info["params"]]))
-        r = sandbox.run([os.path.join(d, cr.output_name), "cases.txt", "bench", str(budget_ms)], cwd=d,
+        exe = os.path.join(d, cr.output_name)
+        exe_bytes = os.path.getsize(exe) if os.path.exists(exe) else None
+        r = sandbox.run([exe, "cases.txt", "bench", str(budget_ms)], cwd=d,
                         timeout=60, cpu_seconds=60, memory_mb=256, max_processes=1)
     if not r.ok:
         return {"ok": False, "error": f"benchmark run failed ({r.limit_hit or r.returncode})", "stdout": r.stdout}
@@ -33,7 +35,9 @@ def benchmark(gen, case: dict, budget_ms: int = 200, opt: str = "-O2", std: str 
     iters = int(re.search(r"BENCH_ITERS (\d+)", r.stdout).group(1))
     return {"ok": True, "opt_level": opt, "iterations_per_rep": iters, "reps_ns": reps,
             "best_ns": min(reps), "median_ns": statistics.median(reps),
-            "stdev_ns": statistics.pstdev(reps), "case_id": case["id"]}
+            "stdev_ns": statistics.pstdev(reps), "case_id": case["id"],
+            # whole benchmark process (harness + generated code), as reported by the sandbox
+            "peak_memory_bytes": r.peak_memory_bytes, "harness_exe_bytes": exe_bytes}
 
 
 def object_sizes(files: dict, target: str = "host", opt: str = "-Os", std: str = "c99") -> dict:

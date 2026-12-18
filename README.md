@@ -21,6 +21,7 @@ conversion and validation.
 | Survey of existing projects and licences | [docs/RESEARCH.md](docs/RESEARCH.md) |
 | Interface design audit against the brief's prohibited patterns | [docs/DESIGN_AUDIT.md](docs/DESIGN_AUDIT.md) |
 | Results of the eight examples, measured against MATLAB R2023a | [docs/examples/RESULTS.md](docs/examples/RESULTS.md) |
+| Real-project experiment: DTMF decoder from GitHub converted, validated against MATLAB, benchmarked | [docs/experiments/dtmf_goertzel/SUMMARY.md](docs/experiments/dtmf_goertzel/SUMMARY.md) |
 | Narrated walkthrough video (5 min 50 s) | [video/m2c_walkthrough.mp4](video/m2c_walkthrough.mp4) |
 | Project brief for clients (PDF, 7 pages) | [docs/m2c_project_brief.pdf](docs/m2c_project_brief.pdf) |
 
@@ -34,6 +35,21 @@ npm run build
 cd ..\backend
 .venv\Scripts\python -m uvicorn app.main:app --port 8000      # open http://127.0.0.1:8000
 ```
+
+## Engineering experiments
+
+The **Engineering reports** page runs an experiment on one conversion and renders a versioned report
+(PDF, DOCX, JSON, CSV) from the stored results:
+
+- **Original run:** the project's own driver script runs in MATLAB with warm-up and timed repetitions.
+- **Timing:** MATLAB, the generated C and the optimized C are timed on the same input.
+- **Error metrics:** MAE, RMSE, and maximum absolute and relative error, per case and per test category.
+- **Memory and size:** process memory, object sizes and stack frames are measured.
+- **Quality checks:** a strict-warning compile and the clang static analyzer, checked with a planted defect.
+
+`backend/scripts/experiment_dtmf.py` reproduces the full experiment on
+[inogii/dtmf](https://github.com/inogii/dtmf) through the API, from the GitHub import to the report.
+`backend/scripts/export_experiment.py` writes every deliverable to a folder.
 
 ## Hosted demo
 

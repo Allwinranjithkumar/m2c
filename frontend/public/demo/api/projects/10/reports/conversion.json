@@ -1,0 +1,265 @@
+{
+  "kind": "conversion",
+  "title": "Code Conversion Report",
+  "project": {
+    "id": 10,
+    "name": "DTMF decoder (inogii/dtmf)",
+    "description": "Imported from https://github.com/inogii/dtmf"
+  },
+  "generated_at": "2026-12-18T20:47:31+00:00",
+  "environment": {
+    "m2c": "0.9.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "c_compiler": "clang version 22.1.8",
+    "matlab": "R2023a",
+    "octave": "unavailable"
+  },
+  "configuration": {
+    "c_standard": "c99",
+    "real_type": "double",
+    "index_type": "int32_t",
+    "local_arrays": "stack",
+    "bounds_checks": true,
+    "trace_comments": true,
+    "emit_validate": true,
+    "function_prefix": "",
+    "stack_budget_bytes": 8192,
+    "target_compiler": "clang",
+    "target_arch": "host",
+    "optimizations": [],
+    "entry": "goertzel",
+    "entry_inputs": {
+      "frecuencias": {
+        "class": "double",
+        "rows": 1,
+        "cols": 12
+      },
+      "fs": {
+        "class": "double",
+        "rows": 1,
+        "cols": 1
+      },
+      "x": {
+        "class": "double",
+        "rows": 102,
+        "cols": 1
+      }
+    }
+  },
+  "record_ids": {
+    "analysis_id": 15,
+    "conversion_id": 11,
+    "validation_run_id": 10,
+    "optimization_run_id": 9
+  },
+  "sections": [
+    {
+      "title": "Generation settings",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "c standard",
+              "c99"
+            ],
+            [
+              "real type",
+              "double"
+            ],
+            [
+              "index type",
+              "int32_t"
+            ],
+            [
+              "local arrays",
+              "stack"
+            ],
+            [
+              "bounds checks",
+              "True"
+            ],
+            [
+              "trace comments",
+              "True"
+            ],
+            [
+              "emit validate",
+              "True"
+            ],
+            [
+              "function prefix",
+              ""
+            ],
+            [
+              "stack budget bytes",
+              "8192"
+            ],
+            [
+              "target compiler",
+              "clang"
+            ],
+            [
+              "target arch",
+              "host"
+            ],
+            [
+              "optimizations",
+              ""
+            ],
+            [
+              "entry",
+              "goertzel"
+            ],
+            [
+              "entry inputs",
+              "{'frecuencias': {'class': 'double', 'rows': 1, 'cols': 12}, 'fs': {'class': 'double', 'rows': 1, 'cols': 1}, 'x': {'class': 'double', 'rows': 102, 'cols': 1}}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Generated files",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Lines",
+            "Bytes"
+          ],
+          "rows": [
+            [
+              "goertzel.c",
+              "70",
+              "2293"
+            ],
+            [
+              "goertzel.h",
+              "15",
+              "403"
+            ],
+            [
+              "m2c_runtime.h",
+              "15",
+              "332"
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Entry point",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "c",
+          "text": "void goertzel(const double frecuencias[12], double fs, const double x[102], double magnitud[12])",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "title": "Compilation",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Host compile",
+              "ok"
+            ],
+            [
+              "Compiler",
+              "clang version 22.1.8"
+            ],
+            [
+              "Command",
+              "zig.exe cc -std=c99 -Wall -Wextra -pedantic -O2 -fno-common -c goertzel.c -o goertzel.o"
+            ],
+            [
+              "Warnings",
+              "0"
+            ],
+            [
+              "Errors",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Memory",
+      "blocks": [
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "Dynamic allocation",
+              "none (all arrays have fixed size)"
+            ],
+            [
+              "Static ROM tables (bytes)",
+              "0"
+            ],
+            [
+              "Static RAM (bytes)",
+              "0"
+            ],
+            [
+              "Worst-case stack estimate, declared locals (bytes)",
+              "164"
+            ],
+            [
+              "Stack budget (bytes)",
+              "8192"
+            ],
+            [
+              "Within budget",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stack figures count declared locals and temporaries only; compiler-generated spills and call frames are measured separately by the optimization engine from compiled code."
+        }
+      ]
+    },
+    {
+      "title": "Conversion decisions",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Location",
+            "Kind",
+            "Decision"
+          ],
+          "rows": [
+            [
+              "goertzel.m:8",
+              "loop",
+              "for-loop over 'i' emitted with an integer counter (int32_t); its value is only used inside the loop."
+            ],
+            [
+              "goertzel.m:15",
+              "loop",
+              "for-loop over 'n' emitted with an integer counter (int32_t); its value is only used inside the loop."
+            ],
+            [
+              "goertzel.m:33",
+              "loop",
+              "for-loop over 'j' emitted with an integer counter (int32_t); its value is only used inside the loop."
+            ]
+          ],
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}

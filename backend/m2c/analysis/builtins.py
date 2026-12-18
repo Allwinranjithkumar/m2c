@@ -96,13 +96,16 @@ _add("nargin nargout varargin varargout exist isa class", "unsupported", "intros
      "Run-time introspection is not available in generated C.")
 _add("bitand bitor bitxor bitshift", "unsupported", "bit operations", "",
      "Planned. Use integer arithmetic for now.")
+_add("clear", "unsupported", "workspace", "",
+     "Clears workspace variables. It stays inside MATLAB (no system, file or network access), so it does not stop "
+     "reference runs, but it has no C equivalent and cannot appear in converted functions.")
 
 # ---- forbidden (security: never executed for reference runs)
 _add("system dos unix eval evalin evalc assignin feval builtin perl java javaObject javaMethod "
      "javaArray web webread webwrite websave urlread urlwrite ftp sftp tcpclient tcpip udp udpport "
      "serialport delete rmdir mkdir movefile copyfile fopen fclose fwrite fread fgetl fgets fscanf "
      "save load cd addpath rmpath setenv getenv exit quit mex loadlibrary calllib run str2func "
-     "actxserver winopen pyrun pyrunfile parpool batch timer dir ls pwd which clear input keyboard "
+     "actxserver winopen pyrun pyrunfile parpool batch timer dir ls pwd which input keyboard "
      "dbstop restoredefaultpath savepath userpath genpath fileread fileattrib diary "
      "readmatrix writematrix readtable writetable readcell writecell readlines writelines readstruct "
      "writestruct csvread csvwrite dlmread dlmwrite textscan textread importdata xlsread xlswrite "
