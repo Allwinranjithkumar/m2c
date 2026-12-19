@@ -19,13 +19,49 @@ import re
 import statistics
 
 FONT_DIR = os.path.join(os.path.dirname(__file__), "fonts")
-BLUE = (8, 100, 232)
-INK = (11, 22, 48)
-GREY = (92, 102, 124)
-LIGHT = (213, 219, 232)
-YELLOWISH = (245, 255, 0)
-OK_GREEN = (22, 128, 61)
-FAIL_RED = (190, 38, 38)
+# The report is set in black only, in Times New Roman (Courier New for code) where the system has those fonts.
+INK = (0, 0, 0)
+SYS_FONT_DIRS = [os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"), "/usr/share/fonts/truetype/msttcorefonts",
+                 "/usr/share/fonts/truetype/liberation", "/Library/Fonts", "/System/Library/Fonts/Supplemental"]
+SYS_FONTS = {"serif": ["times.ttf", "Times New Roman.ttf", "LiberationSerif-Regular.ttf"],
+             "serif-bold": ["timesbd.ttf", "Times New Roman Bold.ttf", "LiberationSerif-Bold.ttf"],
+             "serif-italic": ["timesi.ttf", "Times New Roman Italic.ttf", "LiberationSerif-Italic.ttf"],
+             "serif-bolditalic": ["timesbi.ttf", "Times New Roman Bold Italic.ttf", "LiberationSerif-BoldItalic.ttf"],
+             "mono": ["cour.ttf", "Courier New.ttf", "LiberationMono-Regular.ttf"]}
+
+
+def sys_font(kind: str) -> str | None:
+    """Path of a system TrueType font of the given kind, or None (the caller then uses a built-in font)."""
+    for d in SYS_FONT_DIRS:
+        for n in SYS_FONTS[kind]:
+            f = os.path.join(d, n)
+            if os.path.isfile(f):
+                return f
+    return None
+
+
+# British spelling with -ize endings (Oxford spelling, as used in India and the UK) throughout the rendered
+# text, including text that comes from the stored record. Tool and file names are left alone.
+_US = {"licence": "licence", "license": "licence", "licenses": "licences", "analyzed": "analysed",
+       "analyze": "analyse", "analyzing": "analysing", "behavior": "behaviour", "color": "colour",
+       "favoring": "favouring", "favor": "favour", "center": "centre", "catalog": "catalogue",
+       "specialised": "specialized", "specialise": "specialize", "specialisation": "specialization",
+       "summarised": "summarized", "summarise": "summarize", "initialised": "initialized",
+       "initialise": "initialize", "optimised": "optimized", "optimise": "optimize", "optimisation": "optimization",
+       "normalised": "normalized", "recognised": "recognized", "utilised": "utilized", "minimised": "minimized",
+       "maximised": "maximized", "organised": "organized", "parametrised": "parametrized", "serialised": "serialized"}
+_US_RE = re.compile(r"\b(" + "|".join(sorted(_US, key=len, reverse=True)) + r")\b", re.IGNORECASE)
+
+
+def us_spelling(text):
+    if not isinstance(text, str):
+        return text
+
+    def sub(m):
+        w = m.group(0)
+        r = _US[w.lower()]
+        return r.capitalize() if w[0].isupper() else r
+    return _US_RE.sub(sub, text)
 
 
 ENGINE = {"matlab": "MATLAB", "octave": "GNU Octave", "none": "no reference"}
@@ -55,7 +91,7 @@ def ftime_ns(ns):
     if ns >= 1e6:
         return f"{ns / 1e6:.3f} ms"
     if ns >= 1e3:
-        return f"{ns / 1e3:.3f} us"
+        return f"{ns / 1e3:.3f} \u00b5s"
     return f"{ns:.1f} ns"
 
 
@@ -76,6 +112,26 @@ def vals(v, n=6):
     return f"[{head}{', ...' if v.get('numel', 0) > n else ''}] ({v.get('numel', 0)} values)"
 
 
+def sentence(t):
+    """Stored message as a sentence: capital first letter, closing full stop, words instead of '(s)' plurals."""
+    t = re.sub(r"\b(\d+) (\w+)\(s\)", lambda m: f"{m[1]} {m[2]}" + ("" if m[1] == "1" else "s"), str(t or "").strip())
+    if not t:
+        return t
+    t = t[0].upper() + t[1:]
+    return t if t[-1] in ".!?)" or t.endswith(("'", '"')) else t + "."
+
+
+def matlab_short(v):
+    """'9.14.0.2891782 (R2023a) Update 8' -> 'R2023a'."""
+    m = re.search(r"R20\d\d[ab]", v or "")
+    return m.group(0) if m else (v or "")
+
+
+def signed(x):
+    """A number with a typographic minus sign."""
+    return str(x).replace("-", "\u2212") if x is not None else "not measured"
+
+
 def status_word(s):
     return {"pass": "PASS", "fail": "FAIL", "not_validated": "NOT COMPARED"}.get(s, (s or "-").upper())
 
@@ -83,8 +139,16 @@ def status_word(s):
 # ============================================================== charts (PNG, from measured values)
 def _font(size, bold=False, mono=False):
     from PIL import ImageFont
-    name = "IBMPlexMono-Regular.ttf" if mono else ("IBMPlexSans-SemiBold.ttf" if bold else "IBMPlexSans-Regular.ttf")
-    return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
+    f = sys_font("mono" if mono else "serif-bold" if bold else "serif")
+    if not f:
+        f = os.path.join(FONT_DIR, "IBMPlexMono-Regular.ttf" if mono else
+                         "IBMPlexSans-SemiBold.ttf" if bold else "IBMPlexSans-Regular.ttf")
+    return ImageFont.truetype(f, size)
+
+
+def _dotted(d, a, b, y, gap=10):
+    for x in range(int(a), int(b), gap):
+        d.line((x, y, min(x + 4, b), y), fill=INK, width=1)
 
 
 def chart_runtime(bench: dict) -> bytes | None:
@@ -110,20 +174,20 @@ def chart_runtime(bench: dict) -> bytes | None:
     for i, (label, mn, md, mx) in enumerate(rows):
         y = 120 + i * 150
         d.text((40, y + 30), label, font=_font(30), fill=INK)
-        d.rectangle((x0, y + 20, X(md), y + 80), fill=BLUE if i else (60, 60, 60))
+        d.rectangle((x0, y + 20, X(md), y + 80), fill="white", outline=INK, width=3)
         d.line((X(mn), y + 50, X(mx), y + 50), fill=INK, width=4)
         for v in (mn, mx):
             d.line((X(v), y + 34, X(v), y + 66), fill=INK, width=4)
-        d.text((X(mx) + 16, y + 28), f"median {ftime_ns(md)}", font=_font(26), fill=INK)
+        d.text((X(mx) + 16, y + 28), f"median {ftime_ns(md)}", font=_font(28), fill=INK)
     yb = 120 + len(rows) * 150
-    d.line((x0, yb, x1, yb), fill=GREY, width=2)
+    d.line((x0, yb, x1, yb), fill=INK, width=2)
     e = math.log10(lo)
     while e <= math.log10(hi) + 1e-9:
         xv = X(10 ** e)
-        d.line((xv, yb, xv, yb + 12), fill=GREY, width=2)
+        d.line((xv, yb, xv, yb + 12), fill=INK, width=2)
         v = 10 ** e
-        lab = f"{v / 1e9:g} s" if v >= 1e9 else f"{v / 1e6:g} ms" if v >= 1e6 else f"{v / 1e3:g} us" if v >= 1e3 else f"{v:g} ns"
-        d.text((xv - 30, yb + 16), lab, font=_font(22), fill=GREY)
+        lab = f"{v / 1e9:g} s" if v >= 1e9 else f"{v / 1e6:g} ms" if v >= 1e6 else f"{v / 1e3:g} \u00b5s" if v >= 1e3 else f"{v:g} ns"
+        d.text((xv - 30, yb + 16), lab, font=_font(24), fill=INK)
         e += 1
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
@@ -156,23 +220,26 @@ def chart_errors(cases: list[dict], abs_tol: float | None) -> bytes | None:
     for k in range(0, decades + 1, step):
         e = math.log10(lo_axis) + k
         yv = Y(10 ** e)
-        d.line((x0, yv, x1, yv), fill=(236, 239, 245), width=2)
-        d.text((40, yv - 14), "0 (exact)" if k == 0 else f"1e{int(round(e))}", font=_font(22), fill=GREY)
+        _dotted(d, x0, x1, yv)
+        d.text((40, yv - 14), "0 (exact)" if k == 0 else f"1e{int(round(e))}", font=_font(24), fill=INK)
     if abs_tol:
         yt = Y(abs_tol)
-        d.line((x0, yt, x1, yt), fill=(220, 150, 0), width=3)
-        d.text((x0 + 10, yt - 34), f"absolute tolerance {fnum(abs_tol)}", font=_font(22), fill=(160, 100, 0))
+        for x in range(x0, x1, 24):
+            d.line((x, yt, min(x + 14, x1), yt), fill=INK, width=3)
+        d.text((x0 + 10, yt - 34), f"absolute tolerance {fnum(abs_tol)}", font=_font(24), fill=INK)
     for i, v, st, cat in pts:
         x = x0 + i / n * (x1 - x0)
         y = Y(v if v > 0 else lo_axis)
-        col = OK_GREEN if st == "pass" else FAIL_RED if st == "fail" else GREY
-        d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=col)
-    d.line((x0, y1, x1, y1), fill=GREY, width=2)
-    d.text((x0, y1 + 20), "test case (suite order)", font=_font(22), fill=GREY)
-    d.ellipse((x1 - 420, y1 + 30, x1 - 408, y1 + 42), fill=OK_GREEN)
-    d.text((x1 - 400, y1 + 22), "pass", font=_font(22), fill=GREY)
-    d.ellipse((x1 - 300, y1 + 30, x1 - 288, y1 + 42), fill=FAIL_RED)
-    d.text((x1 - 280, y1 + 22), "fail", font=_font(22), fill=GREY)
+        if st == "pass":
+            d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=INK)
+        else:
+            d.ellipse((x - 7, y - 7, x + 7, y + 7), fill="white", outline=INK, width=3)
+    d.line((x0, y1, x1, y1), fill=INK, width=2)
+    d.text((x0, y1 + 20), "test case (suite order)", font=_font(24), fill=INK)
+    d.ellipse((x1 - 420, y1 + 30, x1 - 408, y1 + 42), fill=INK)
+    d.text((x1 - 400, y1 + 22), "pass", font=_font(24), fill=INK)
+    d.ellipse((x1 - 300, y1 + 29, x1 - 286, y1 + 43), fill="white", outline=INK, width=3)
+    d.text((x1 - 280, y1 + 22), "fail", font=_font(24), fill=INK)
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
     return buf.getvalue()
@@ -197,11 +264,11 @@ def chart_sizes(sizes: dict | None) -> bytes | None:
     for i, (t, a, b) in enumerate(rows):
         y = 110 + i * 120
         d.text((40, y + 22), t, font=_font(28), fill=INK)
-        d.rectangle((x0, y + 10, x0 + a / mx * (x1 - x0), y + 44), fill=(60, 60, 60))
-        d.text((x0 + a / mx * (x1 - x0) + 12, y + 10), f"{a} generated", font=_font(22), fill=INK)
+        d.rectangle((x0, y + 10, x0 + a / mx * (x1 - x0), y + 44), fill=INK)
+        d.text((x0 + a / mx * (x1 - x0) + 12, y + 10), f"{a} generated", font=_font(24), fill=INK)
         if b is not None:
-            d.rectangle((x0, y + 52, x0 + b / mx * (x1 - x0), y + 86), fill=BLUE)
-            d.text((x0 + b / mx * (x1 - x0) + 12, y + 54), f"{b} optimized", font=_font(22), fill=INK)
+            d.rectangle((x0, y + 52, x0 + b / mx * (x1 - x0), y + 86), fill="white", outline=INK, width=3)
+            d.text((x0 + b / mx * (x1 - x0) + 12, y + 54), f"{b} optimized", font=_font(24), fill=INK)
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
     return buf.getvalue()
@@ -246,6 +313,45 @@ def excerpt_lines(text: str, lines: list[int] | None = None, max_lines=60) -> st
     return "\n".join(r.rstrip().replace("\t", "    ") for r in rows)
 
 
+# English translations of the Spanish comments in goertzel.m (inogii/dtmf), keyed by the start of each comment.
+GOERTZEL_COMMENTS = [
+    ("N\u00famero de muestras", "Number of samples (102)."),
+    ("Array donde guardamos", "Array in which the value of y(102)^2 is stored for each frequency of interest."),
+    ("Para cada frecuencia", "For each frequency of interest."),
+    ("k = N*fo/fs", "k = N*fo/fs, rounded so that it is an integer."),
+    ("condiciones iniciales", "Zero initial conditions."),
+    ("C\u00e1lculo de S", "Computation of S. The output is not needed for every iteration, only for the last one: "
+                         "S(102) and S(101) are required, so no unnecessary iteration is stored in memory."),
+    ("Calculamos la salida", "The squared output is computed with the formula from the specification sheet."),
+    ("|ycuadradofo(102)|", "Formula: |y(102)|^2 = S(102)*S(102) + S(101)*S(101) - 2*cos(wo)*S(101)*S(102)."),
+    ("Tras la \u00faltima", "After the last iteration of the loop: S(102) = M1, S(101) = M2."),
+    ("Obtenemos las magnitudes", "The magnitude at each frequency of interest is obtained with the square root."),
+    ("y|fo = sqrt", "Formula: |y(fo)| = sqrt(|y(fo)|^2)."),
+]
+
+
+def comment_translations(src: str) -> list[list]:
+    """Rows of (line range, original comment, English translation) for the comments listed above."""
+    lines = src.splitlines()
+    rows, i = [], 0
+    while i < len(lines):
+        t = lines[i].strip()
+        if t.startswith("%"):
+            body = t.lstrip("%").strip()
+            hit = next((e for k, e in GOERTZEL_COMMENTS if body.startswith(k)), None)
+            if hit:
+                j, text = i + 1, [body]
+                while j < len(lines) and lines[j].strip().startswith("%") and not any(
+                        lines[j].strip().lstrip("%").strip().startswith(k) for k, _ in GOERTZEL_COMMENTS):
+                    text.append(lines[j].strip().lstrip("%").strip())
+                    j += 1
+                rows.append([f"{i + 1}" if j == i + 1 else f"{i + 1}-{j}", " ".join(text), hit])
+                i = j
+                continue
+        i += 1
+    return rows
+
+
 def real_windows(va: dict) -> str:
     """Describe the real-signal cases: how many distinct windows, how many bands each, and the sampling stride.
 
@@ -265,9 +371,9 @@ def real_windows(va: dict) -> str:
     if len(steps) == 1 and next(iter(steps)) % 51 == 0:
         k = steps.pop() // 51
         suf = "th" if 10 <= k % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th")
-        stride = f", every {k}{suf} window that main.m processes"
-    return (f"{len(wins)} 102-sample windows from {len(starts)} recorded signals{stride}, each checked at the "
-            f"{' and '.join(f'{x}-band' for x in sorted(bands, reverse=True))} frequencies; a sample, not every window")
+        stride = f" (every {k}{suf} window processed by main.m)"
+    return (f"{len(wins)} windows of 102 samples from {len(starts)} recorded signals{stride}, each evaluated at the "
+            f"{' and the '.join(f'{x}-band' for x in sorted(bands, reverse=True))} frequencies")
 
 
 def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dict:
@@ -299,22 +405,41 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         """Both measurements of generated vs optimized C: the optimization run's and the experiment's."""
         parts = []
         if ocmp:
-            parts.append(f"optimization run #{opt['id']}: {ocmp.get('verdict')} (median change {ocmp.get('change_percent')} %, "
+            parts.append(f"optimization run No. {opt['id']}: {ocmp.get('verdict')} (median change {signed(ocmp.get('change_percent'))} %, "
                          f"round-to-round spread {fnum(ocmp.get('noise_percent'))} %, {ocmp.get('rounds')} rounds)")
         if cmp:
-            parts.append(f"this experiment's re-measurement: {cmp.get('verdict')} (median change {cmp.get('change_percent')} %, "
-                         f"spread {fnum(cmp.get('noise_percent'))} %, {cmp.get('rounds')} rounds)")
+            parts.append(f"repeat measurement in this experiment: {cmp.get('verdict')} (median change "
+                         f"{signed(cmp.get('change_percent'))} %, spread {fnum(cmp.get('noise_percent'))} %, {cmp.get('rounds')} rounds)")
         return "; ".join(parts) or "not measured"
+
+    def rounds_text(k, n):
+        return f"all {n} rounds" if k == n else f"{k} of the {n} rounds"
     def ratio_text(r, a, b):
         """'MATLAB time / C time' style ratio from interleaved rounds, with who was faster in how many rounds."""
         if not r:
             return "not measured"
-        txt = f"{r['median']:.2f}x (median of {r['rounds']} rounds, range {r['min_round']:.2f}-{r['max_round']:.2f})"
-        return txt + f"; {b} was faster in {r['rounds_favouring']} of {r['rounds']} rounds"
+        txt = f"{r['median']:.2f} (median of {r['rounds']} rounds; range {r['min_round']:.2f} to {r['max_round']:.2f})"
+        return txt + f", and the {b} was faster in {rounds_text(r['rounds_favouring'], r['rounds'])}"
     bit_identical = vm.get("max_abs") == 0 and not vm.get("nonfinite_mismatches") and vm.get("elements_compared")
     applied = [p for p in (opt or {}).get("options") or []
                if any(t.get("pass") == p for t in (opt or {}).get("transform_log") or [])]
     unused = [p for p in (opt or {}).get("options") or [] if p not in applied]
+
+    PASS_NAMES = {"licm": "loop-invariant code motion (LICM)", "cse": "common-subexpression elimination (CSE)",
+                  "recip_div": "replacement of division by a constant (reciprocal multiply)",
+                  "precision_single": "single-precision arithmetic", "unroll": "loop unrolling"}
+
+    def opt_sentence():
+        """One sentence on which rewrites were requested and which of them changed the program."""
+        if not opt or not opt.get("options"):
+            return "No rewrites were requested; the optimization run reported findings only."
+        if not applied:
+            return f"The rewrites requested ({', '.join(opt['options'])}) found nothing to change."
+        txt = (f"Of the rewrites requested ({', '.join(opt['options'])}), "
+               f"{' and '.join(PASS_NAMES.get(a, a) for a in applied)} changed the program")
+        if unused:
+            txt += f"; {' and '.join(PASS_NAMES.get(u, u) for u in unused)} found nothing to rewrite"
+        return txt + "."
 
     def opt_options_text():
         """Requested versus applied rewrites: a requested pass that changed nothing is named as such."""
@@ -327,56 +452,58 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
 
     # ---------------------------------------------------------------- 1 executive summary
     validated_n = vs.get("passed")
-    facts = [
-        f"Project: {si.get('url', proj['name'])} at commit {(si.get('commit') or 'unknown')[:12]} "
-        f"({si.get('license_spdx', 'licence not recorded')} licence).",
-        f"Converted function: {entry}, from {', '.join(rec['analysis']['security'].get('program_files') or [])}. "
-        f"The platform generated {len([f for f in cv['files'] if f.endswith(('.c', '.h'))])} C/header files; "
-        f"host compilation: {'succeeded' if host.get('ok') else 'failed'}, {len(host.get('warnings') or [])} warnings.",
-        f"Original project, unconverted, run in MATLAB {orun.get('matlab_version') or ''}: "
-        + (f"driver '{orun['driver']}' completed and printed {orun['output'].strip()!r}. This decoded output comes from "
-           f"the original MATLAB code; the driver was not converted, and no C program produced it."
-           if orun.get("output") else f"{orun.get('error') or 'not run'}."),
-        f"Validation against {ENGINE.get(ref.get('engine'), 'the reference')} {ref.get('version') or ''}: {vs.get('status', '-').replace('_', ' ')}, "
-        f"{validated_n}/{vs.get('cases')} cases passed; over {vm.get('elements_compared')} compared values MAE "
-        f"{fnum(vm.get('mae'))}, RMSE {fnum(vm.get('rmse'))}, maximum absolute error {fnum(vm.get('max_abs'))}"
-        + (" - every output value, including the non-finite ones, is bit-for-bit identical to MATLAB's."
-           if bit_identical else f" (case {vm.get('max_abs_case')})."),
-    ]
     rs = next((m for m in va.get("metrics_by_category") or [] if m["category"] == "real_signal"), None)
     rw = real_windows(va)
-    if rs:
-        facts.append(f"On {rs['cases']} real-signal cases ({rw}): {rs['passed']}/{rs['cases']} "
-                     f"passed, MAE {fnum(rs.get('mae'))}, RMSE {fnum(rs.get('rmse'))}, maximum absolute error "
-                     f"{fnum(rs.get('max_abs'))}, maximum relative error {fnum(rs.get('max_rel'))}.")
-    if vs.get("failed"):
-        facts.append(f"{vs.get('failed')} case(s) failed: {', '.join(f'{k} {v}' for k, v in (vs.get('failures_by_class') or {}).items())}; "
-                     "see section 9 for each one.")
+    nfiles = len([f for f in cv["files"] if f.endswith((".c", ".h"))])
+    nwarn = len(host.get("warnings") or [])
+    summary = [
+        P(f"This report describes an experiment in which the m2c platform (version {rec.get('m2c_version')}) was "
+          f"used to convert a function from a public MATLAB project into embedded C. The project is "
+          f"{si.get('url', proj['name'])} at commit {(si.get('commit') or 'unknown')[:12]}, published under the "
+          f"{si.get('license_spdx', 'unrecorded')} license. The aim was to establish whether the generated C reproduces "
+          f"the results of MATLAB and to measure the difference in execution time. All values given in this report "
+          f"are taken from experiment record No. {exp_id}."),
+        P(f"The platform converted {entry}.m into {nfiles} C source and header files, which compiled with "
+          f"{'no' if not nwarn else nwarn} warning{'s' if nwarn != 1 else ''}. "
+          + (f"Before the conversion, the original project was run unchanged in MATLAB {matlab_short(orun.get('matlab_version'))}; "
+             f"its driver script, {orun['driver']}.m, decoded the recorded test signal to the digits "
+             f"{orun['output'].strip()}. This result was produced by the original MATLAB program: the driver script "
+             f"itself was not converted to C." if orun.get("output") else
+             f"The original project could not be run in MATLAB ({orun.get('error') or 'not run'}).")),
+        P(f"The generated C was compared with {ENGINE.get(ref.get('engine'), 'the reference')} {ref.get('version') or ''} "
+          f"on {vs.get('cases')} test cases, of which {validated_n} passed. Over the {vm.get('elements_compared') or 0:,} finite "
+          f"output values, the mean absolute error (MAE) was {fnum(vm.get('mae'))}, the root-mean-square error (RMSE) "
+          f"{fnum(vm.get('rmse'))} and the maximum absolute error {fnum(vm.get('max_abs'))}"
+          + (f"; every output value, including the {vm.get('nonfinite_elements')} non-finite values, was bit-for-bit "
+             f"identical to the MATLAB result." if bit_identical else f" (case {vm.get('max_abs_case')}).")
+          + (f" The {rs['cases']} real-signal cases, which use {rw}, "
+             + ("all passed" if rs["passed"] == rs["cases"] else f"passed in {rs['passed']} instances")
+             + f" with a maximum absolute error of {fnum(rs.get('max_abs'))}." if rs else "")
+          + (f" {vs.get('failed')} case(s) failed ({', '.join(f'{k} {v}' for k, v in (vs.get('failures_by_class') or {}).items())}); "
+             "each is discussed in Section 9." if vs.get("failed") else "")),
+    ]
+    so_ = bench.get("speedup_matlab_over_c_opt")
     if sp:
-        facts.append(f"Time per call on the same input, MATLAB and C timed in alternating rounds in one session: "
-                     f"MATLAB median {ftime_ns(bench['matlab']['per_call_ns']['median'])}, generated C "
-                     f"{ftime_ns(bench['c']['per_call_ns']['median'])}"
-                     + (f", optimized C {ftime_ns(bench['c_opt']['per_call_ns']['median'])}" if (bench.get('c_opt') or {}).get('per_call_ns') else "")
-                     + f". MATLAB time / generated C time: {ratio_text(sp, 'MATLAB', 'generated C')}"
-                     + (f". MATLAB time / optimized C time: {ratio_text(bench.get('speedup_matlab_over_c_opt'), 'MATLAB', 'optimized C')}"
-                        if bench.get('speedup_matlab_over_c_opt') else "")
-                     + ". Measured on the build host, not on embedded hardware.")
+        t_m, t_c = bench["matlab"]["per_call_ns"]["median"], bench["c"]["per_call_ns"]["median"]
+        t_o = ((bench.get("c_opt") or {}).get("per_call_ns") or {}).get("median")
+        summary.append(P(
+            "Execution time was measured on the build computer, with MATLAB and the C programs timed in alternating "
+            f"rounds within one MATLAB session. The median time per call was {ftime_ns(t_m)} for MATLAB and "
+            f"{ftime_ns(t_c)} for the generated C" + (f", and {ftime_ns(t_o)} for the optimized C. " if t_o else ". ")
+            + (f"The generated C was therefore slower than MATLAB: the ratio of MATLAB time to C time was "
+               if sp["median"] < 1 else "The ratio of MATLAB time to generated C time was ")
+            + f"{ratio_text(sp, 'MATLAB', 'generated C')}. "
+            + (f"For the optimized C the ratio was {ratio_text(so_, 'MATLAB', 'optimized C')}. " if so_ else "")
+            + "No measurements were made on embedded hardware."))
     if opt:
         reg = opt.get("regression") or {}
-        facts.append(f"Optimization ({opt_options_text()}): regression "
-                     f"{'passed' if opt.get('regression_passed') else 'shows new failures'}, "
-                     f"{reg.get('bit_identical_cases')}/{reg.get('compared_cases')} cases bit-identical to the "
-                     f"unoptimized C. Optimized C median {ftime_ns((bench.get('c_opt') or {}).get('per_call_ns', {}).get('median'))} "
-                     f"against {ftime_ns(bench['c']['per_call_ns'].get('median'))}"
-                     + (f" ({imp['median']:.1f} % lower, median of per-round changes; faster in {imp['rounds_favouring']} of "
-                        f"{imp['rounds']} rounds)" if imp else "") + f". C-only significance rule: {timing_text()}.")
-    secs.append({"title": "Executive Summary", "blocks": [
-        P(f"This report records a complete experiment on a real MATLAB project from GitHub, carried out with the m2c "
-          f"MATLAB-to-embedded-C platform (version {rec.get('m2c_version')}). The objective was to find out whether "
-          f"the platform converts the project's algorithm into C that reproduces MATLAB's results, and what "
-          f"performance difference can be measured. Every value below was produced by the platform's own "
-          f"workflow and stored in experiment record #{exp_id}; nothing is estimated unless it says so."),
-        UL(facts)]})
+        summary.append(P(
+            opt_sentence() + f" The optimized C {'passed the regression check and ' if opt.get('regression_passed') else 'showed new failures in the regression check; it '}"
+            f"was bit-identical to the unoptimized C in {reg.get('bit_identical_cases')} of {reg.get('compared_cases')} cases"
+            + (f", and it took {imp['median']:.1f} % less time per call (median of the per-round changes; faster in "
+               f"{rounds_text(imp['rounds_favouring'], imp['rounds'])})" if imp else "")
+            + f". The platform's C-only significance test gave the following results: {timing_text()}."))
+    secs.append({"title": "Executive Summary", "blocks": summary})
 
     # ---------------------------------------------------------------- 2 capability overview
     reg = (opt or {}).get("regression") or {}
@@ -385,13 +512,13 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     yes, no, part = "Yes", "No", "Partly"
     cap = [
         ["Import of a MATLAB project from GitHub", yes,
-         f"{si.get('url', '-')} at commit {(si.get('commit') or '-')[:12]}, licence recorded"] if si.get("url") else None,
+         f"{si.get('url', '-')} at commit {(si.get('commit') or '-')[:12]}; license recorded (Section 3)"] if si.get("url") else None,
         ["Analysis of the MATLAB source", yes, f"{len(proj['files'])} files analysed; program reached from {entry}: "
                                                 f"{', '.join(an['security'].get('program_files') or [])} (section 5)"],
         ["C generation", yes, f"{len([f for f in cv['files'] if f.endswith(('.c', '.h'))])} C/header files from the "
                               "deterministic generator (section 6)"],
-        ["AI-assisted conversion", "Not exercised", "no AI model was used in this experiment; the platform's AI notes "
-                                                    "are advisory and never write the C"],
+        ["AI-assisted conversion", "Not exercised", "No AI model was used in this experiment; the platform's AI notes "
+                                                    "are advisory and never modify the generated C"],
         ["Compilation", yes if host.get("ok") else no, f"{env.get('compiler_kind') or 'C compiler'}, "
                                                        f"{len(host.get('warnings') or [])} warnings (section 8)"],
         ["Numerical validation against MATLAB", yes if vs.get("passed") == vs.get("cases") else part,
@@ -399,8 +526,8 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         ["Validation on real recorded signals", yes if rs and rs["passed"] == rs["cases"] else part,
          f"{rs['passed']}/{rs['cases']} cases: {rw}"] if rs else None,
         ["Bit-identical results", yes + (", with -ffp-contract=off" if fpc else ""),
-         "depends on disabling floating-point contraction; with the compiler's default (fused multiply-add) the "
-         "results differed from MATLAB in an earlier run (section 14)"
+         "Requires floating-point contraction to be disabled; with the compiler's default (fused multiply-add) the "
+         "results differed from MATLAB in an earlier run (Section 14)"
          if fpc and any("FMA" in x for x in rec.get("platform_fixes") or []) else
          "compiled with floating-point contraction disabled" if fpc else "see section 9"] if bit_identical else None,
         ["Performance benchmarking", yes if sp else no,
@@ -410,17 +537,23 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
          "(section 12)" if opt else "not run"],
         ["Memory analysis", yes, f"object sizes for {', '.join(['host'] + targets)}; stack frames from assembly; "
                                  f"{'no' if not q.get('dynamic_allocation') else 'some'} heap allocation (section 11)"],
-        ["Execution on a microcontroller", no, f"{', '.join(targets) or 'embedded targets'}: compile-only; nothing ran "
-                                               "on, or was simulated for, them"],
+        ["Execution on a microcontroller", no, f"{', '.join(targets) or 'Embedded targets'}: compiled only; the code was "
+                                               "neither run nor simulated on these targets"],
         ["Conversion of the complete project", no if "goertzel" in (entry or "") else part,
-         "only the goertzel kernel; the driver and decision code use strings, outside the supported subset "
-         "(section 13)" if "goertzel" in (entry or "") else "entry function and its callees only"],
+         "Only the goertzel kernel; the driver and the decision code use strings, which are outside the supported "
+         "subset (Section 13)" if "goertzel" in (entry or "") else "Entry function and its callees only"],
     ]
+    cap = [r for r in cap if r]
+    for r in cap:
+        if not r[2].startswith("http"):
+            r[2] = r[2][:1].upper() + r[2][1:]
+        r[2] = re.sub(r"\(section (\d+)\)", r"(Section \1)", r[2])
     secs.append({"title": "Capabilities Demonstrated", "blocks": [
-        P("What this experiment shows about the platform, and what it does not. Each row points to the section "
-          "holding the evidence."),
-        T(["Capability", "Demonstrated", "Evidence"], [r for r in cap if r],
-          widths=[48 * 2.835, 30 * 2.835, 86 * 2.835], caption="Capabilities demonstrated by this experiment")]})
+        P("Table [[capabilities]] summarizes what this experiment demonstrates about the platform and what it does not. The last "
+          "column gives the evidence and the section of this report in which it is presented."),
+        {**T(["Capability", "Demonstrated", "Evidence"], cap,
+             widths=[48 * 2.835, 30 * 2.835, 86 * 2.835], caption="Capabilities demonstrated by this experiment"),
+         "ref": "capabilities"}]})
 
     # ---------------------------------------------------------------- 3 original project
     files_tbl = [[f["name"], "script" if f.get("is_script") else "function file" if f["kind"] == "matlab" else f["kind"],
@@ -430,14 +563,14 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
             ("Requested ref", si.get("ref", "-")), ("Licence", f"{si.get('license_spdx', '-')} ({si.get('license_file') or 'no licence file'})"),
             ("Imported", si.get("imported_at", "-")), ("Files imported", str(len(si.get("files") or proj["files"]))),
             ("Files skipped", str(len(si.get("skipped") or [])))]),
-        P("The repository implements a DTMF (dual-tone multi-frequency) receiver: main.m loads a recorded test "
-          "signal, slides a 102-sample window over it with 50 % overlap, uses goertzel.m to measure the signal "
-          "energy at the eight DTMF tones (each with +/-1.5 % variants), applies five detection tests and decodes "
+        P("The repository implements a DTMF (dual-tone multi-frequency) receiver. The script main.m loads a recorded "
+          "test signal, slides a 102-sample window over it with 50 % overlap, uses goertzel.m to measure the signal "
+          "energy at the eight DTMF tones (each with \u00b11.5 % variants), applies five detection tests and decodes "
           "the digits." if "goertzel" in (entry or "") else proj.get("description") or ""),
         T(["File", "Kind", "Lines", "Bytes", "SHA-256 (first 12)"], files_tbl, caption="Project files as imported"),
-        P("Dependencies: the project uses only core MATLAB functions (no toolboxes). The converted program "
-          f"reaches {', '.join(rec['analysis']['security'].get('program_files') or [])} only; the other files "
-          "are the driver script, test-signal data scripts and decision functions that use strings."),
+        P("The project uses only core MATLAB functions and no toolboxes. The converted program consists of "
+          f"{', '.join(rec['analysis']['security'].get('program_files') or [])} alone; the other files are the driver "
+          "script, the test-signal data scripts and decision functions that operate on strings."),
     ]})
 
     # ---------------------------------------------------------------- 3 environment
@@ -457,32 +590,33 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     ins = ", ".join(f"{i['name']} ({i.get('class')} {i.get('rows')}x{i.get('cols')})" for i in fn.get("inputs", []))
     outs = ", ".join(f"{o['name']} ({o.get('class')} {o.get('rows')}x{o.get('cols')})" for o in fn.get("outputs", []))
     bl = an.get("builtins") or []
-    diag_rows = [[d["severity"], d["code"], f"{d.get('file')}:{d.get('line')}", d["message"][:150]]
+    diag_rows = [[d["severity"], d["code"], f"{d.get('file')}:{d.get('line')}", sentence(d["message"])]
                  for d in an.get("diagnostics") or [] if d["severity"] != "info" or d["code"] in ("I_PREALLOC_IDIOM",)]
     secs.append({"title": "Algorithm Analysis", "blocks": [
-        P(an.get("summary") or ""),
+        P(sentence(an.get("summary") or "")),
         KV([("Entry function", entry), ("Inputs", ins), ("Outputs", outs),
             ("Input types from", "project entry-input settings (the source has no arguments block)"
              if proj.get("entry_inputs") else "the arguments block"),
-            ("Feasibility", f"{an.get('status', '').replace('_', ' ')}: {(an.get('feasibility') or {}).get('summary', '')}"),
+            ("Feasibility", f"{an.get('status', '').replace('_', ' ').capitalize()}. {sentence((an.get('feasibility') or {}).get('summary', ''))}"),
             ("Loops", f"{len(fn.get('loops') or [])}, all with trip counts fixed at generation time"
              if all(l.get("trip") for l in fn.get("loops") or []) else str(len(fn.get("loops") or []))),
             ("Operations", ", ".join(sorted({b['name'] for b in bl if b['support'] == 'supported'})))]),
-        P("Mathematical operation: for each frequency f in the input list, k = round(N f / fs) and "
-          "w0 = 2 pi k / N; the second-order recursion S(n) = x(n) + 2 cos(w0) S(n-1) - S(n-2) runs over the "
-          "N = 102 samples, and the squared magnitude is S(N)^2 + S(N-1)^2 - 2 cos(w0) S(N) S(N-1). "
-          "Complexity: O(F x N) multiply-adds for F frequencies and N samples (12 x 102 here), O(F) memory."
+        P("For each frequency f in the input list, the function computes k = round(N\u00b7f/fs) and "
+          "\u03c9\u2080 = 2\u03c0k/N, runs the second-order recursion S(n) = x(n) + 2cos(\u03c9\u2080)S(n\u22121) "
+          "\u2212 S(n\u22122) over the N = 102 samples, and returns the magnitude "
+          "\u221a(S(N)\u00b2 + S(N\u22121)\u00b2 \u2212 2cos(\u03c9\u2080)S(N)S(N\u22121)). The cost is O(F\u00b7N) "
+          "multiply-add operations for F frequencies and N samples (12 \u00d7 102 here), and the memory required is O(F)."
           if "goertzel" in (entry or "") else ""),
         T(["Severity", "Code", "Location", "Message"], diag_rows or [["-", "-", "-", "no warnings or errors"]],
-          caption="Analysis diagnostics (informational notes about scripts not part of the program are omitted)"),
+          caption="Analysis diagnostics (informational notes on scripts outside the converted program are omitted)"),
     ]})
 
     # ---------------------------------------------------------------- 5 conversion results
     fmap = [[f.get("matlab_function"), f.get("c_function"), f"{f.get('c_file')}:{(f.get('c_lines') or ['', ''])[0]}-{(f.get('c_lines') or ['', ''])[1]}",
-             f.get("signature", "")[:90]] for f in cv.get("functions") or []]
+             f.get("signature", "")] for f in cv.get("functions") or []]
     gen_files = [[n, len(t.splitlines()), len(t.encode())] for n, t in sorted(cv["files"].items())]
     dec = [[d.get("kind", "-"), f"{d.get('file', '')}:{d.get('line', '')}",
-            (d.get("text") or d.get("detail") or d.get("message") or "")[:200]] for d in cv.get("decisions") or []]
+            sentence(d.get("text") or d.get("detail") or d.get("message") or "")] for d in cv.get("decisions") or []]
     types = [[p[0], f"{p[1]['class']} {p[1]['rows']}x{p[1]['cols']}", f"const {('double' if p[1]['class'] == 'double' else p[1]['class'])}"
               + (f" {p[0]}[{p[1]['rows'] * p[1]['cols']}]" if p[1]['rows'] * p[1]['cols'] > 1 else f" {p[0]}")]
              for p in hinfo.get("params", [])]
@@ -490,22 +624,23 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
                f"{o[1]['class']} {o[0]}[{o[1]['rows'] * o[1]['cols']}]"] for o in hinfo.get("outputs", [])]
     cfg = cv.get("config") or {}
     secs.append({"title": "Conversion Results", "blocks": [
-        P("Methodology: the platform parsed the imported sources, specialised the entry function for the input "
-          "types set on the project, and emitted C with its deterministic generator. No AI model was used at any "
-          "step of this experiment: it tests the platform's rule-based conversion, validation and optimization "
-          "path. The platform's optional AI notes (explanations, alternatives for unsupported functions, "
-          "optimization ideas) were not used; they are advisory, do not write the generated C, and nothing here "
-          "measures them. "
-          f"Settings: C standard {cfg.get('c_standard')}, MATLAB double mapped to {cfg.get('real_type')}, loop "
-          f"counters {cfg.get('index_type')}, local arrays on the {cfg.get('local_arrays')}, index checks "
-          f"{'compiled in (active with -DM2C_BOUNDS_CHECK)' if cfg.get('bounds_checks') else 'off'}."),
+        P("The platform parsed the imported sources, specialized the entry function for the input types set on the "
+          "project and generated C with its rule-based (deterministic) code generator. No AI model was used at any "
+          "stage of this experiment, so the results describe the rule-based conversion, validation and "
+          "optimization path only. The platform's optional AI notes, which offer explanations, alternatives for "
+          "unsupported functions and optimization suggestions, were not used; they are advisory and never modify "
+          "the generated C."),
+        P(f"The generation settings were: C standard {str(cfg.get('c_standard')).upper()}, MATLAB double mapped to "
+          f"{cfg.get('real_type')}, {cfg.get('index_type')} loop counters, local arrays on the "
+          f"{cfg.get('local_arrays')}, and index checks "
+          f"{'compiled in but active only when built with -DM2C_BOUNDS_CHECK' if cfg.get('bounds_checks') else 'disabled'}."),
         T(["File", "Lines", "Bytes"], gen_files, caption="Generated files"),
         T(["MATLAB function", "C function", "Location", "Signature"], fmap or [["-", "-", "-", "-"]], caption="Function mapping"),
         T(["Variable", "MATLAB type", "C declaration"], types, caption="Type conversions at the entry point"),
         T(["Decision", "MATLAB location", "Detail"], dec or [["-", "-", "none recorded"]],
           caption="Conversion decisions recorded by the generator"),
-        P(f"Warnings: host compilation reported {len(host.get('warnings') or [])} warnings. Every C statement "
-          f"carries a comment with the MATLAB line it came from ({cv.get('trace_lines')} traced lines)."),
+        P(f"The host compilation reported {len(host.get('warnings') or [])} warnings. Each C statement carries a "
+          f"comment giving the MATLAB line from which it was generated ({cv.get('trace_lines')} traced lines)."),
     ]})
 
     # ---------------------------------------------------------------- 6 code comparison
@@ -513,18 +648,26 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     cfile = next((n for n in cv["files"] if n.endswith(".c")), None)
     ctext = cv["files"].get(cfile, "") if cfile else ""
     cbody = ctext[ctext.find(f"void {entry}("):] if f"void {entry}(" in ctext else ctext
+    tr_rows = comment_translations(msrc) if "goertzel" in (entry or "") else []
     secs.append({"title": "MATLAB and C Code Comparison", "blocks": [
-        P("The original MATLAB function, unmodified, as imported from the repository:"),
-        CODE(excerpt_lines(msrc, max_lines=45), f"{entry}.m (original)"),
-        P("The C generated by the platform for it (the function body; the file also holds the header comment and "
-          "includes):"),
-        CODE(excerpt_lines(cbody, max_lines=70), f"{cfile} (generated)"),
-        UL(["`ycuadrado(length(frecuencias)) = 0` creates a zero-filled 1x12 array in MATLAB; the platform "
-            "generates the same: a fill loop followed by the assignment of the last element.",
-            "MATLAB's 1-based indices become 0-based C indices (`x[n - 1]`); loop counters are int32_t.",
-            "N = length(x) is a constant 102 because the input size is fixed, so loop bounds are constants.",
-            "round() and sqrt() map to the C99 functions of the same name; MATLAB round and C round both round "
-            "halfway cases away from zero."] if "goertzel" in (entry or "") else []),
+        P("Listing 1 reproduces the original MATLAB function exactly as it was imported from the repository."
+          + (" Its comments were written in Spanish by the original author and are left unchanged, since the "
+             "listing is a quotation of the source; Table [[comments]] gives an English translation of each comment."
+             if tr_rows else "")),
+        CODE(excerpt_lines(msrc, max_lines=45), f"Listing 1. {entry}.m, original source (unmodified)"),
+        *([{**T(["Line", "Original comment (Spanish)", "English translation"], tr_rows,
+                widths=[12 * 2.835, 72 * 2.835, 76 * 2.835], caption=f"English translation of the comments in {entry}.m"),
+            "ref": "comments"}] if tr_rows else []),
+        P("Listing 2 shows the C generated by the platform for this function. Only the function body is shown; "
+          "the file also contains a header comment and the include directives."),
+        CODE(excerpt_lines(cbody, max_lines=70), f"Listing 2. {cfile}, generated function body"),
+        P("The main points of correspondence between the two listings are as follows." if "goertzel" in (entry or "") else ""),
+        UL(["`ycuadrado(length(frecuencias)) = 0` creates a zero-filled 1\u00d712 array in MATLAB. The generated C "
+            "does the same with a fill loop followed by an assignment to the last element.",
+            "MATLAB's one-based indices become zero-based C indices (`x[n - 1]`), and loop counters are of type int32_t.",
+            "Because the input size is fixed, N = length(x) is the constant 102 and all loop bounds are constants.",
+            "The functions round() and sqrt() map to the C99 functions of the same name. MATLAB round and C round "
+            "both round halfway cases away from zero."] if "goertzel" in (entry or "") else []),
     ]})
 
     # ---------------------------------------------------------------- 7 compile and execution
@@ -533,15 +676,15 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         KV([("Compiler", host.get("compiler", "-")), ("Conversion compile", " ".join(host.get("command") or [])),
             ("Result", f"{'succeeded' if host.get('ok') else 'failed'}, {len(host.get('warnings') or [])} warnings, "
                        f"{len(host.get('errors') or [])} errors"),
-            ("Source gate", "passed (only standard maths and integer headers; no system, file, network or heap calls)"
+            ("Source check", "passed (only the standard math and integer headers; no system, file, network or heap calls)"
              if not q.get("source_gate_violations") else str(q.get("source_gate_violations"))),
             ("Validation harness build", f"{'succeeded' if vh.get('ok') else 'failed'}: "
                                          f"{' '.join(vh.get('command') or [])}"),
-            ("Execution", f"{vs.get('cases')} cases run in the sandbox; C status per case in section 9"),
+            ("Execution", f"{vs.get('cases')} cases run in the sandbox; the result of each case is given in Section 9"),
             ("Strict re-compile", f"{q['strict_compile'].get('warnings')} warnings with "
                                   f"{' '.join(q['strict_compile'].get('flags') or [])}")]),
-        P("Compilation log (conversion): " + ((host.get("stderr") or "").strip() or "the compiler printed nothing "
-          "(no warnings, no errors).")),
+        P(("Compiler output during the conversion build: " + host["stderr"].strip()) if (host.get("stderr") or "").strip()
+          else "The compiler produced no output during the conversion build (no warnings and no errors)."),
     ]})
 
     # ---------------------------------------------------------------- 8 numerical validation
@@ -564,33 +707,34 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     for f in va.get("failed_cases") or []:
         ratio = (f["max_abs_ref_output"] / f["max_abs_input"]) if f.get("max_abs_input") and f.get("max_abs_ref_output") is not None else None
         noise += 1 if ratio is not None and ratio < 1e-12 else 0
-        fail_rows.append([f["id"], f.get("category"), (f.get("description") or "")[:70], fnum(f.get("max_abs_input"), 3),
-                          fnum(f.get("max_abs_ref_output"), 3), fnum(ratio, 3), (f.get("explanation") or "")[:120]])
+        fail_rows.append([f["id"], f.get("category"), f.get("description") or "", fnum(f.get("max_abs_input"), 3),
+                          fnum(f.get("max_abs_ref_output"), 3), fnum(ratio, 3), sentence(f.get("explanation") or "")])
     cats = ", ".join(f"{k} {v}" for k, v in (va.get("categories") or {}).items())
     secs.append({"title": "Numerical Validation", "blocks": [
-        P(f"MATLAB {ref.get('version') or ''} ran the original {entry}.m and the compiled C ran the generated "
-          f"code on the same {vs.get('cases')} input cases (suite '{(va.get('suite') or {}).get('name')}'). "
-          f"Cases by category: {cats}. Real-signal windows are 102-sample windows taken from the repository's "
-          f"recorded test signals exactly as main.m slices them; the other categories are generated by the "
-          f"platform from the input types (random, boundary, zero, negative, large, small and pattern inputs)."
-          + (" The MATLAB outputs were taken from the platform's reference cache: an earlier MATLAB run on the "
-             "identical sources and inputs (the cache key is a hash of both)." if ref.get("cached") else "")),
-        KV([("Criterion", f"element passes when |C - MATLAB| <= abs_tol + rel_tol x |MATLAB|; abs_tol "
-                          f"{fnum(tol.get('abs_tol'))}, rel_tol {fnum(tol.get('rel_tol'))} (double precision); "
-                          "output sizes must match; NaN and Inf must match exactly"),
+        P(f"The original {entry}.m was run in MATLAB {ref.get('version') or ''}, and the generated C was run as a "
+          f"compiled program, on the same {vs.get('cases')} input cases (test suite "
+          f"\u201c{(va.get('suite') or {}).get('name')}\u201d). The number of cases in each category is: {cats}. "
+          f"The real-signal cases use 102-sample windows taken from the repository's recorded test signals in "
+          f"exactly the way main.m extracts them; the cases in the other categories were generated by the platform "
+          f"from the input types (random, boundary, zero, negative, large, small and pattern inputs)."
+          + (" The MATLAB outputs were taken from the platform's reference cache, which holds an earlier MATLAB run "
+             "on identical sources and inputs (the cache key is a hash of both)." if ref.get("cached") else "")),
+        KV([("Pass criterion", f"an element passes when |C \u2212 MATLAB| \u2264 abs_tol + rel_tol \u00d7 |MATLAB|, "
+                               f"with abs_tol = {fnum(tol.get('abs_tol'))} and rel_tol = {fnum(tol.get('rel_tol'))} "
+                               "(double precision); output sizes must match, and NaN and Inf values must match exactly"),
             ("Result", f"{vs.get('status', '-').replace('_', ' ')}: {vs.get('passed')} passed, {vs.get('failed')} failed, "
                        f"{vs.get('not_validated')} not compared"),
-            ("Values compared", f"{vm.get('elements_compared')} finite output values; {vm.get('nonfinite_elements')} "
+            ("Values compared", f"{vm.get('elements_compared') or 0:,} finite output values; {vm.get('nonfinite_elements')} "
                                 f"non-finite ({vm.get('nonfinite_mismatches')} mismatched)"),
             ("Output dimensions", "identical in every case" if not vm.get("dims_mismatch_cases") else
              f"differ in cases {vm.get('dims_mismatch_cases')}"),
             ("MAE (all values)", fnum(vm.get("mae"))), ("RMSE (all values)", fnum(vm.get("rmse"))),
             ("Maximum absolute error", f"{fnum(vm.get('max_abs'))} (case {vm.get('max_abs_case')})"),
-            ("Maximum relative error", f"{fnum(vm.get('max_rel'))} (case {vm.get('max_rel_case')}); relative error = "
-                                       "abs_error / max(|MATLAB|, 2.22e-16)")]),
-        T(["Category", "Passed", "Values", "MAE", "RMSE", "Max abs error", "Max rel error"], cat_rows,
-          caption="Error metrics by test-case category. Absolute errors scale with the size of the values: "
-                  "the large-magnitude categories use inputs up to 1e150 on purpose"),
+            ("Maximum relative error", f"{fnum(vm.get('max_rel'))} (case {vm.get('max_rel_case')}); the relative error "
+                                       "is the absolute error divided by max(|MATLAB|, 2.22e-16)")]),
+        T(["Category", "Passed", "Values", "MAE", "RMSE", "Max. abs. error", "Max. rel. error"], cat_rows,
+          caption="Error metrics by test-case category. Absolute errors scale with the magnitude of the values; "
+                  "the large-magnitude categories deliberately use inputs up to 1e150"),
         FIG(chart_errors(va["cases"], tol.get("abs_tol")), "Figure 1. Maximum absolute error per test case"),
         *([H("Failed cases"),
            T(["Case", "Category", "Input", "Max |input|", "Max |MATLAB output|", "Ratio", "Reported difference"], fail_rows,
@@ -600,10 +744,10 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
              "tones), and both MATLAB and C return rounding noise of different size. The cases are kept as failures "
              "because the configured per-element tolerance is exceeded; the criterion was not relaxed."
              if noise else "")] if fail_rows else []),
-        T(["Test", "Category", "MATLAB result", "C result", "Abs error", "Rel error", "MAE", "RMSE", "Status"], rows,
+        T(["Test", "Category", "MATLAB result", "C result", "Abs. error", "Rel. error", "MAE", "RMSE", "Status"], rows,
           widths=[12 * 2.835, 24 * 2.835, 22 * 2.835, 22 * 2.835, 17 * 2.835, 17 * 2.835, 17 * 2.835, 17 * 2.835, 16 * 2.835],
-          caption="Every test case. MATLAB and C results show the first output value; errors are over all 12 values "
-                  "of the case. Full values are in the JSON export"),
+          caption="Results for every test case. The MATLAB and C columns show the first output value; the error "
+                  "columns cover all 12 values of the case. Complete values are given in the JSON export"),
     ]})
 
     # ---------------------------------------------------------------- 9 benchmarking
@@ -619,13 +763,13 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
 
     def rrow(label, r, who):
         if r:
-            sp_rows.append([label, f"{r['median']:.2f}x", f"{r['min_round']:.2f}x - {r['max_round']:.2f}x",
+            sp_rows.append([label, f"{r['median']:.2f}\u00d7", f"{r['min_round']:.2f}\u00d7 to {r['max_round']:.2f}\u00d7",
                             f"{r['rounds_favouring']} of {r['rounds']}", who])
     rrow("MATLAB time / generated C time", sp, "generated C")
     rrow("MATLAB time / optimized C time", bench.get("speedup_matlab_over_c_opt"), "optimized C")
     if imp:
-        sp_rows.append(["Optimization: (C - optimized C) / C", f"{imp['median']:.1f} %",
-                        f"{imp['min_round']:.1f} % - {imp['max_round']:.1f} %", f"{imp['rounds_favouring']} of {imp['rounds']}",
+        sp_rows.append(["Optimization: (C \u2212 optimized C) / C", f"{imp['median']:.1f} %",
+                        f"{imp['min_round']:.1f} % to {imp['max_round']:.1f} %", f"{imp['rounds_favouring']} of {imp['rounds']}",
                         "optimized C"])
     seq = (bench.get("matlab") or {}).get("sequential_reps_ns") or []
     o_first = orun.get("first_run_seconds")
@@ -635,30 +779,29 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
         KV([("Input case", f"case {bench.get('case_id')} ({bench.get('case_category')}: {bench.get('case_description')})"),
             ("Compiler flags (C)", bench.get("compiler_flags", "-"))]),
         T(["Implementation", "Min / call", "Median / call", "Max / call", "Variation (CV)", "Rounds"],
-          brows, caption="Time per call of the entry function across the interleaved rounds: same input, same "
-                         "MATLAB session, same machine conditions"),
+          brows, caption="Time per call of the entry function over the interleaved rounds (same input, same MATLAB "
+                         "session)"),
         T(["Ratio", "Median per round", "Range across rounds", "Rounds where faster", "Faster side"],
           sp_rows or [["-", "not measured", "-", "-", "-"]],
-          caption="Ratios are computed round by round (both values from the same round) and then summarised"),
-        P(f"For transparency: before the interleaved rounds, MATLAB was also timed on its own in {len(seq)} repetitions "
-          f"(median {ftime_ns(statistics.median(seq))}, range {ftime_ns(min(seq))} - {ftime_ns(max(seq))}). Timings "
-          "taken at different moments on this machine differ by more than the MATLAB-versus-C gap, which is why "
-          "the comparison uses only same-round values." if seq else ""),
-        P("Optimized C against generated C, judged by the platform's significance rule (every interleaved round "
-          "must point the same way and the median change must exceed both the round-to-round spread and 3 %). "
-          f"Besides the rounds above, the pair was measured by the C-only rule: {timing_text()}. "
-          "Where the verdicts differ, the run with the larger spread could not separate the change from the "
-          "machine's timing noise; the direction was the same in every round of both runs."
-          if ocmp and cmp and ocmp.get("verdict") != cmp.get("verdict") else
-          f"Measurements: {timing_text()}."),
-        FIG(chart_runtime(bench), "Figure 2. Time per call (median bar, minimum-maximum line), logarithmic scale"),
-        P(f"Whole original program in MATLAB (main.m, decoding one recorded signal): first run "
-          f"{fnum(o_first)} s (cold: the first call in a fresh MATLAB session), then median {fnum(o_st.get('median'))} s over "
-          f"{o_st.get('n', 0)} runs (min {fnum(o_st.get('min'))} s, max {fnum(o_st.get('max'))} s). There is no C "
-          f"equivalent of the whole program to compare it with: only goertzel was converted (section 13)."
-          if orun.get("runs") else "The original driver was not run."),
-        P("All times were measured on the build host (x86-64). They say nothing about the time on an embedded "
-          "target, which was not available."),
+          caption="Time ratios, calculated for each round from the values measured in that round and then summarized"),
+        P(f"Before the interleaved rounds, MATLAB was also timed on its own in {len(seq)} repetitions (median "
+          f"{ftime_ns(statistics.median(seq))}, range {ftime_ns(min(seq))} to {ftime_ns(max(seq))}). Timings taken at "
+          "different moments on this computer vary by more than the difference between MATLAB and C, so the "
+          "comparison uses only values measured within the same round." if seq else ""),
+        P("The optimized and generated C were also compared with the platform's C-only significance test, which "
+          "requires every round to change in the same direction and the median change to exceed both the "
+          f"round-to-round spread and 3 %. The results were: {timing_text()}."
+          + (" Where the verdicts differ, the run with the larger spread could not separate the change from the "
+             "timing noise of the computer; the direction of the change was the same in every round of both runs."
+             if ocmp and cmp and ocmp.get("verdict") != cmp.get("verdict") else "")),
+        FIG(chart_runtime(bench), "Figure 2. Time per call; the bar shows the median and the line the minimum and maximum (logarithmic scale)"),
+        P(f"The complete original program (main.m decoding one recorded signal) took {fnum(o_first)} s on its first "
+          f"run in a new MATLAB session and a median of {fnum(o_st.get('median'))} s over {o_st.get('n', 0)} further runs "
+          f"(minimum {fnum(o_st.get('min'))} s, maximum {fnum(o_st.get('max'))} s). No C equivalent of the whole "
+          f"program exists, because only {entry}.m was converted (Section 13)."
+          if orun.get("runs") else "The original driver script was not run."),
+        P("All times were measured on the x86-64 build computer. They do not indicate execution times on an "
+          "embedded target, which was not available."),
     ]})
 
     # ---------------------------------------------------------------- 10 memory
@@ -675,20 +818,21 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
             strows.append([t, f["function"], f["frame_bytes"], of["frame_bytes"] if of else "-"])
     se = mem.get("static_estimate") or {}
     secs.append({"title": "Memory Analysis", "blocks": [
-        P("Measured: object-file section sizes (compiled with -Os for each target; compile-only for the "
-          "microcontroller targets), stack frames read from the compiler's -O2 assembly, and the peak memory "
-          "of the processes as reported by the sandbox. The process figures include the test harness and the "
-          "language runtime, not only the converted function."),
+        P("The following quantities were measured: object-file section sizes (compiled with -Os for each target; "
+          "the microcontroller targets were compiled only), stack frames read from the compiler's -O2 assembly "
+          "output, and the peak memory of each process as reported by the sandbox. The process figures include "
+          "the test harness and the language runtime as well as the converted function."),
         T(["Target", ".text", ".rodata", ".data", ".bss", ".text optimized"], srows or [["-"] * 6],
           caption="Object sizes in bytes (measured)"),
         FIG(chart_sizes(mem.get("object_sizes")), "Figure 3. Code size per target"),
         T(["Target", "Function", "Stack frame (bytes)", "Optimized"], strows or [["-", "-", "-", "-"]],
-          caption="Stack frame per function (measured from assembly; call depth not included)"),
+          caption="Stack frame per function, measured from the assembly output (call depth not included)"),
         P("The two stack figures measure different things. "
           f"The generator's estimate ({se.get('worst_case_stack_bytes_estimate', '-')} bytes) adds up the variables "
-          "and temporaries declared in the generated C, before compilation. The measured frame is what the compiled "
-          "function actually reserves: space for the variables the compiler keeps in memory (others live in "
-          "registers), plus saved registers, spill slots and the alignment each target's calling convention requires. "
+          "and temporaries declared in the generated C, before compilation. The measured frame is the space that the "
+          "compiled function actually reserves. It holds the variables that the compiler keeps in memory (the others "
+          "are held in registers), together with saved registers, spill slots and the alignment required by the "
+          "calling convention of each target. "
           + ("On the x86-64 Windows host the convention makes a function preserve the XMM6-XMM15 registers and "
              "reserve a 32-byte area for the functions it calls, so the host frame is the largest. "
              if "windows" in str(env.get("os", "")).lower() else "")
@@ -709,23 +853,23 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
     ob = []
     if opt:
         fr = [[f.get("id"), f.get("category"), f.get("title"), f"{f.get('function')}:{f.get('line')}",
-               (f.get("detail") or "")[:160], f.get("transform") or "-"] for f in opt.get("findings") or []]
+               sentence(f.get("detail") or ""), f.get("transform") or "-"] for f in opt.get("findings") or []]
         tl = [[t.get("pass", "-"), f"{t.get('function', '')}.m line {t.get('line', '')}",
                f"{t.get('text', '')}; `{t.get('expression', '')}` is computed once into `{t.get('temp', '')}`"
-               if t.get("expression") else (t.get("text") or json.dumps(t))[:200]]
+               if t.get("expression") else sentence(t.get("text") or json.dumps(t))]
               for t in opt.get("transform_log") or []]
         reg = opt.get("regression") or {}
         om = opt.get("metrics") or {}
         diff = "\n".join((opt.get("diff") or {}).values())
-        ob = [P(f"Rewrites: {opt_options_text()}. The applied rewrite{'s' if len(applied) != 1 else ''} shown below "
-                f"{'are' if len(applied) != 1 else 'is'} the only difference between the generated and optimized C. "
-                "Rewrites are applied "
-                "by the platform to a copy of the generated program; both versions are then validated against "
-                "MATLAB on the same cases and benchmarked."),
+        ob = [P(opt_sentence() + (f" The change shown in Listing 3 is therefore the only difference between the "
+                                  f"generated and the optimized C." if applied else "")
+                + " The platform applies rewrites to a copy of the generated program; both versions are then "
+                  "validated against MATLAB on the same cases and benchmarked."),
               T(["ID", "Category", "Finding", "Location", "Problem", "Rewrite"], fr or [["-"] * 6],
-                caption="Findings from the static look at the generated program"),
-              T(["Rewrite", "Where", "What changed"], tl or [["-", "-", "no change recorded"]], caption="Applied transformations"),
-              CODE(diff[:6000] or "(the rewrites did not change the code)", "Original versus optimized C (unified diff)"),
+                caption="Findings of the static review of the generated program"),
+              T(["Rewrite", "Location", "Change"], tl or [["-", "-", "no change recorded"]], caption="Transformations applied"),
+              CODE(diff[:6000] or "(the rewrites did not change the code)",
+                   "Listing 3. Differences between the original and the optimized C (unified diff)"),
               KV([("Regression, generated C", f"{(reg.get('original') or {}).get('status', '-')}, "
                                               f"{(reg.get('original') or {}).get('passed')}/{(reg.get('original') or {}).get('cases')} passed"),
                   ("Regression, optimized C", f"{(reg.get('optimized') or {}).get('status', '-')}, "
@@ -745,141 +889,192 @@ def build(rec: dict, exp_id: int, title: str, version: int, created: str) -> dic
                 and "sqrt" in (f.get("detail") or "")), None)
     lim = [
         "Only the computational kernel was converted. main.m and procesar.m use character arrays, strcmp, "
-        "growing arrays and string concatenation, which are outside the supported subset; the test-signal files "
-        "are data scripts. These files were imported and analysed but not converted, so no end-to-end C decoder "
-        "exists and the decoded digit sequence was produced by MATLAB only." if "goertzel" in (entry or "") else
+        "growing arrays and string concatenation, which are outside the supported subset, and the test-signal "
+        "files are data scripts. These files were imported and analysed but not converted. As a result, there is "
+        "no end-to-end C decoder, and the decoded digit sequence was produced by MATLAB alone." if "goertzel" in (entry or "") else
         "Only the entry function and the functions it calls were converted.",
         "The input sizes are fixed: x must be a 102x1 column and frecuencias a 1x12 row, as main.m uses them. "
-        "testArmonico.m calls goertzel with a single frequency, which would need a separate specialisation "
+        "testArmonico.m calls goertzel with a single frequency, which would require a separate specialization "
         "(not part of this experiment)." if "goertzel" in (entry or "") else "Input sizes are fixed at generation time.",
-        "Input types came from the project's entry-input settings because the source has no arguments block; "
-        "they were taken from how main.m calls the function." if proj.get("entry_inputs") else "",
-        "Timing was measured on the x86-64 build host only. Cortex-M4, Cortex-M0 and RISC-V results are "
-        "compile-only (code size, stack frames); nothing ran on, or was simulated for, those targets.",
-        "MATLAB's times come from timeit and C's from the benchmark harness's monotonic clock; each includes its "
-        "own language's call overhead. The figures are for one input (one 102-sample window) on one machine.",
-        "Complex results: sqrt() of a negative value gives a complex number in MATLAB and NaN in the generated C "
-        f"(finding {dom['id']}). The validator fails any case where MATLAB returns a complex value "
-        f"(COMPLEX_RESULT); none of the {vs.get('cases')} cases did. In goertzel.m the argument is a squared "
-        "magnitude, which is never negative in exact arithmetic and could only become slightly negative through "
-        "rounding when the true value is near zero. No test case was built to force that, so the behaviour in "
-        "that situation is known from the code, not demonstrated."
+        "The input types were taken from the project's entry-input settings, because the source has no "
+        "arguments block; they follow the way main.m calls the function." if proj.get("entry_inputs") else "",
+        "Timing was measured on the x86-64 build computer only. The Cortex-M4, Cortex-M0 and RISC-V results are "
+        "compile-only (code size and stack frames); the code was neither run nor simulated on those targets.",
+        "The MATLAB times come from timeit and the C times from the monotonic clock of the benchmark harness; each "
+        "includes the call overhead of its own language. The figures apply to one input (one 102-sample window) "
+        "on one computer.",
+        "For a negative argument, the MATLAB function sqrt() returns a complex number, whereas the generated C "
+        f"returns NaN (finding {dom['id']}). The validator fails any case in which MATLAB returns a complex value "
+        f"(COMPLEX_RESULT), and none of the {vs.get('cases')} cases did so. In goertzel.m the argument is a squared "
+        "magnitude, which is never negative in exact arithmetic and could become slightly negative only through "
+        "rounding when the true value is close to zero. No test case was designed to force this, so the behavior "
+        "in that situation follows from the code but has not been demonstrated by a test."
         if dom and "goertzel" in (entry or "") and not (vs.get("failures_by_class") or {}).get("COMPLEX_RESULT") else "",
         "GNU Octave and GCC were not installed and were not used.",
-        f"Static analysis: {sa.get('tool', '-')}; " + ("it reported the planted test defect, so the absence of "
-                                                       "findings on the generated code is meaningful." if sa.get("canary_detected")
-                                                       else sa.get("note", "not run")),
+        f"Static analysis was carried out with {sa.get('tool', 'no tool')}. " + (
+            "It detected a deliberately planted test defect, which shows that the absence of findings in the "
+            "generated code is meaningful." if sa.get("canary_detected") else sa.get("note", "It was not run.")),
     ]
     secs.append({"title": "Limitations", "blocks": [UL([x for x in lim if x])]})
 
     # ---------------------------------------------------------------- 13 conclusion
     failed_early: list = []
-    worked = [f"The platform imported the repository at a pinned commit, analysed it, generated C for {entry} "
-              f"and compiled it with {len(host.get('warnings') or [])} warnings ({q['strict_compile'].get('warnings')} "
-              f"with the stricter warning set).",
-              f"The C reproduced MATLAB in {vs.get('passed')} of {vs.get('cases')} cases; over all compared values "
-              f"the maximum absolute error was {fnum(vm.get('max_abs'))} and the RMSE {fnum(vm.get('rmse'))}."]
+    worked = [f"The platform imported the repository at a fixed commit, analyzed it, generated C for {entry} and "
+              f"compiled it with {len(host.get('warnings') or [])} warnings ({q['strict_compile'].get('warnings')} with "
+              f"the stricter warning set).",
+              f"The C reproduced the MATLAB results in {vs.get('passed')} of {vs.get('cases')} cases; over all compared "
+              f"values the maximum absolute error was {fnum(vm.get('max_abs'))} and the RMSE {fnum(vm.get('rmse'))}."]
     if sp:
         (worked if sp["median"] > 1 else failed_early).append(
-            f"Timed in alternating rounds on the build host, MATLAB time / generated C time was "
+            f"Timed in alternating rounds on the build computer, the ratio of MATLAB time to generated C time was "
             f"{ratio_text(sp, 'MATLAB', 'generated C')}" + ("." if sp["median"] > 1 else
-                                                         ": the generated C, before optimization, was not faster than MATLAB."))
+                                                         ". Before optimization, the generated C was not faster than MATLAB."))
     so = bench.get("speedup_matlab_over_c_opt")
     if so:
         (worked if so["median"] > 1 else failed_early).append(
-            f"MATLAB time / optimized C time was {ratio_text(so, 'MATLAB', 'optimized C')}.")
+            f"The ratio of MATLAB time to optimized C time was {ratio_text(so, 'MATLAB', 'optimized C')}.")
     failed = list(failed_early)
     if vs.get("failed"):
         failed.append(f"{vs.get('failed')} case(s) failed validation: {vs.get('failures_by_class')}.")
     if opt and not opt.get("regression_passed"):
         failed.append("The optimized variant introduced new validation failures.")
     if opt:
-        worked.append(f"The platform's loop-invariant hoisting removed a cos() call from the 102-iteration inner loop; "
-                      f"the optimized C stayed bit-identical on all {(opt.get('regression') or {}).get('compared_cases')} "
-                      f"cases. In the interleaved rounds it took {imp['median']:.1f} % less time than the generated C "
-                      f"(faster in {imp['rounds_favouring']} of {imp['rounds']} rounds); C-only rule: {timing_text()}."
-                      if imp and any(t.get('pass') == 'licm' for t in opt.get('transform_log') or []) else
-                      f"The platform's loop-invariant hoisting removed a cos() call from the 102-iteration inner loop; "
-                      f"the optimized C stayed bit-identical on all {(opt.get('regression') or {}).get('compared_cases')} "
-                      f"cases. Timing: {timing_text()}." if any(t.get('pass') == 'licm' for t in opt.get('transform_log') or [])
-                      else f"Optimization timing: {timing_text()}.")
+        licm = any(t.get("pass") == "licm" for t in opt.get("transform_log") or [])
+        ncmp = (opt.get("regression") or {}).get("compared_cases")
+        worked.append((f"Loop-invariant code motion moved the computation of 2*cos(wo) out of the 102-iteration inner "
+                       f"loop, and the optimized C remained bit-identical in all {ncmp} cases. " if licm else "")
+                      + (f"In the interleaved rounds the optimized C took {imp['median']:.1f} % less time than the "
+                         f"generated C (faster in {rounds_text(imp['rounds_favouring'], imp['rounds'])}). " if imp else "")
+                      + f"Results of the C-only significance test: {timing_text()}.")
     secs.append({"title": "Conclusion", "blocks": [
-        H("What worked"), UL(worked),
-        H("What did not, or was not shown"), UL(failed + ["No end-to-end C decoder: the string-handling parts of "
-                                                         "the project are outside the supported subset."
-                                                         if "goertzel" in (entry or "") else ""]),
-        H("Platform issues found and fixed during this experiment"),
+        H("Results achieved"), UL(worked),
+        H("Results not achieved or not demonstrated"),
+        UL(failed + ["No end-to-end C decoder was produced, because the string-handling parts of the project are "
+                     "outside the supported subset." if "goertzel" in (entry or "") else ""]),
+        H("Platform defects found and corrected during the experiment"),
         UL(rec.get("platform_fixes") or ["none recorded"]),
     ]})
 
     # ---------------------------------------------------------------- references
     secs.append({"title": "References and Attribution", "unnumbered": True, "blocks": [UL([
-        f"{si.get('url', '-')} (commit {si.get('commit') or '-'}), {si.get('license_spdx', '-')} licence. "
-        "The original MATLAB code is quoted in section 7 under that licence.",
+        f"{si.get('url', '-')} (commit {si.get('commit') or '-'}), {si.get('license_spdx', '-')} License. The original "
+        "MATLAB code reproduced in Section 7 is quoted under that license.",
         "Goertzel, G. (1958). An Algorithm for the Evaluation of Finite Trigonometric Series. American "
         "Mathematical Monthly, 65(1), 34-35." if "goertzel" in (entry or "") else "",
-        f"m2c platform {rec.get('m2c_version')}; experiment record #{exp_id}, report version {version}, "
-        f"generated {created}.",
-        "Fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1."])]})
+        f"m2c platform, version {rec.get('m2c_version')}. Experiment record No. {exp_id}, report version {version}, "
+        f"issued {created}.",
+    ])]})
+    ntab, refs = 0, {}
     for s in secs:
+        s["title"] = us_spelling(s["title"])
         for b in s["blocks"]:
             if b["t"] == "ul":
-                b["items"] = [i for i in b["items"] if i]
-    return {"title": title, "subtitle": "Engineering report: MATLAB to embedded C conversion experiment",
+                b["items"] = [us_spelling(i) for i in b["items"] if i]
+            elif b["t"] in ("p", "h3"):
+                b["text"] = us_spelling(b["text"])
+            elif b["t"] == "kv":
+                b["rows"] = [(us_spelling(a), us_spelling(c)) for a, c in b["rows"]]
+            elif b["t"] == "table":
+                b["header"] = [us_spelling(h) for h in b["header"]]
+                b["rows"] = [[us_spelling(c) for c in r] for r in b["rows"]]
+                if b.get("caption"):
+                    ntab += 1
+                    b["caption"] = f"Table {ntab}. {us_spelling(b['caption'])}"
+                    if b.get("ref"):
+                        refs[b["ref"]] = ntab
+            elif b["t"] == "fig":
+                b["caption"] = us_spelling(b["caption"])
+            elif b["t"] == "code" and b.get("caption"):
+                b["caption"] = us_spelling(b["caption"])
+    for s in secs:
+        for b in s["blocks"]:
+            if b["t"] == "p":
+                b["text"] = re.sub(r"\[\[(\w+)\]\]", lambda m: str(refs.get(m.group(1), "?")), b["text"])
+    return {"title": us_spelling(title), "subtitle": "MATLAB to embedded C conversion experiment",
             "exp_id": exp_id, "version": version, "created": created, "sections": secs,
             "project_url": si.get("url"), "commit": si.get("commit")}
 
 
 # ============================================================== PDF
+def _pdf_fonts():
+    """Register Times New Roman and Courier New from the system; fall back to the PDF built-in Times and Courier."""
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    names = {"serif": "RptSerif", "serif-bold": "RptSerif-Bold", "serif-italic": "RptSerif-Italic",
+             "serif-bolditalic": "RptSerif-BoldItalic", "mono": "RptMono"}
+    builtin = {"serif": "Times-Roman", "serif-bold": "Times-Bold", "serif-italic": "Times-Italic",
+               "serif-bolditalic": "Times-BoldItalic", "mono": "Courier"}
+    out = {}
+    for kind, name in names.items():
+        f = sys_font(kind)
+        if f and name not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont(name, f))
+        out[kind] = name if name in pdfmetrics.getRegisteredFontNames() else builtin[kind]
+    if out["serif"] == names["serif"]:
+        pdfmetrics.registerFontFamily(names["serif"], normal=out["serif"], bold=out["serif-bold"],
+                                      italic=out["serif-italic"], boldItalic=out["serif-bolditalic"])
+    return out
+
+
 def render_pdf(doc: dict) -> bytes:
     from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Preformatted, Spacer, Table,
-                                    TableStyle)
+    from reportlab.platypus import (HRFlowable, Image, KeepTogether, PageBreak, Paragraph, Preformatted, Spacer,
+                                    Table, TableStyle)
     from reportlab.platypus.doctemplate import BaseDocTemplate, Frame, PageTemplate
     from reportlab.platypus.tableofcontents import TableOfContents
 
-    for n, f in (("Plex", "IBMPlexSans-Regular.ttf"), ("Plex-SemiBold", "IBMPlexSans-SemiBold.ttf"),
-                 ("Plex-Bold", "IBMPlexSans-Bold.ttf"), ("PlexMono", "IBMPlexMono-Regular.ttf")):
-        if n not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont(n, os.path.join(FONT_DIR, f)))
-    pdfmetrics.registerFontFamily("Plex", normal="Plex", bold="Plex-SemiBold", italic="Plex", boldItalic="Plex-SemiBold")
-    C_BLUE, C_INK, C_GREY, C_LINE = (colors.HexColor("#0864E8"), colors.HexColor("#0B1630"),
-                                     colors.HexColor("#5C667C"), colors.HexColor("#D5DBE8"))
-    base = dict(fontName="Plex", fontSize=9.4, leading=13.4, textColor=C_INK)
-    S = {"body": ParagraphStyle("body", **base, spaceAfter=5),
-         "cell": ParagraphStyle("cell", **{**base, "fontSize": 7.6, "leading": 9.8}),
-         "cellh": ParagraphStyle("cellh", **{**base, "fontName": "Plex-SemiBold", "fontSize": 7.6, "leading": 9.8}),
-         "h1": ParagraphStyle("h1", **{**base, "fontName": "Plex-Bold", "fontSize": 15, "leading": 19, "textColor": C_BLUE},
-                              spaceBefore=2, spaceAfter=8, keepWithNext=1),
-         "h3": ParagraphStyle("h3", **{**base, "fontName": "Plex-SemiBold", "fontSize": 10.5}, spaceBefore=6, spaceAfter=3,
-                              keepWithNext=1),
-         "bullet": ParagraphStyle("bullet", **base, leftIndent=11, bulletIndent=1, spaceAfter=3),
-         "code": ParagraphStyle("code", fontName="PlexMono", fontSize=6.9, leading=8.6, textColor=C_INK),
-         "cap": ParagraphStyle("cap", **{**base, "fontSize": 7.8, "leading": 10, "textColor": C_GREY}, spaceBefore=3, spaceAfter=9),
-         "toc0": ParagraphStyle("toc0", **{**base, "fontSize": 10}, leftIndent=0, spaceAfter=3)}
-    W = A4[0] - 40 * mm
+    F = _pdf_fonts()
+    K = colors.black
+    base = dict(fontName=F["serif"], fontSize=10.5, leading=13.6, textColor=K)
+    S = {"body": ParagraphStyle("body", **base, spaceAfter=6, alignment=TA_JUSTIFY),
+         "cell": ParagraphStyle("cell", **{**base, "fontSize": 8.6, "leading": 10.4}),
+         "cellh": ParagraphStyle("cellh", **{**base, "fontName": F["serif-bold"], "fontSize": 8.6, "leading": 10.4}),
+         "h1": ParagraphStyle("h1", **{**base, "fontName": F["serif-bold"], "fontSize": 14, "leading": 18},
+                              spaceBefore=6, spaceAfter=8, keepWithNext=1),
+         "h3": ParagraphStyle("h3", **{**base, "fontName": F["serif-bold"], "fontSize": 11.5}, spaceBefore=6,
+                              spaceAfter=3, keepWithNext=1),
+         "bullet": ParagraphStyle("bullet", **base, leftIndent=13, bulletIndent=2, spaceAfter=3, alignment=TA_JUSTIFY),
+         "code": ParagraphStyle("code", fontName=F["mono"], fontSize=7.6, leading=9.2, textColor=K),
+         "cap": ParagraphStyle("cap", **{**base, "fontName": F["serif-italic"], "fontSize": 9, "leading": 11},
+                               spaceBefore=3, spaceAfter=10),
+         "capt": ParagraphStyle("capt", **{**base, "fontName": F["serif-italic"], "fontSize": 9, "leading": 11},
+                                spaceBefore=4, spaceAfter=3, keepWithNext=1),
+         "toc0": ParagraphStyle("toc0", **{**base, "fontSize": 11}, leftIndent=0, spaceAfter=4),
+         "c_kind": ParagraphStyle("c_kind", **{**base, "fontName": F["serif-bold"], "fontSize": 12, "leading": 15},
+                                  alignment=TA_CENTER),
+         "c_title": ParagraphStyle("c_title", **{**base, "fontName": F["serif-bold"], "fontSize": 20, "leading": 25},
+                                   alignment=TA_CENTER),
+         "c_sub": ParagraphStyle("c_sub", **{**base, "fontName": F["serif-italic"], "fontSize": 12.5, "leading": 16},
+                                 alignment=TA_CENTER),
+         "c_note": ParagraphStyle("c_note", **{**base, "fontSize": 10}, alignment=TA_CENTER)}
+    W = A4[0] - 50 * mm
 
     def esc(t):
         t = html.escape(str(t))
-        return re.sub(r"`([^`]+)`", r"<font name='PlexMono'>\1</font>", t)
+        return re.sub(r"`([^`]+)`", lambda m: f"<font name='{F['mono']}'>{m.group(1)}</font>", t)
 
-    def table(header, rows, widths=None):
+    def table(header, rows, widths=None, rules=True):
         data = [[Paragraph(esc(h), S["cellh"]) for h in header]] if header else []
         data += [[Paragraph(esc(c), S["cell"]) for c in r] for r in rows]
         if widths is None and header:
             n = len(header)
             widths = [W / n] * n
+        if widths:
+            tot = sum(widths)
+            widths = [w * W / tot for w in widths] if tot > W else widths
         t = Table(data, colWidths=widths, repeatRows=1 if header else 0)
-        st = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -1), 0.4, C_LINE),
+        st = [("VALIGN", (0, 0), (-1, -1), "TOP"),
               ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
-              ("LEFTPADDING", (0, 0), (-1, -1), 3.5), ("RIGHTPADDING", (0, 0), (-1, -1), 3.5)]
+              ("LEFTPADDING", (0, 0), (-1, -1), 3.5), ("RIGHTPADDING", (0, 0), (-1, -1), 3.5),
+              ("LINEABOVE", (0, 0), (-1, 0), 0.9, K), ("LINEBELOW", (0, -1), (-1, -1), 0.9, K)]
+        if rules:
+            st.append(("LINEBELOW", (0, 0), (-1, -2), 0.25, K))
         if header:
-            st += [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#EEF3FC")), ("LINEBELOW", (0, 0), (-1, 0), 0.8, C_INK)]
+            st.append(("LINEBELOW", (0, 0), (-1, 0), 0.6, K))
         t.setStyle(TableStyle(st))
         return t
 
@@ -892,50 +1087,41 @@ def render_pdf(doc: dict) -> bytes:
                 self.notify("TOCEntry", (0, f.getPlainText(), self.page, key))
 
     buf = io.BytesIO()
-    d = Doc(buf, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=22 * mm, bottomMargin=20 * mm,
+    d = Doc(buf, pagesize=A4, leftMargin=25 * mm, rightMargin=25 * mm, topMargin=25 * mm, bottomMargin=22 * mm,
             title=doc["title"], author="m2c platform", subject=doc["subtitle"])
 
     def deco(c, dd):
+        if dd.page == 1:
+            return
         c.saveState()
-        if dd.page > 1:
-            c.setFont("Plex", 7.5)
-            c.setFillColor(C_GREY)
-            c.drawString(20 * mm, A4[1] - 13 * mm, doc["title"][:110])
-            c.drawRightString(A4[0] - 20 * mm, A4[1] - 13 * mm, f"Experiment #{doc['exp_id']}, report v{doc['version']}")
-            c.setStrokeColor(C_LINE)
-            c.line(20 * mm, A4[1] - 15 * mm, A4[0] - 20 * mm, A4[1] - 15 * mm)
-            c.line(20 * mm, 14 * mm, A4[0] - 20 * mm, 14 * mm)
-            c.drawString(20 * mm, 9.5 * mm, "m2c engineering report. Values from the stored experiment record.")
-            c.drawRightString(A4[0] - 20 * mm, 9.5 * mm, f"Page {dd.page}")
-        else:
-            c.setFillColor(C_BLUE)
-            c.rect(0, A4[1] - 95 * mm, A4[0], 95 * mm, stroke=0, fill=1)
-            c.setFillColor(colors.white)
-            c.setFont("Plex-Bold", 22)
-            y = A4[1] - 45 * mm
-            for line in _wrap(doc["title"], 46):
-                c.drawString(20 * mm, y, line)
-                y -= 9.5 * mm
-            c.setFont("Plex", 11.5)
-            c.drawString(20 * mm, A4[1] - 82 * mm, doc["subtitle"])
+        c.setFont(F["serif-italic"], 8.5)
+        c.setFillColor(K)
+        c.setStrokeColor(K)
+        c.drawString(25 * mm, A4[1] - 15 * mm, doc["title"][:105])
+        c.drawRightString(A4[0] - 25 * mm, A4[1] - 15 * mm, f"Report version {doc['version']}")
+        c.setLineWidth(0.4)
+        c.line(25 * mm, A4[1] - 17 * mm, A4[0] - 25 * mm, A4[1] - 17 * mm)
+        c.setFont(F["serif"], 9)
+        c.drawCentredString(A4[0] / 2, 12 * mm, str(dd.page))
         c.restoreState()
 
-    frame = Frame(20 * mm, 20 * mm, W, A4[1] - 42 * mm, id="f")
+    frame = Frame(25 * mm, 22 * mm, W, A4[1] - 47 * mm, id="f")
     d.addPageTemplates([PageTemplate(id="p", frames=[frame], onPage=deco)])
-    story = [Spacer(1, 78 * mm)]
-    story.append(table(None, [["Experiment record", f"#{doc['exp_id']}"], ["Report version", str(doc["version"])],
-                              ["Generated", doc["created"]], ["Source repository", doc.get("project_url") or "-"],
-                              ["Commit", doc.get("commit") or "-"]], [45 * mm, W - 45 * mm]))
-    story.append(Spacer(1, 8))
-    story.append(Paragraph("Every figure in this report was produced by the m2c platform's own workflow and is "
-                           "read from the stored experiment record. Values that could not be measured are marked "
-                           "as such; none are estimated.", S["cap"]))
-    story.append(PageBreak())
-    story.append(Paragraph("Contents", ParagraphStyle("ct", parent=S["h3"], fontSize=13, textColor=C_BLUE)))
+    story = [Spacer(1, 40 * mm), Paragraph("ENGINEERING REPORT", S["c_kind"]), Spacer(1, 10 * mm),
+             Paragraph(esc(doc["title"]), S["c_title"]), Spacer(1, 6 * mm), Paragraph(esc(doc["subtitle"]), S["c_sub"]),
+             Spacer(1, 22 * mm),
+             table(None, [["Experiment record", f"No. {doc['exp_id']}"], ["Report version", str(doc["version"])],
+                          ["Date of issue", doc["created"]], ["Source repository", doc.get("project_url") or "-"],
+                          ["Source commit", doc.get("commit") or "-"], ["Prepared with", "m2c MATLAB-to-C platform"]],
+                   [45 * mm, W - 45 * mm]),
+             Spacer(1, 14 * mm),
+             Paragraph("All results in this report were produced by the m2c platform and are taken from the stored "
+                       "experiment record. Quantities that were not measured are stated as such.", S["c_note"]),
+             PageBreak(), Paragraph("Contents", S["h1"].clone("ct", keepWithNext=0))]
     toc = TableOfContents()
     toc.levelStyles = [S["toc0"]]
-    story.append(toc)
-    story.append(PageBreak())
+    toc.dotsMinLevel = 0
+    story += [toc, PageBreak()]
     num = 0
     for sec in doc["sections"]:
         if not sec.get("unnumbered"):
@@ -951,18 +1137,19 @@ def render_pdf(doc: dict) -> bytes:
                 story.append(Paragraph(esc(b["text"]), S["h3"]))
             elif t == "ul":
                 story += [Paragraph(esc(i), S["bullet"], bulletText="\u2022") for i in b["items"]]
+                story.append(Spacer(1, 3))
             elif t == "kv":
-                story.append(table(None, [[a, c] for a, c in b["rows"]], [52 * mm, W - 52 * mm]))
-                story.append(Spacer(1, 6))
+                story.append(table(None, [[a, c] for a, c in b["rows"]], [50 * mm, W - 50 * mm]))
+                story.append(Spacer(1, 8))
             elif t == "table":
-                story.append(table(b["header"], b["rows"], b.get("widths")))
                 if b.get("caption"):
-                    story.append(Paragraph(esc(b["caption"]), S["cap"]))
+                    story.append(Paragraph(esc(b["caption"]), S["capt"]))
+                story.append(table(b["header"], b["rows"], b.get("widths")))
+                story.append(Spacer(1, 9))
             elif t == "code":
-                box = Table([[Preformatted(b["text"], S["code"])]], colWidths=[W])
-                box.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F4F6FA")),
-                                         ("BOX", (0, 0), (-1, -1), 0.5, C_LINE)]))
-                story.append(box)
+                story += [HRFlowable(width="100%", thickness=0.5, color=K, spaceBefore=2, spaceAfter=4),
+                          Preformatted(_wrap_code(b["text"], 96), S["code"]),
+                          HRFlowable(width="100%", thickness=0.5, color=K, spaceBefore=4, spaceAfter=2)]
                 if b.get("caption"):
                     story.append(Paragraph(esc(b["caption"]), S["cap"]))
             elif t == "fig":
@@ -973,6 +1160,17 @@ def render_pdf(doc: dict) -> bytes:
         story.append(Spacer(1, 6))
     d.multiBuild(story)
     return buf.getvalue()
+
+
+def _wrap_code(text, n):
+    """Break code lines longer than n characters; the continuation is marked and indented."""
+    out = []
+    for line in text.split("\n"):
+        while len(line) > n:
+            out.append(line[:n])
+            line = "    \u21aa " + line[n:]
+        out.append(line)
+    return "\n".join(out)
 
 
 def _wrap(text, n):
@@ -1002,13 +1200,55 @@ def render_docx(doc: dict) -> bytes:
     for side in ("left_margin", "right_margin"):
         setattr(sec, side, Mm(20))
     sec.top_margin, sec.bottom_margin = Mm(22), Mm(20)
+    for side in ("left_margin", "right_margin"):
+        setattr(sec, side, Mm(25))
+    sec.top_margin, sec.bottom_margin = Mm(25), Mm(22)
+    SERIF, MONO, BLACK = "Times New Roman", "Courier New", RGBColor(0, 0, 0)
+
+    def set_font(target, name):
+        """Set every script slot of the font and drop theme fonts, which would otherwise win in Word."""
+        target.font.name = name
+        rpr = target.element.get_or_add_rPr() if hasattr(target, "element") else target._r.get_or_add_rPr()
+        rf = rpr.find(qn("w:rFonts"))
+        if rf is None:
+            rf = OxmlElement("w:rFonts")
+            rpr.insert(0, rf)
+        for k in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+            rf.set(qn(k), name)
+        for k in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            if rf.get(qn(k)) is not None:
+                del rf.attrib[qn(k)]
+
     st = D.styles
-    st["Normal"].font.name = "Calibri"
-    st["Normal"].font.size = Pt(10)
-    for lvl, size in (("Heading 1", 15), ("Heading 2", 11.5), ("Title", 24)):
-        st[lvl].font.name = "Calibri"
-        st[lvl].font.size = Pt(size)
-        st[lvl].font.color.rgb = RGBColor(0x08, 0x64, 0xE8) if lvl != "Heading 2" else RGBColor(0x0B, 0x16, 0x30)
+    for name, size, bold in (("Normal", 11, False), ("Heading 1", 14, True), ("Heading 2", 12, True),
+                             ("Title", 20, True), ("List Bullet", 11, False)):
+        set_font(st[name], SERIF)
+        st[name].font.size = Pt(size)
+        st[name].font.bold = bold
+        st[name].font.color.rgb = BLACK
+        st[name].font.italic = False
+    for name in ("Normal", "Heading 1", "Heading 2", "Title", "List Bullet"):
+        rpr = st[name].element.get_or_add_rPr()
+        lang = rpr.find(qn("w:lang"))
+        if lang is None:
+            lang = OxmlElement("w:lang")
+            rpr.append(lang)
+        lang.set(qn("w:val"), "en-GB")
+    st["Normal"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    st["Normal"].paragraph_format.space_after = Pt(6)
+    st["Title"].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    tpr = st["Title"].element.get_or_add_pPr()
+    for bdr in tpr.findall(qn("w:pBdr")):
+        tpr.remove(bdr)
+
+    def caption(text, before=False):
+        cp = D.add_paragraph()
+        cp.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        cp.paragraph_format.keep_with_next = before
+        rr = cp.add_run(text)
+        rr.italic = True
+        rr.font.size = Pt(9.5)
+        return cp
 
     def field(par, instr):
         r = par.add_run()
@@ -1038,33 +1278,52 @@ def render_docx(doc: dict) -> bytes:
         for k, part in enumerate(re.split(r"`([^`]+)`", str(text))):
             r = par.add_run(part)
             if k % 2:
-                r.font.name = "Consolas"
+                set_font(r, MONO)
             if size:
                 r.font.size = Pt(size)
 
     # header / footer with page numbers
+    sec.different_first_page_header_footer = True
     hp = sec.header.paragraphs[0]
-    hp.text = f"{doc['title'][:90]}    Experiment #{doc['exp_id']}, report v{doc['version']}"
-    hp.runs[0].font.size = Pt(8)
+    hp.text = f"{doc['title'][:90]}    Report version {doc['version']}"
+    hp.runs[0].font.size = Pt(8.5)
+    hp.runs[0].italic = True
     fp = sec.footer.paragraphs[0]
-    fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    r = fp.add_run("m2c engineering report.  Page ")
-    r.font.size = Pt(8)
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     field(fp, "PAGE")
 
+    for _ in range(5):
+        D.add_paragraph()
+    kp = D.add_paragraph()
+    kp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    kr = kp.add_run("ENGINEERING REPORT")
+    kr.bold = True
+    kr.font.size = Pt(12)
+    D.add_paragraph()
     D.add_paragraph(doc["title"], style="Title")
-    D.add_paragraph(doc["subtitle"])
+    sp = D.add_paragraph()
+    sp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    sr = sp.add_run(doc["subtitle"])
+    sr.italic = True
+    sr.font.size = Pt(12.5)
+    for _ in range(3):
+        D.add_paragraph()
     tb = D.add_table(rows=0, cols=2)
     tb.style = "Table Grid"
-    for a, b in (("Experiment record", f"#{doc['exp_id']}"), ("Report version", str(doc["version"])),
-                 ("Generated", doc["created"]), ("Source repository", doc.get("project_url") or "-"),
-                 ("Commit", doc.get("commit") or "-")):
+    tb.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for a, b in (("Experiment record", f"No. {doc['exp_id']}"), ("Report version", str(doc["version"])),
+                 ("Date of issue", doc["created"]), ("Source repository", doc.get("project_url") or "-"),
+                 ("Source commit", doc.get("commit") or "-"), ("Prepared with", "m2c MATLAB-to-C platform")):
         row = tb.add_row().cells
-        row[0].text, row[1].text = a, b
-    D.add_paragraph("Every figure in this report was produced by the m2c platform's own workflow and is read from "
-                    "the stored experiment record.")
+        row[0].text, row[1].text = "", ""
+        add_runs(row[0].paragraphs[0], a, 10)
+        add_runs(row[1].paragraphs[0], b, 10)
+    D.add_paragraph()
+    np_ = D.add_paragraph("All results in this report were produced by the m2c platform and are taken from the "
+                          "stored experiment record. Quantities that were not measured are stated as such.")
+    np_.alignment = WD_ALIGN_PARAGRAPH.CENTER
     D.add_page_break()
-    D.add_paragraph("Contents", style="Heading 2")
+    D.add_paragraph("Contents", style="Heading 1")
     field(D.add_paragraph(), 'TOC \\o "1-1" \\h \\z \\u')
     D.add_page_break()
     num = 0
@@ -1082,6 +1341,8 @@ def render_docx(doc: dict) -> bytes:
                 for i in b["items"]:
                     add_runs(D.add_paragraph(style="List Bullet"), i)
             elif t in ("kv", "table"):
+                if b.get("caption"):
+                    caption(b["caption"], before=True)
                 header = b.get("header")
                 rows = [list(x) for x in b["rows"]]
                 ncol = len(header) if header else 2
@@ -1092,48 +1353,36 @@ def render_docx(doc: dict) -> bytes:
                     cells = tbl.add_row().cells
                     for c, h in zip(cells, header):
                         c.text = ""
+                        c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT
                         rr = c.paragraphs[0].add_run(str(h))
                         rr.bold = True
-                        rr.font.size = Pt(8)
-                        shade(c, "EEF3FC")
+                        rr.font.size = Pt(9)
                 for row in rows:
                     cells = tbl.add_row().cells
                     for c, v in zip(cells, row):
                         c.text = ""
-                        add_runs(c.paragraphs[0], v, 8)
-                if b.get("caption"):
-                    cp = D.add_paragraph()
-                    rr = cp.add_run(b["caption"])
-                    rr.italic = False
-                    rr.font.size = Pt(8)
-                    rr.font.color.rgb = RGBColor(0x5C, 0x66, 0x7C)
-                else:
-                    D.add_paragraph()
+                        c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT
+                        add_runs(c.paragraphs[0], v, 9)
+                D.add_paragraph()
             elif t == "code":
                 tbl = D.add_table(rows=1, cols=1)
                 tbl.style = "Table Grid"
                 c = tbl.rows[0].cells[0]
-                shade(c, "F4F6FA")
                 c.text = ""
                 par = c.paragraphs[0]
+                par.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 lines = b["text"].split("\n")
                 for k, line in enumerate(lines):
                     rr = par.add_run(line)
-                    rr.font.name = "Consolas"
-                    rr.font.size = Pt(7.5)
+                    set_font(rr, MONO)
+                    rr.font.size = Pt(8)
                     if k < len(lines) - 1:
                         rr.add_break()
                 if b.get("caption"):
-                    cp = D.add_paragraph()
-                    rr = cp.add_run(b["caption"])
-                    rr.font.size = Pt(8)
-                    rr.font.color.rgb = RGBColor(0x5C, 0x66, 0x7C)
+                    caption(b["caption"])
             elif t == "fig":
-                D.add_picture(io.BytesIO(b["png"]), width=Mm(170))
-                cp = D.add_paragraph()
-                rr = cp.add_run(b["caption"])
-                rr.font.size = Pt(8)
-                rr.font.color.rgb = RGBColor(0x5C, 0x66, 0x7C)
+                D.add_picture(io.BytesIO(b["png"]), width=Mm(160))
+                caption(b["caption"])
     D.core_properties.title = doc["title"]
     D.core_properties.author = "m2c platform"
     buf = io.BytesIO()
@@ -1144,18 +1393,21 @@ def render_docx(doc: dict) -> bytes:
 # ============================================================== HTML (preview)
 def render_html(doc: dict) -> str:
     import base64
-    out = ["<!doctype html><html><head><meta charset='utf-8'><title>" + html.escape(doc["title"]) + "</title><style>",
-           "body{font-family:'IBM Plex Sans',Calibri,Arial,sans-serif;color:#0B1630;margin:0;padding:24px 28px;"
-           "font-size:14px;line-height:1.5;max-width:1000px}h1{color:#0864E8;font-size:20px;margin:28px 0 8px;"
-           "scroll-margin-top:12px}h2{font-size:15px;margin:14px 0 4px}table{border-collapse:collapse;width:100%;"
-           "margin:6px 0 4px;font-size:12px}td,th{border-bottom:1px solid #D5DBE8;padding:4px 6px;text-align:left;"
-           "vertical-align:top}th{background:#EEF3FC}pre{background:#F4F6FA;border:1px solid #D5DBE8;padding:8px;"
-           "font-size:11.5px;overflow:auto;white-space:pre}.cap{color:#5C667C;font-size:12px;margin:2px 0 12px}"
-           "img{max-width:100%;border:1px solid #D5DBE8}.kv td:first-child{width:30%;color:#46506A}"
-           "code{font-family:'IBM Plex Mono',Consolas,monospace;font-size:12px}.cover{border-bottom:2px solid #0864E8;"
-           "padding-bottom:10px}.cover h1{margin-top:0;font-size:24px}</style></head><body>",
-           f"<div class='cover'><h1>{html.escape(doc['title'])}</h1><div>{html.escape(doc['subtitle'])}. Experiment "
-           f"#{doc['exp_id']}, report version {doc['version']}, generated {html.escape(doc['created'])}.</div></div>"]
+    out = ["<!doctype html><html lang='en-GB'><head><meta charset='utf-8'><title>" + html.escape(doc["title"]) + "</title><style>",
+           "body{font-family:'Times New Roman',Times,serif;color:#000;background:#fff;margin:0;padding:24px 28px;"
+           "font-size:16px;line-height:1.45;max-width:900px}h1{font-size:21px;margin:30px 0 8px;scroll-margin-top:12px}"
+           "h2{font-size:17px;margin:16px 0 4px}p{text-align:justify}table{border-collapse:collapse;width:100%;"
+           "margin:4px 0 14px;font-size:14px;border-top:1.5px solid #000;border-bottom:1.5px solid #000}"
+           "td,th{border-bottom:0.5px solid #000;padding:3px 6px;text-align:left;vertical-align:top}"
+           "th{border-bottom:1px solid #000}pre{border-top:1px solid #000;border-bottom:1px solid #000;padding:6px 0;"
+           "font-family:'Courier New',Courier,monospace;font-size:12.5px;overflow:auto;white-space:pre}"
+           ".cap{font-style:italic;font-size:14px;margin:6px 0 4px}img{max-width:100%}.kv td:first-child{width:30%}"
+           "code{font-family:'Courier New',Courier,monospace;font-size:14px}.cover{text-align:center;"
+           "border-bottom:1px solid #000;padding-bottom:12px}.cover h1{margin-top:0;font-size:26px}"
+           ".kind{font-weight:bold;letter-spacing:.08em;margin-bottom:10px}</style></head><body>",
+           f"<div class='cover'><div class='kind'>ENGINEERING REPORT</div><h1>{html.escape(doc['title'])}</h1>"
+           f"<div><i>{html.escape(doc['subtitle'])}</i></div><div>Experiment record No. {doc['exp_id']}, report version "
+           f"{doc['version']}, issued {html.escape(doc['created'])}.</div></div>"]
 
     def esc(t):
         return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(str(t)))
@@ -1176,10 +1428,10 @@ def render_html(doc: dict) -> str:
             elif t == "kv":
                 out.append("<table class='kv'>" + "".join(f"<tr><td>{esc(a)}</td><td>{esc(c)}</td></tr>" for a, c in b["rows"]) + "</table>")
             elif t == "table":
-                out.append("<table><tr>" + "".join(f"<th>{esc(h)}</th>" for h in b["header"]) + "</tr>"
-                           + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in b["rows"]) + "</table>")
                 if b.get("caption"):
                     out.append(f"<div class='cap'>{esc(b['caption'])}</div>")
+                out.append("<table><tr>" + "".join(f"<th>{esc(h)}</th>" for h in b["header"]) + "</tr>"
+                           + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in b["rows"]) + "</table>")
             elif t == "code":
                 out.append(f"<pre>{html.escape(b['text'])}</pre>")
                 if b.get("caption"):
