@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { api, experimentReportUrl, type Experiment, type ReportFormat } from '../api'
+import { api, DEMO, experimentReportUrl, type Experiment, type ReportFormat } from '../api'
 import { JobPanel, useJob } from '../hooks'
 import { Button, cx, Empty, ErrorText, Field, fmtBytes, fmtTime, inputCls, KV, Loading, Notice, PageHeader, Section, StatusBadge } from '../ui'
 
@@ -181,7 +181,10 @@ function ExperimentDetail({ id }: { id: number }) {
   if (q.isLoading) return <Loading />
   if (q.error) return <ErrorText error={q.error} />
   const e = q.data!
-  const report = e.reports.find((r) => r.id === rid) ?? e.reports[0]
+  // The hosted demo records only the newest report version of each experiment (demo_snapshot.py), so older
+  // versions are listed for the record but have no files to open there.
+  const recorded = (id: number) => !DEMO || id === e.reports[0]?.id
+  const report = e.reports.find((r) => r.id === rid && recorded(r.id)) ?? e.reports[0]
   return (
     <div className="space-y-6">
       <PageHeader
@@ -197,7 +200,9 @@ function ExperimentDetail({ id }: { id: number }) {
       {e.status === 'completed' && (
         <Section
           title="Report"
-          description="Each version is rendered from the stored experiment record and kept, so earlier versions stay available exactly as they were exported."
+          description={DEMO
+            ? 'Each version is rendered from the stored experiment record and kept. This hosted demo includes the files of the newest version only; earlier versions are listed so the history stays visible.'
+            : 'Each version is rendered from the stored experiment record and kept, so earlier versions stay available exactly as they were exported.'}
           actions={
             <div className="flex items-center gap-2">
               <input className={cx(inputCls, 'w-56')} placeholder="Note for this version" value={note} maxLength={200} onChange={(ev) => setNote(ev.target.value)} />
@@ -212,14 +217,17 @@ function ExperimentDetail({ id }: { id: number }) {
                 <thead><tr><th>Version</th><th>Created</th><th>Note</th><th>Record hash</th><th>Export</th></tr></thead>
                 <tbody>
                   {e.reports.map((r) => (
-                    <tr key={r.id} className={cx('clickable', r.id === report.id && 'selected')} onClick={() => setRid(r.id)}>
+                    <tr key={r.id} className={cx(recorded(r.id) && 'clickable', r.id === report.id && 'selected')}
+                      onClick={() => recorded(r.id) && setRid(r.id)}>
                       <td className="num">v{r.version}</td>
                       <td className="text-ink-2">{fmtTime(r.created_at)}</td>
                       <td>{r.note || '-'}</td>
                       <td className="mono text-[12px] text-ink-3">{r.record_sha256.slice(0, 12)}</td>
                       <td onClick={(ev) => ev.stopPropagation()}>
                         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px]">
-                          {FORMATS.map(([f, l]) => <a key={f} className="text-accent hover:underline" href={experimentReportUrl(r.id, f, true)}>{l}</a>)}
+                          {recorded(r.id)
+                            ? FORMATS.map(([f, l]) => <a key={f} className="text-accent hover:underline" href={experimentReportUrl(r.id, f, true)}>{l}</a>)
+                            : <span className="text-ink-3">Not included in the demo</span>}
                         </div>
                       </td>
                     </tr>
