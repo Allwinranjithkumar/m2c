@@ -352,10 +352,11 @@ def build():
         f"docs/experiments/dtmf_goertzel.", S["body"]))
     story.append(table([
         ["Measure", "Result"],
-        ["Original project in MATLAB", f"main.m decoded the recorded signal to the digits {xr['original_run']['output'].strip()}"],
+        ["Original project in MATLAB", f"main.m decoded the recorded signal to the digits {xr['original_run']['output'].strip()}. "
+                                       "This is the original MATLAB program; the decoder itself was not converted to C"],
         ["Generated C", f"compiled with 0 warnings, also under the stricter warning set; clang static analyzer: no findings"],
-        ["Validation against MATLAB", f"{xs['passed']} of {xs['cases']} cases, including {rs['cases']} windows of the project's "
-                                      f"recorded signals; all {xm['elements_compared'] + xm['nonfinite_elements']} output values "
+        ["Validation against MATLAB", f"{xs['passed']} of {xs['cases']} cases, including {rs['cases'] // 2} windows sampled from the "
+                                      f"project's recorded signals, each checked in both frequency bands ({rs['cases']} cases); all {xm['elements_compared'] + xm['nonfinite_elements']} output values "
                                       f"identical to MATLAB's (maximum error {xm['max_abs']:g})"],
         ["Time per call (build host, MATLAB and C timed in alternating rounds)",
          f"MATLAB {us(xb['matlab']['per_call_ns']['median'])}, generated C {us(xb['c']['per_call_ns']['median'])}, "
@@ -379,7 +380,8 @@ def build():
         "fusing multiply-adds (FMA), which made the C round differently from MATLAB; an early timing method compared "
         "MATLAB and C measured at different moments; the analyzer rejected a common preallocation idiom; and input "
         "types could only come from an arguments block. Only the numeric kernel was converted: the project's "
-        "string-handling decoder logic is outside the supported subset.", S["body"]))
+        "string-handling decoder logic is outside the supported subset. No AI model was used in this experiment, and "
+        "nothing ran on a microcontroller: the embedded targets were compiled for size and stack only.", S["body"]))
     story.append(PageBreak())
 
     # workspace
